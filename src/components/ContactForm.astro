@@ -7,6 +7,7 @@
 // compact: the short version inside the petrol invite band (name, email, message), posted as "first-conversation".
 import { legal as L } from '../data/legal';
 import { formText } from '../data/formText';
+import { site } from '../data/site';
 import type { Lang } from '../data/i18n';
 interface Props { compact?: boolean; lang?: Lang }
 const { compact = false, lang = 'en' } = Astro.props;
@@ -101,6 +102,7 @@ const btn = compact ? 'bg-[#eceae5] text-[#3e5566] hover:bg-white font-medium' :
     <div class="mt-10 pt-6 hair-t flex flex-col sm:flex-row gap-x-8">
       {t.okLinks.map(([h, l]) => <a href={h} class="link py-3 text-[0.9375rem]">{l}</a>)}
     </div>
+    <p class="mt-6 text-steel text-[0.9375rem] leading-relaxed">{t.okLi[0]}<a href={site.links.linkedin} target="_blank" rel="noopener me" class="link">{t.okLi[1]}</a>{t.okLi[2]}</p>
   </div>
 </div>
 

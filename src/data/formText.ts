@@ -15,6 +15,7 @@ export type FormText = {
   note: string; submit: string; sending: string; failure: string;
   okLabel: string; okTitle: string; okBody: string;
   okLinks: [string, string][]; // href, label
+  okLi: [string, string, string]; // LinkedIn line after sending: before, link text, after
   band: string; // the section name in the invite band
   more: [string, string, string]; // text before the link, link text, text after
 };
@@ -39,6 +40,7 @@ export const formText: Record<Lang, FormText> = {
     submit: 'Start a confidential conversation', sending: 'Sending…', failure: 'Your message could not be sent. Please try again in a moment.',
     okLabel: 'Message received', okTitle: 'Thank you. I will read this myself.', okBody: 'You will hear from me within 24 to 48 hours. If it makes sense, we will arrange a confidential first conversation.',
     okLinks: [['/advisory', 'How engagements work'], ['/#research', 'Read about the research']],
+    okLi: ['While you wait, you can also ', 'connect with me on LinkedIn', '.'],
     band: 'A first conversation',
     more: ['Prefer more room to explain? Use the ', 'full contact form', '.'],
   },
@@ -61,6 +63,7 @@ export const formText: Record<Lang, FormText> = {
     submit: 'Solicitar una conversación confidencial', sending: 'Enviando…', failure: 'No se ha podido enviar su mensaje. Inténtelo de nuevo en unos momentos.',
     okLabel: 'Mensaje recibido', okTitle: 'Gracias. Lo leeré personalmente.', okBody: 'Recibirá mi respuesta en un plazo de 24 a 48 horas. Si tiene sentido, concertaremos una primera conversación confidencial.',
     okLinks: [['/advisory', 'Cómo funciona el asesoramiento (en inglés)'], ['/#research', 'Sobre la investigación (en inglés)']],
+    okLi: ['Mientras tanto, también puede ', 'conectar conmigo en LinkedIn', '.'],
     band: '¿Hablamos?',
     more: ['¿Necesita más espacio? Use el ', 'formulario completo', ' (en inglés); puede escribir en español.'],
   },
@@ -83,6 +86,7 @@ export const formText: Record<Lang, FormText> = {
     submit: 'Ein vertrauliches Gespräch vereinbaren', sending: 'Wird gesendet…', failure: 'Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es gleich noch einmal.',
     okLabel: 'Nachricht erhalten', okTitle: 'Vielen Dank. Ich lese sie persönlich.', okBody: 'Sie hören innerhalb von 24 bis 48 Stunden von mir. Wenn es passt, vereinbaren wir ein vertrauliches erstes Gespräch.',
     okLinks: [['/advisory', 'So funktioniert die Beratung (auf Englisch)'], ['/#research', 'Zur Forschung (auf Englisch)']],
+    okLi: ['In der Zwischenzeit können Sie sich gern ', 'auf LinkedIn mit mir vernetzen', '.'],
     band: 'Ein erstes Gespräch',
     more: ['Mehr Raum für Ihre Schilderung? Nutzen Sie das ', 'ausführliche Kontaktformular', ' (auf Englisch); Sie können auf Deutsch schreiben.'],
   },
@@ -105,6 +109,7 @@ export const formText: Record<Lang, FormText> = {
     submit: 'Échanger en toute confidentialité', sending: 'Envoi…', failure: 'Votre message n’a pas pu être envoyé. Veuillez réessayer dans un instant.',
     okLabel: 'Votre message a bien été envoyé', okTitle: 'Merci. Je le lirai personnellement.', okBody: 'Vous aurez ma réponse sous 24 à 48 heures. Si un échange paraît utile, nous conviendrons d’une première conversation confidentielle.',
     okLinks: [['/advisory', 'Comment se déroule l’accompagnement (en anglais)'], ['/#research', 'La recherche (en anglais)']],
+    okLi: ['En attendant, vous pouvez aussi ', 'me retrouver sur LinkedIn', '.'],
     band: 'Un premier échange',
     more: ['Besoin de plus de place ? Utilisez le ', 'formulaire complet', ' (en anglais) ; vous pouvez écrire en français.'],
   },
