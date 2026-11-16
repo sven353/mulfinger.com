@@ -47,6 +47,8 @@
     button.disabled = true;
     if (label) label.textContent = form.getAttribute('data-sending-text') || 'Sending…';
 
+    var check = form.querySelector('[data-human-check]');
+    if (check) check.value = 'passed';
     var body = new URLSearchParams(new FormData(form)).toString();
     fetch('/', {
       method: 'POST',

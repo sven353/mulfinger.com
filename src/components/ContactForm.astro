@@ -38,6 +38,9 @@ const btn = compact ? 'bg-[#eceae5] text-[#3e5566] hover:bg-white font-medium' :
   >
     <input type="hidden" name="form-name" value={formName} />
     {compact && <input type="hidden" name="page_language" value={lang} />}
+    {/* Empty in the HTML; form.js sets it to "passed" when a person sends the form from the page.
+        Bots that post straight to Netlify leave it empty or fill it with junk, so the notification email shows the difference. */}
+    <input type="hidden" name="human_check" value="" data-human-check />
     <p class="hidden" aria-hidden="true">
       <label>Do not fill this in: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
     </p>
