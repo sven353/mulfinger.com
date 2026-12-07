@@ -13,10 +13,11 @@
 
 export type FaqItem = { q: string; verdict: string; body: string };
 
-const KUMA = 'https://kuma.partners';
-const OFFSITE = 'https://offsite.kuma.partners';
-const ROUND = 'https://theround.kuma.partners';
-const NEURO = 'https://neurodisruptors.com';
+import { site } from './site';
+const KUMA = site.links.kuma;
+const OFFSITE = site.links.offsite;
+const ROUND = site.links.round;
+const NEURO = site.links.neurodisruptors;
 
 export const faq: FaqItem[] = [
   {
@@ -41,8 +42,8 @@ export const faq: FaqItem[] = [
   },
   {
     q: "What are the criteria and format for 'The Round'?",
-    verdict: 'A small, confidential peer group of founders and CEOs in Barcelona, joined by application or nomination.',
-    body: `Members meet monthly to work on live issues with peers who carry comparable weight, with individual sparring sessions with me in between, a one-day, one-night immersion and an annual offsite. Members are selected so the group is balanced in scale and ambition and free of conflicts of interest. There is no commercial pitching in the room. More at [The Round by Kuma Partners](${ROUND}).`,
+    verdict: 'A confidential CEO peer board in Barcelona, run by Kuma Partners and joined through a candidate review.',
+    body: `Twelve to fifteen members meet for a monthly half-day board to work on live issues with peers who carry comparable weight, with individual sparring sessions with me in between, a one-day, one-night immersion and an annual offsite. Members are selected so the group is balanced in scale and ambition and free of conflicts of interest. There is no commercial pitching in the room. More at [The Round by Kuma Partners](${ROUND}).`,
   },
   {
     q: 'What happens after I get in touch?',

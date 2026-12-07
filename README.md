@@ -2,6 +2,14 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
+## Project stage (7 December 2026)
+
+WP1A audit accepted (`docs/seo-geo-audit.md`). WP1B, technical foundations, delivered: canonical external destinations, corrected entity relationships in the JSON-LD, sitemap without fabricated dates, documented crawler policy, IndexNow and new regression checks. Standards for every page: `DISCOVERABILITY.md`.
+
+Next: WP2 (professional identity and claims registry, homepage positioning, advisory differentiation), then WP3A `/offsites/`, WP3B `/research/`, WP4 Insights. Historical URL migration waits for Search Console, Bing and HubSpot data; until then `/blog/*` keeps its homepage redirect.
+
+Open factual questions (not published until confirmed): Sven's title in The Round (Group Chair of Barcelona 01?); the Neurodisruptors "100+ conversations" figure; "Wharton · ESADE" on the Neurodisruptors About page. Cross-repository backlog: `docs/seo-geo-audit.md`, section 15, and the WP1B delivery note.
+
 ## Tech stack
 
 - Astro 7, fully static output in `dist/`
@@ -145,9 +153,9 @@ The free Netlify tier includes 100 submissions per month.
 
 ## GEO layer
 
-Entity graph (`src/components/Seo.astro`, in the `<head>` of every page): Person `#sven-mulfinger` (jobTitle, slogan, knowsAbout, sameAs LinkedIn, Kuma Partners and Neurodisruptors, worksFor Kuma Partners, IESE affiliation), Organization `#kuma`, ProfessionalService `#executive-advisory` (serviceType, areaServed Europe and Global, availableLanguage en, es, de, fr), three Service nodes, WebSite, WebPage, and FAQPage on /advisory only. No alumniOf, by Sven's choice.
+Entity graph (`src/components/Seo.astro`, in the `<head>` of every page): Person `#sven-mulfinger` (permanent id; jobTitle, slogan, knowsAbout, sameAs LinkedIn only, worksFor Kuma Partners, brand Neurodisruptors, IESE and IE affiliation), Organization `#kuma`, Brand `#neurodisruptors`, ProfessionalService `#executive-advisory` whose offer catalogue holds only the 1:1 service, four Service nodes (1:1 by Sven; The Round, offsites and team work provided by Kuma Partners), WebSite, WebPage, and FAQPage on /advisory only. No alumniOf, by Sven's choice.
 
-`robots.txt` explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended and Applebot-Extended.
+`robots.txt` explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended and Applebot-Extended. This open policy, including training crawlers, is Sven's decision of 7 December 2026; the reasoning and the four crawler purposes are in `DISCOVERABILITY.md`. IndexNow: see `DISCOVERABILITY.md`.
 
 `llms.txt` carries an entity summary, ecosystem routing, a disambiguation note (Sven Mulfinger vs Kuma Partners) and the page index. `llms-full.txt` adds the biography, situations, core diagnostic scenarios, the advisory engagement model, entity relationships and all FAQ answers.
 
@@ -182,6 +190,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-07 (v75, WP1B): Technical foundations. External destinations moved to their canonical addresses (www.kuma.partners/, /round/ and /offsite/; the retired theround and offsite subdomains removed from all public output) with dated verification entries in `linkChecks`. JSON-LD: sameAs limited to LinkedIn, Neurodisruptors as a Brand, The Round and a new offsites Service provided by Kuma Partners, Sven's offer catalogue limited to 1:1 advisory, Person id unchanged. The Round described as on its live page (confidential CEO peer board, 12 to 15 members, monthly half-day board, candidate review) in the paths section, FAQ, advisory and llms files. Sitemap without build-time lastmod. IndexNow workflow rewritten from full-sitemap submission after a fixed 5-minute wait to incremental submission after a confirmed deploy (`scripts/indexnow.mjs`, `dist/build.txt` marker). `DISCOVERABILITY.md` and the WP1A audit in `docs/`. 207 checks.
 
 - 2026-10-16 (v20): Reading rhythm: bold lead-ins on the three situations, paragraph measure capped at 40ch, alternating paper and mist sections, grouped engagement paths, four-step process on one continuous timeline axis (vertical on mobile).
 - 2026-10-16 (v21): Mobile-only layout pass (below 1024 px): natural hero order (headline, lead, photo, full-width CTA), section padding py-10, balanced headings, hairline separators between situations and process steps, compact path cards with 44 px touch targets, softer glass header, drawer locked against sideways scroll. Desktop unchanged.

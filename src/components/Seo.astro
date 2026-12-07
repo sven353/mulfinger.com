@@ -29,8 +29,9 @@ const {
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
-// Order: personal profile first, then the practices he leads. All confirmed by Sven.
-const sameAs = [site.links.linkedin, site.links.kuma, site.links.neurodisruptors].filter(Boolean);
+// sameAs lists only profiles of Sven himself (WP1B). Kuma Partners is linked through worksFor,
+// Neurodisruptors through brand. Add a profile here only once it is verified as his.
+const sameAs = [site.links.linkedin].filter(Boolean);
 
 const services = [
   {
@@ -49,9 +50,10 @@ const services = [
     '@id': `${site.url}/#service-round`,
     name: 'The Round',
     serviceType: 'CEO peer advisory board',
-    description: 'Private, curated peer collective for high-growth founders and CEOs, based in Barcelona. Participation by application or peer nomination.',
+    description: 'Confidential CEO peer board in Barcelona for founders and CEOs: 12 to 15 vetted members, a monthly half-day board and monthly 1:1 sparring with Dr. Sven Mulfinger. Admission by candidate review.',
     url: site.links.round,
-    provider: { '@id': `${site.url}/#sven-mulfinger` },
+    // Provided by Kuma Partners, not by Sven personally (WP1B).
+    provider: { '@id': `${site.url}/#kuma` },
     areaServed: 'Barcelona, Europe',
   },
   {
@@ -64,7 +66,19 @@ const services = [
     provider: { '@id': `${site.url}/#kuma` },
     areaServed: 'Europe',
   },
+  {
+    '@type': 'Service',
+    '@id': `${site.url}/#service-offsites`,
+    name: 'Executive offsites with Kuma Partners',
+    serviceType: 'Executive offsite design and facilitation',
+    description: 'Leadership team and company offsites designed and facilitated by the Kuma Partners partner team, of which Dr. Sven Mulfinger is a Founding Partner.',
+    url: site.links.offsite,
+    provider: { '@id': `${site.url}/#kuma` },
+    areaServed: 'Europe',
+  },
 ];
+// Only the 1:1 engagement is Sven's own offer; the others belong to Kuma Partners.
+const ownServices = services.filter((sv) => sv['@id'] === `${site.url}/#service-1to1`);
 
 const faqLd = faq?.length
   ? {
@@ -97,6 +111,8 @@ const jsonLd = {
       knowsLanguage: site.languages,
       address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
       worksFor: { '@id': `${site.url}/#kuma` },
+      // Neurodisruptors is a brand Sven founded and runs as an individual, not an employer (stated 2026-11-30).
+      brand: { '@id': `${site.url}/#neurodisruptors` },
       // IESE: guest speaker since 2014 and protagonist of Prof. Klueter's teaching case (his recommendation and posts, checked 2026-11-08). IE Business School confirmed 2026-10-15. No alumniOf by Sven's choice.
       affiliation: [
         { '@type': 'CollegeOrUniversity', name: 'IESE Business School', url: 'https://www.iese.edu' },
@@ -132,7 +148,7 @@ const jsonLd = {
       bookFormat: 'https://schema.org/Paperback',
       isPartOf: { '@type': 'BookSeries', name: book.series },
       url: book.paperback,
-      sameAs: [book.paperback, site.links.neurodisruptors],
+      sameAs: [book.paperback],
       workExample: { '@type': 'Book', bookFormat: 'https://schema.org/EBook', url: book.kindle, inLanguage: 'en' },
       inLanguage: 'en',
     },
@@ -141,7 +157,14 @@ const jsonLd = {
       '@id': `${site.url}/#kuma`,
       name: 'Kuma Partners',
       url: site.links.kuma,
-      description: 'Institutional practice led by Sven Mulfinger for executive team alignment, leadership offsites and the 14-Day Leadership Friction Diagnostic. Separate from his personal 1:1 advisory at mulfinger.com.',
+      description: 'Barcelona-based firm for executive team alignment, executive offsites, the 14-Day Leadership Friction Diagnostic and The Round, run by a group of partners. Dr. Sven Mulfinger is a Founding Partner. Separate from his personal 1:1 advisory at mulfinger.com.',
+    },
+    {
+      '@type': 'Brand',
+      '@id': `${site.url}/#neurodisruptors`,
+      name: 'Neurodisruptors',
+      url: site.links.neurodisruptors,
+      description: 'Brand founded and run by Dr. Sven Mulfinger for his research on non-linear cognitive profiles and leadership and the book The Non-Linear Operating System.',
     },
     {
       '@type': 'ProfessionalService',
@@ -158,7 +181,7 @@ const jsonLd = {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Engagement modes',
-        itemListElement: services.map((sv) => ({ '@type': 'Offer', itemOffered: { '@id': sv['@id'] } })),
+        itemListElement: ownServices.map((sv) => ({ '@type': 'Offer', itemOffered: { '@id': sv['@id'] } })),
       },
     },
     ...services,

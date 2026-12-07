@@ -12,11 +12,14 @@ export const site = {
   locale: 'en_GB',
   ogImage: '/og.png?v=2026-11-08', // bump the version whenever og.png changes, so every app fetches the new image
   ogImageAlt: 'Dr. Sven Mulfinger, independent counsel for founders and CEOs: a thinking partner for the decisions you cannot delegate',
+  // Canonical external destinations (WP1B, 2026-12-07). Old hosts theround.kuma.partners and
+  // offsite.kuma.partners must not appear in public output; scripts/verify.mjs fails the build if they do.
   links: {
-    kuma: 'https://kuma.partners',
-    round: 'https://theround.kuma.partners',
-    offsite: 'https://offsite.kuma.partners',
-    neurodisruptors: 'https://neurodisruptors.com',
+    kuma: 'https://www.kuma.partners/',
+    round: 'https://www.kuma.partners/round/',
+    offsite: 'https://www.kuma.partners/offsite/',
+    neurodisruptors: 'https://neurodisruptors.com/',
+    myspikyprofile: 'https://myspikyprofile.com/',
     linkedin: 'https://www.linkedin.com/in/svenmulfinger', // confirmed by Sven 2026-10-15
   },
   languages: ['English', 'Spanish', 'German', 'French'],
@@ -54,6 +57,18 @@ export const badges = [
   { label: 'Track record', value: '100+ leaders guided', note: 'Founders, MDs and C-suite across Europe' },
   { label: 'Working languages', value: 'EN · ES · DE · FR', note: 'Advising internationally' },
 ];
+
+// When and how each external destination in site.links was last checked. "repository" means the target
+// site's own canonical tag and redirect files were read; "live" means the URL was requested over HTTP.
+// Update the date and method whenever a link is checked again (see DISCOVERABILITY.md, External links).
+export const linkChecks: Record<keyof typeof site.links, { checked: string; method: 'repository' | 'live' | 'owner'; note: string }> = {
+  kuma: { checked: '2026-12-07', method: 'repository', note: 'Netlify primary domain www.kuma.partners (sven353/kumapartners); apex redirects to www. Live check pending.' },
+  round: { checked: '2026-12-07', method: 'repository', note: 'Canonical tag of round/index.html in sven353/kumapartners. theround.kuma.partners 301s here (sven353/theround _redirects). Live check pending.' },
+  offsite: { checked: '2026-12-07', method: 'repository', note: 'Canonical tag of offsite-v2.html, served at /offsite/ (sven353/kumapartners). offsite.kuma.partners 301s here (sven353/offsite.kuma.partners). Live check pending.' },
+  neurodisruptors: { checked: '2026-12-07', method: 'repository', note: 'Apex canonical per DISCOVERABILITY.md in sven353/neurodisruptors. Live check pending.' },
+  myspikyprofile: { checked: '2026-12-07', method: 'repository', note: 'siteUrl in site.config.json of sven353/myspikyprofile. Live check pending.' },
+  linkedin: { checked: '2026-10-15', method: 'owner', note: 'Confirmed by Sven.' },
+};
 
 export const nav = [
   { href: '/about', label: 'About' },

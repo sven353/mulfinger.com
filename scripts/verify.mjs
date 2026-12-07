@@ -98,8 +98,8 @@ for (const page of ['advisory/index.html']) {
   const outbound = [...section.matchAll(/<a [^>]*href="https?:\/\/[^"]+"[^>]*>/g)].map((m) => m[0]);
   const bad = outbound.filter((a) => !a.includes('target="_blank"') || !a.includes('rel="noopener noreferrer"'));
   check(`${outbound.length} FAQ outbound links use target=_blank + noopener noreferrer on ${page}`, outbound.length === 4 && bad.length === 0, bad.join(' '));
-  for (const host of ['kuma.partners', 'offsite.kuma.partners', 'theround.kuma.partners', 'neurodisruptors.com']) {
-    check(`FAQ on ${page} links to ${host}`, outbound.some((a) => a.includes(`https://${host}`)));
+  for (const url of ['https://www.kuma.partners/', 'https://www.kuma.partners/offsite/', 'https://www.kuma.partners/round/', 'https://neurodisruptors.com/']) {
+    check(`FAQ on ${page} links to ${url}`, outbound.some((a) => a.includes(`href="${url}"`)));
   }
 }
 
@@ -140,7 +140,7 @@ check('llms-full.txt contains 12 FAQ entries', (llmsFull.match(/^### \d+\. /gm) 
   check('home: final invitation', home.includes('Bring the problem you have not been able to solve.'));
   const order = ['situations-heading', 'thinking-heading', 'background-heading', 'cases-heading', 'voices-heading', 'research-heading', 'paths-heading', 'invite-heading'].map((id) => home.indexOf(`id="${id}"`));
   check('home: chapter order', order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1])), order.join(','));
-  for (const host of ['https://kuma.partners', 'https://offsite.kuma.partners', 'https://neurodisruptors.com']) {
+  for (const host of ['https://www.kuma.partners/', 'https://www.kuma.partners/offsite/', 'https://www.kuma.partners/round/', 'https://neurodisruptors.com/']) {
     const a = [...home.matchAll(new RegExp(`<a [^>]*href="${host.replace(/\./g, '\\.')}"[^>]*>`, 'g'))].map((m) => m[0]);
     check(`home links to ${host} in a new tab`, a.length > 0 && a.every((t) => t.includes('target="_blank"') && t.includes('rel="noopener noreferrer"')));
   }
@@ -210,7 +210,7 @@ const visible = [...htmlFiles, join(DIST, 'llms.txt'), join(DIST, 'llms-full.txt
     const person = graph.find((n) => n['@type'] === 'Person');
     check(`${page}: Person #sven-mulfinger`, person?.['@id'] === 'https://mulfinger.com/#sven-mulfinger');
     check(`${page}: jobTitle set`, JSON.stringify(person?.jobTitle) === JSON.stringify(['Independent executive advisor', 'Founding Partner, Kuma Partners']));
-    check(`${page}: sameAs LinkedIn, Kuma, Neurodisruptors`, ['linkedin.com/in/svenmulfinger', 'kuma.partners', 'neurodisruptors.com'].every((u) => (person?.sameAs ?? []).some((x) => x.includes(u))));
+    check(`${page}: sameAs lists only Sven's own LinkedIn profile, Kuma via worksFor, Neurodisruptors via brand`, JSON.stringify(person?.sameAs) === JSON.stringify(['https://www.linkedin.com/in/svenmulfinger']) && person?.worksFor?.['@id'] === 'https://mulfinger.com/#kuma' && person?.brand?.['@id'] === 'https://mulfinger.com/#neurodisruptors');
     check(`${page}: worksFor Kuma Partners`, graph.some((n) => n['@id'] === person?.worksFor?.['@id'] && n.name === 'Kuma Partners'));
     check(`${page}: no alumniOf (by choice)`, !person?.alumniOf);
     const svc = graph.find((n) => n['@id'] === 'https://mulfinger.com/#executive-advisory');
@@ -262,6 +262,15 @@ const visible = [...htmlFiles, join(DIST, 'llms.txt'), join(DIST, 'llms-full.txt
     check('person data: real portrait at a stable URL, shown on /about, hero alt names Sven in all four languages', person.image?.url === 'https://mulfinger.com/sven-mulfinger.jpg' && existsSync(join(DIST, 'sven-mulfinger.jpg')) && readFileSync(join(DIST, 'about/index.html'), 'utf8').includes('alt="Portrait of Dr. Sven Mulfinger"') && ['', 'es/', 'de/', 'fr/'].every((l) => /<img[^>]*alt="Dr\. Sven Mulfinger (in|en|lors)/.test(readFileSync(join(DIST, `${l}index.html`), 'utf8'))));
     check('forms: empty human_check field in the HTML, set to "passed" only by form.js', (readFileSync(join(DIST, 'index.html'), 'utf8').match(/<input type="hidden" name="human_check" value=""/g) ?? []).length === 1 && readFileSync(join(DIST, 'contact/index.html'), 'utf8').includes('name="human_check" value=""') && readFileSync(join(DIST, 'form.js'), 'utf8').includes("check.value = 'passed'"));
     check('forms: LinkedIn line only after sending (confirmation and /thanks), in the page language, not beside the form', ['index.html', 'es/index.html', 'de/index.html', 'fr/index.html', 'contact/index.html'].every((f) => { const h = readFileSync(join(DIST, f), 'utf8'); const ok = h.match(/<div data-form-success[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? ''; return ok.includes('href="https://www.linkedin.com/in/svenmulfinger"'); }) && readFileSync(join(DIST, 'thanks/index.html'), 'utf8').includes('connect with me on LinkedIn'));
+    // WP1B: entity relationships and providers
+    const byId = (id) => g.find((n) => n['@id'] === `https://mulfinger.com/#${id}`);
+    check('person @id stays https://mulfinger.com/#sven-mulfinger', person?.['@id'] === 'https://mulfinger.com/#sven-mulfinger');
+    check('Kuma Partners organisation at www.kuma.partners, Founding Partner title on the person', byId('kuma')?.['@type'] === 'Organization' && byId('kuma')?.url === 'https://www.kuma.partners/' && JSON.stringify(person.jobTitle).includes('Founding Partner, Kuma Partners') && !/Lead Partner/.test(JSON.stringify(g)));
+    check('Neurodisruptors modelled as a Brand, not an employer or a sameAs profile', byId('neurodisruptors')?.['@type'] === 'Brand' && person.worksFor?.['@id'] !== 'https://mulfinger.com/#neurodisruptors');
+    check('The Round service: provider Kuma Partners, URL www.kuma.partners/round/', byId('service-round')?.provider?.['@id'] === 'https://mulfinger.com/#kuma' && byId('service-round')?.url === 'https://www.kuma.partners/round/');
+    check('offsite service: provider Kuma Partners, URL www.kuma.partners/offsite/', byId('service-offsites')?.provider?.['@id'] === 'https://mulfinger.com/#kuma' && byId('service-offsites')?.url === 'https://www.kuma.partners/offsite/');
+    check('only the 1:1 service is in Sven\'s own offer catalogue', JSON.stringify(byId('executive-advisory')?.hasOfferCatalog?.itemListElement?.map((o) => o.itemOffered['@id'])) === JSON.stringify(['https://mulfinger.com/#service-1to1']));
+    check('every @id reference in the graph resolves', (() => { const ids = new Set(g.map((n) => n['@id']).filter(Boolean)); const refs = JSON.stringify(g).match(/\{"@id":"[^"]+"\}/g) ?? []; return refs.every((r) => ids.has(JSON.parse(r)['@id'])); })());
     check('share image description in the page language on /es, /de and /fr', ['es', 'de', 'fr'].every((l) => !/<meta property="og:image:alt" content="Dr\. Sven Mulfinger, independent/.test(readFileSync(join(DIST, `${l}/index.html`), 'utf8'))));
   }
   check('llms files: current locations and serial entrepreneur, no retired slogan', [llms, full].every((t) => t.includes('Munich and Brussels') && /serial entrepreneur and CEO/i.test(t)) && !/slow down to speed up/i.test(full));
@@ -273,7 +282,7 @@ const visible = [...htmlFiles, join(DIST, 'llms.txt'), join(DIST, 'llms-full.txt
     const all = ['index.html', 'about/index.html', 'advisory/index.html', 'llms.txt', 'llms-full.txt'].map((f) => readFileSync(join(DIST, f), 'utf8')).join('\n');
     check('Phase 2 facts: Dr.-Ing. TUM, practice since 2017, Founding Partner, Dana, book published; no MaterFly, Lead Partner, chemical engineering, forthcoming or locale alternates', ['Dr.-Ing.', 'Technische Universität München', 'since 2017', 'Founding Partner', 'Dana', '979-8198302129', 'Outcomes as reported by the clients'].every((k) => all.includes(k)) && !/MaterFly|Lead Partner|chemical engineering|forthcoming|og:locale:alternate/i.test(all));
   }
-  check('sitemap carries lastmod dates', /<lastmod>\d{4}-\d{2}-\d{2}/.test(readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8')));
+  check('sitemap carries no build-time lastmod (no reliable modification dates yet)', !/<lastmod>/.test(readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8')));
   const frankfurt = visible.filter((f) => readFileSync(f, 'utf8').includes('Frankfurt')).map((f) => relative(DIST, f));
   check('Frankfurt not claimed (not confirmed)', frankfurt.length === 0, frankfurt.join(', '));
 }
@@ -324,7 +333,7 @@ for (const page of ['about/index.html', 'advisory/index.html', 'contact/index.ht
 {
   const adv = readFileSync(join(DIST, 'advisory/index.html'), 'utf8');
   check('advisory: in scope and deliberately out of scope', adv.includes('In scope') && adv.includes('Deliberately out of scope'));
-  check('advisory: quiet routing to Kuma and The Round, no duplicate path cards', adv.includes('id="the-round"') && !adv.includes('1:1 advisory session') && ['kuma.partners', 'theround.kuma.partners', 'offsite.kuma.partners'].every((h) => adv.includes(`href="https://${h}"`)));
+  check('advisory: quiet routing to Kuma and The Round, no duplicate path cards', adv.includes('id="the-round"') && !adv.includes('1:1 advisory session') && ['https://www.kuma.partners/', 'https://www.kuma.partners/round/', 'https://www.kuma.partners/offsite/'].every((u) => adv.includes(`href="${u}"`)));
   check('advisory: its own closing invitation', adv.includes('Start with a first conversation.') && !adv.includes('Bring the problem you have not been able to solve.'));
   const about = readFileSync(join(DIST, 'about/index.html'), 'utf8');
   check('about: three sources of judgement and closing invitation', about.includes('Three sources of judgement.') && about.includes('id="invite-heading"'));
@@ -380,6 +389,24 @@ check('old 20+ case-study figure retired', !visible.some((f) => /more than 20 ca
 }
 
 // Report
+
+// WP1B: obsolete hosts and canonical destinations in every public file
+{
+  const publicFiles = [...htmlFiles, join(DIST, 'llms.txt'), join(DIST, 'llms-full.txt'), join(DIST, 'robots.txt'), ...readdirSync(DIST).filter((f) => f.startsWith('sitemap')).map((f) => join(DIST, f))];
+  const hits = publicFiles.filter((f) => /theround\.kuma\.partners|offsite\.kuma\.partners|https?:\/\/kuma\.partners/.test(readFileSync(f, 'utf8')));
+  check('no obsolete hosts (theround.kuma.partners, offsite.kuma.partners, apex kuma.partners) in public output', hits.length === 0, hits.map((f) => f.replace(DIST, '')).join(' '));
+  const siteSrc = readFileSync(new URL('../src/data/site.ts', import.meta.url), 'utf8');
+  const linkKeys = [...siteSrc.match(/links: \{([\s\S]*?)\n  \},/)[1].matchAll(/^\s+(\w+):/gm)].map((m) => m[1]);
+  const checkKeys = [...siteSrc.match(/linkChecks[^=]*= \{([\s\S]*?)\n\};/)[1].matchAll(/^\s+(\w+): \{ checked: '\d{4}-\d{2}-\d{2}'/gm)].map((m) => m[1]);
+  check('every external destination in site.links has a dated verification entry', linkKeys.length > 0 && linkKeys.every((k) => checkKeys.includes(k)), linkKeys.filter((k) => !checkKeys.includes(k)).join(','));
+  const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
+  check('robots.txt: open policy kept (search, retrieval and training agents allowed), sitemap listed', ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'].every((a) => robots.includes(`User-agent: ${a}\nAllow: /`)) && !/Disallow: \/\s*$/m.test(robots) && robots.includes('Sitemap: https://mulfinger.com/sitemap-index.xml'));
+  const keyFiles = readdirSync(DIST).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+  const wf = readFileSync(new URL('../.github/workflows/indexnow.yml', import.meta.url), 'utf8');
+  check('IndexNow: key file at the site root contains its own name and matches the workflow', keyFiles.length === 1 && readFileSync(join(DIST, keyFiles[0]), 'utf8').trim() === keyFiles[0].slice(0, -4) && wf.includes(keyFiles[0].slice(0, -4)));
+  check('IndexNow: build.txt carries the commit for the deploy check', existsSync(join(DIST, 'build.txt')));
+}
+
 const failed = results.filter((r) => !r.ok);
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? `  ${r.detail}` : ''}`);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
