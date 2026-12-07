@@ -2,6 +2,25 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
+## Project stage (7 December 2026, WP3)
+
+WP3 Package A (this repository) prepared: error pages with the Mulfinger monster (404 and 410 templates, served with their real status), canonical entity IDs shared with Kuma Partners and Neurodisruptors, two contextual links, owner-confirmed corrections (in-person 1:1 advisory in Barcelona, Madrid, Munich and Brussels; Lead Facilitator of The Round in machine-readable descriptions), internal links with trailing slashes, the incremental IndexNow workflow. Packages B (sven353/neurodisruptors) and C (sven353/kumapartners) are delivered separately. The historical Wix and HubSpot URL migration map awaits approval; no redirect for old URLs has been added or changed.
+
+### WP3 change register (Package A)
+
+| File | Change | Reason | Master PDF ref | Visible? | Approval | Verified |
+|---|---|---|---|---|---|---|
+| .github/workflows/indexnow.yml | Incremental IndexNow workflow (WP1B version) | GitHub still had the full-sitemap version | R13 | No | Approved WP1B/WP3 | Build and local diff test; live run after upload |
+| src/components/Seo.astro | Kuma Partners, Neurodisruptors and the book referenced by their canonical IDs; Round description names the Lead Facilitator; 1:1 service cities | One entity per thing across sites; owner confirmations 7 Dec 2026 | R10, D6 | No | Approved | 218 checks |
+| src/components/ErrorPage.astro, Monster.astro, src/pages/404.astro, 410.astro | Shared error template with the monster illustration | WP3 creative brief | Revision 2 | Yes (error pages only) | Approved | Screenshots 390 and 1280 px |
+| netlify.toml | Template addresses forced to 404 and 410 | An error page must never answer 200 (/404 and /404.html did) | Revision 2 | No | Approved | Live check after upload |
+| scripts/trailing-slash.mjs, package.json | Internal page links written with their trailing slash | Live check: /about answered 301 to /about/ | WP3 section 10 | No (href only) | Approved scope | 218 checks |
+| src/pages/index.astro | "spiky cognitive profile" links to myspikyprofile.com | Contextual link | Link 4 | Link only | Approved | Visual diff |
+| src/data/faq.ts | "spiky cognitive profiles" links to neurodisruptors.com/spiky-profile/; cities | Contextual link; owner correction | Link 5 | Link and cities | Approved | Visual diff |
+| src/components/Paths.astro, src/pages/advisory.astro, src/data/langPages.ts, llms files | Cities for in-person 1:1 advisory | Owner correction 7 Dec 2026 | Q4 | Yes, one phrase each | Approved | Text diff |
+| astro.config.mjs | 404 and 410 excluded from the sitemap | Error templates never indexable | Revision 2 | No | Approved | Check |
+| scripts/verify.mjs | 11 new checks (218 in total) | Regression protection | WP3 section 18 | No | | Pass |
+
 ## Project stage (7 December 2026)
 
 WP1A audit accepted (`docs/seo-geo-audit.md`). WP1B, technical foundations, delivered: canonical external destinations, corrected entity relationships in the JSON-LD, sitemap without fabricated dates, documented crawler policy, IndexNow and new regression checks. Standards for every page: `DISCOVERABILITY.md`.
@@ -153,7 +172,7 @@ The free Netlify tier includes 100 submissions per month.
 
 ## GEO layer
 
-Entity graph (`src/components/Seo.astro`, in the `<head>` of every page): Person `#sven-mulfinger` (permanent id; jobTitle, slogan, knowsAbout, sameAs LinkedIn only, worksFor Kuma Partners, brand Neurodisruptors, IESE and IE affiliation), Organization `#kuma`, Brand `#neurodisruptors`, ProfessionalService `#executive-advisory` whose offer catalogue holds only the 1:1 service, four Service nodes (1:1 by Sven; The Round, offsites and team work provided by Kuma Partners), WebSite, WebPage, and FAQPage on /advisory only. No alumniOf, by Sven's choice.
+Entity graph (`src/components/Seo.astro`, in the `<head>` of every page): Person `#sven-mulfinger` (permanent id; jobTitle, slogan, knowsAbout, sameAs LinkedIn only, worksFor Kuma Partners, brand Neurodisruptors, IESE and IE affiliation), Organization `https://www.kuma.partners/#organization` and Brand `https://neurodisruptors.com/#organization` (the IDs those sites publish), Book `https://neurodisruptors.com/about/#book`, ProfessionalService `#executive-advisory` whose offer catalogue holds only the 1:1 service, four Service nodes (1:1 by Sven; The Round, offsites and team work provided by Kuma Partners), WebSite, WebPage, and FAQPage on /advisory only. No alumniOf, by Sven's choice.
 
 `robots.txt` explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended and Applebot-Extended. This open policy, including training crawlers, is Sven's decision of 7 December 2026; the reasoning and the four crawler purposes are in `DISCOVERABILITY.md`. IndexNow: see `DISCOVERABILITY.md`.
 
@@ -190,6 +209,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-07 (v76, WP3 Package A): Error pages with the Mulfinger monster, a shared ErrorPage component with an inline SVG for 404 (lost, map upside down) and 410 (page eaten); /404, /404.html and /410/ forced to their error status in netlify.toml. Canonical external IDs for Kuma Partners (https://www.kuma.partners/#organization), Neurodisruptors (https://neurodisruptors.com/#organization) and the book (https://neurodisruptors.com/about/#book). In-person 1:1 advisory in Barcelona, Madrid, Munich and Brussels (owner confirmation) on home, /advisory, FAQ, language pages, JSON-LD and llms files. The Round described with Sven as Lead Facilitator in machine-readable text. Contextual links to myspikyprofile.com and the Neurodisruptors Spiky Profile page. Post-build trailing-slash step for internal links. Incremental IndexNow workflow. 218 checks.
 - 2026-12-07 (v75, WP1B): Technical foundations. External destinations moved to their canonical addresses (www.kuma.partners/, /round/ and /offsite/; the retired theround and offsite subdomains removed from all public output) with dated verification entries in `linkChecks`. JSON-LD: sameAs limited to LinkedIn, Neurodisruptors as a Brand, The Round and a new offsites Service provided by Kuma Partners, Sven's offer catalogue limited to 1:1 advisory, Person id unchanged. The Round described as on its live page (confidential CEO peer board, 12 to 15 members, monthly half-day board, candidate review) in the paths section, FAQ, advisory and llms files. Sitemap without build-time lastmod. IndexNow workflow rewritten from full-sitemap submission after a fixed 5-minute wait to incremental submission after a confirmed deploy (`scripts/indexnow.mjs`, `dist/build.txt` marker). `DISCOVERABILITY.md` and the WP1A audit in `docs/`. 207 checks.
 
 - 2026-10-16 (v20): Reading rhythm: bold lead-ins on the three situations, paragraph measure capped at 40ch, alternating paper and mist sections, grouped engagement paths, four-step process on one continuous timeline axis (vertical on mobile).

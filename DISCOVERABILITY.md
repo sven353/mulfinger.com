@@ -8,6 +8,17 @@ Applies to every public page. Adapted from the Neurodisruptors standards for thi
 - Every indexable page has a self-referencing canonical built from its path. Never canonicalise one page to another or to another domain.
 - Legal, privacy and thanks pages are noindex and stay out of the sitemap.
 
+## Error pages (WP3)
+
+- Any missing path gets dist/404.html with HTTP 404 (Netlify default). Retired content gets /410/index.html with HTTP 410 through an explicit rule per path in netlify.toml, added only after the migration map is approved.
+- The template addresses /404, /404.html and /410/ are forced to their error status; no error page ever answers 200.
+- Error pages are noindex, excluded from the sitemap and link home with a plain crawlable link to /. The monster is decorative inline SVG (aria-hidden), so the status, headline and link carry the meaning.
+- Permanent redirects stay immediate 301s in netlify.toml: no intermediate page, delay or JavaScript.
+
+## Internal links
+
+- Internal page links use the trailing slash of the canonical URL (/about/, not /about). scripts/trailing-slash.mjs enforces this after every build, and a check fails if a slashless page link remains.
+
 ## Metadata
 
 - One `h1` per page. Title 60 characters or fewer, description 70 to 160 characters, unique per page and language (checked).
@@ -28,8 +39,10 @@ Applies to every public page. Adapted from the Neurodisruptors standards for thi
 
 - Person `https://mulfinger.com/#sven-mulfinger` is permanent. Never rename it. Every page and every future article references this `@id` for authorship.
 - `sameAs` lists only profiles of Sven himself (currently LinkedIn). Organisations and brands never go in `sameAs`.
-- Kuma Partners: Organization `#kuma`, linked from the Person by `worksFor`; title "Founding Partner, Kuma Partners". Never "Lead Partner".
-- Neurodisruptors: Brand `#neurodisruptors`, linked from the Person by `brand`. It is a brand Sven runs, not an employer.
+- Kuma Partners: its own canonical ID `https://www.kuma.partners/#organization` (published by www.kuma.partners), linked from the Person by `worksFor`; title "Founding Partner, Kuma Partners". Never "Lead Partner". Sven is also Lead Facilitator of The Round (owner confirmation 7 Dec 2026).
+- Neurodisruptors: its own canonical ID `https://neurodisruptors.com/#organization` (type Brand, published by neurodisruptors.com), linked from the Person by `brand`. It is a brand Sven runs, not an employer.
+- The book uses one ID on every site: `https://neurodisruptors.com/about/#book`. Author credits differ between the sites and stay open until checked against the Amazon listing.
+- The same Person ID `https://mulfinger.com/#sven-mulfinger` is used on mulfinger.com, www.kuma.partners and neurodisruptors.com.
 - Services: only the 1:1 Executive Advisory is Sven's own offer (`#service-1to1`, in his offer catalogue). The Round (`#service-round`), executive offsites (`#service-offsites`) and leadership team work (`#service-kuma`) are provided by Kuma Partners.
 - Book `#book`: authors exactly as on the Amazon listing.
 - Everything in the graph must be visible on the site. No ratings, reviews, SearchAction or speculative relationships. Every `@id` reference must resolve (checked).

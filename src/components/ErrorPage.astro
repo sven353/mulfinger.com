@@ -1,0 +1,42 @@
+---
+// Shared error template for 404 and 410 (WP3). Netlify serves dist/404.html with a real 404 for any
+// missing path; netlify.toml serves dist/410/index.html with status 410 for retired paths and makes the
+// template addresses themselves return their error status, so no error page is ever served with 200.
+// Error pages are noindex and kept out of the sitemap (astro.config.mjs, scripts/verify.mjs).
+import Layout from '../layouts/Layout.astro';
+import Monster from './Monster.astro';
+interface Props { status: 404 | 410 }
+const { status } = Astro.props;
+const copy = {
+  404: {
+    title: 'Page not found | Sven Mulfinger',
+    headline: 'Even monsters lose their way.',
+    text: 'This page seems to have wandered off. Let’s get you back on familiar ground.',
+    variant: 'lost' as const,
+    label: 'Error 404 · Page not found',
+  },
+  410: {
+    title: 'Page retired | Sven Mulfinger',
+    headline: 'The monster ate this page.',
+    text: 'Some things are better left in the past. This page has retired, but there’s plenty more to explore.',
+    variant: 'fed' as const,
+    label: 'Error 410 · Page retired',
+  },
+}[status];
+---
+<Layout title={copy.title} noindex>
+  <section class="container-x pt-10 pb-20 md:py-32">
+    <div class="grid gap-10 md:grid-cols-12 md:gap-10 items-center">
+      <div class="md:col-span-6 lg:col-span-6 order-2 md:order-1">
+        <p class="label text-steel">{copy.label}</p>
+        <p class="mt-4 display text-[5.5rem] md:text-[8rem] leading-none text-ink" aria-hidden="true">{status}</p>
+        <h1 class="mt-6 display text-4xl md:text-5xl">{copy.headline}</h1>
+        <p class="mt-6 reading max-w-md">{copy.text}</p>
+        <a href="/" class="mt-10 inline-block link text-[0.9375rem]">Back to the homepage</a>
+      </div>
+      <div class="md:col-span-6 lg:col-span-5 lg:col-start-8 order-1 md:order-2">
+        <Monster variant={copy.variant} class="block w-full max-w-[220px] md:max-w-[380px] mx-auto h-auto" />
+      </div>
+    </div>
+  </section>
+</Layout>

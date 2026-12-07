@@ -97,7 +97,7 @@ for (const page of ['advisory/index.html']) {
   check(`no outbound links outside expanded context on ${page}`, leaked.length === 0);
   const outbound = [...section.matchAll(/<a [^>]*href="https?:\/\/[^"]+"[^>]*>/g)].map((m) => m[0]);
   const bad = outbound.filter((a) => !a.includes('target="_blank"') || !a.includes('rel="noopener noreferrer"'));
-  check(`${outbound.length} FAQ outbound links use target=_blank + noopener noreferrer on ${page}`, outbound.length === 4 && bad.length === 0, bad.join(' '));
+  check(`${outbound.length} FAQ outbound links use target=_blank + noopener noreferrer on ${page}`, outbound.length === 5 && bad.length === 0, bad.join(' '));
   for (const url of ['https://www.kuma.partners/', 'https://www.kuma.partners/offsite/', 'https://www.kuma.partners/round/', 'https://neurodisruptors.com/']) {
     check(`FAQ on ${page} links to ${url}`, outbound.some((a) => a.includes(`href="${url}"`)));
   }
@@ -113,7 +113,7 @@ check('llms-full.txt contains 12 FAQ entries', (llmsFull.match(/^### \d+\. /gm) 
   check('home: reassurance note next to the primary button', home.includes('I read every message myself. No obligation to continue.') && !home.includes('Confidential. Direct. No obligation'));
   {
     const band = home.match(/<section id="contact"[^>]*tone-accent[\s\S]*?<\/section>/)?.[0] ?? '';
-    check('invite: petrol band with the short Netlify form (name, email, message, consent), full form linked', band.includes('name="first-conversation"') && band.includes('data-netlify="true"') && band.includes('name="form-name" value="first-conversation"') && ['full_name', 'email', 'decision_challenge', 'privacy_consent'].every((n) => band.includes(`name="${n}"`)) && !band.includes('role_organisation') && band.includes('href="/contact"'));
+    check('invite: petrol band with the short Netlify form (name, email, message, consent), full form linked', band.includes('name="first-conversation"') && band.includes('data-netlify="true"') && band.includes('name="form-name" value="first-conversation"') && ['full_name', 'email', 'decision_challenge', 'privacy_consent'].every((n) => band.includes(`name="${n}"`)) && !band.includes('role_organisation') && band.includes('href="/contact/"'));
     check('invite band on home, about and advisory; full form only on /contact', ['index.html', 'about/index.html', 'advisory/index.html'].every((f) => readFileSync(join(DIST, f), 'utf8').includes('tone-accent')) && !readFileSync(join(DIST, 'contact/index.html'), 'utf8').includes('first-conversation'));
   }
   const hero = home.match(/<section aria-labelledby="hero-heading"[\s\S]*?<\/section>/)?.[0] ?? '';
@@ -176,7 +176,7 @@ for (const page of ['legal/index.html', 'privacy/index.html']) {
   }
   const noFooter = htmlFiles.filter((f) => {
     const footer = readFileSync(f, 'utf8').match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
-    return !(footer.includes('href="/privacy"') && footer.includes('href="/legal"'));
+    return !(footer.includes('href="/privacy/"') && footer.includes('href="/legal/"'));
   }).map((f) => relative(DIST, f));
   check('footer links to /privacy and /legal on every page', noFooter.length === 0, noFooter.join(', '));
   const contactHtml = readFileSync(join(DIST, 'contact/index.html'), 'utf8');
@@ -210,7 +210,7 @@ const visible = [...htmlFiles, join(DIST, 'llms.txt'), join(DIST, 'llms-full.txt
     const person = graph.find((n) => n['@type'] === 'Person');
     check(`${page}: Person #sven-mulfinger`, person?.['@id'] === 'https://mulfinger.com/#sven-mulfinger');
     check(`${page}: jobTitle set`, JSON.stringify(person?.jobTitle) === JSON.stringify(['Independent executive advisor', 'Founding Partner, Kuma Partners']));
-    check(`${page}: sameAs lists only Sven's own LinkedIn profile, Kuma via worksFor, Neurodisruptors via brand`, JSON.stringify(person?.sameAs) === JSON.stringify(['https://www.linkedin.com/in/svenmulfinger']) && person?.worksFor?.['@id'] === 'https://mulfinger.com/#kuma' && person?.brand?.['@id'] === 'https://mulfinger.com/#neurodisruptors');
+    check(`${page}: sameAs lists only Sven's own LinkedIn profile, Kuma via worksFor, Neurodisruptors via brand`, JSON.stringify(person?.sameAs) === JSON.stringify(['https://www.linkedin.com/in/svenmulfinger']) && person?.worksFor?.['@id'] === 'https://www.kuma.partners/#organization' && person?.brand?.['@id'] === 'https://neurodisruptors.com/#organization');
     check(`${page}: worksFor Kuma Partners`, graph.some((n) => n['@id'] === person?.worksFor?.['@id'] && n.name === 'Kuma Partners'));
     check(`${page}: no alumniOf (by choice)`, !person?.alumniOf);
     const svc = graph.find((n) => n['@id'] === 'https://mulfinger.com/#executive-advisory');
@@ -240,7 +240,7 @@ const visible = [...htmlFiles, join(DIST, 'llms.txt'), join(DIST, 'llms-full.txt
   }
   {
     const rp = readFileSync(join(DIST, 'recommendations/index.html'), 'utf8');
-    check('/recommendations: 14 entries, full text inside native details, blockquote cite, no Review schema, linked from home, footer and llms files', (rp.match(/<article id=/g) ?? []).length === 14 && (rp.match(/<details class="mt-4 group"/g) ?? []).length === 14 && rp.includes('<blockquote cite="https://www.linkedin.com/in/svenmulfinger/details/recommendations/"') && rp.includes('jointly develop a teaching case (TRND AG)') && !/"@type":"(Review|AggregateRating)"/.test(rp) && readFileSync(join(DIST, 'index.html'), 'utf8').includes('href="/recommendations"') && rp.includes('href="/recommendations"') && llms.includes('/recommendations') && full.includes('## LinkedIn recommendations, full text') && readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').includes('/recommendations'));
+    check('/recommendations: 14 entries, full text inside native details, blockquote cite, no Review schema, linked from home, footer and llms files', (rp.match(/<article id=/g) ?? []).length === 14 && (rp.match(/<details class="mt-4 group"/g) ?? []).length === 14 && rp.includes('<blockquote cite="https://www.linkedin.com/in/svenmulfinger/details/recommendations/"') && rp.includes('jointly develop a teaching case (TRND AG)') && !/"@type":"(Review|AggregateRating)"/.test(rp) && readFileSync(join(DIST, 'index.html'), 'utf8').includes('href="/recommendations/"') && rp.includes('href="/recommendations/"') && llms.includes('/recommendations') && full.includes('## LinkedIn recommendations, full text') && readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').includes('/recommendations'));
   }
   {
     const L = { es: 'es-ES', de: 'de-DE', fr: 'fr-FR' };
@@ -263,12 +263,12 @@ const visible = [...htmlFiles, join(DIST, 'llms.txt'), join(DIST, 'llms-full.txt
     check('forms: empty human_check field in the HTML, set to "passed" only by form.js', (readFileSync(join(DIST, 'index.html'), 'utf8').match(/<input type="hidden" name="human_check" value=""/g) ?? []).length === 1 && readFileSync(join(DIST, 'contact/index.html'), 'utf8').includes('name="human_check" value=""') && readFileSync(join(DIST, 'form.js'), 'utf8').includes("check.value = 'passed'"));
     check('forms: LinkedIn line only after sending (confirmation and /thanks), in the page language, not beside the form', ['index.html', 'es/index.html', 'de/index.html', 'fr/index.html', 'contact/index.html'].every((f) => { const h = readFileSync(join(DIST, f), 'utf8'); const ok = h.match(/<div data-form-success[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? ''; return ok.includes('href="https://www.linkedin.com/in/svenmulfinger"'); }) && readFileSync(join(DIST, 'thanks/index.html'), 'utf8').includes('connect with me on LinkedIn'));
     // WP1B: entity relationships and providers
-    const byId = (id) => g.find((n) => n['@id'] === `https://mulfinger.com/#${id}`);
+    const byId = (id) => g.find((n) => n['@id'] === ({ kuma: 'https://www.kuma.partners/#organization', neurodisruptors: 'https://neurodisruptors.com/#organization', book: 'https://neurodisruptors.com/about/#book' }[id] ?? `https://mulfinger.com/#${id}`));
     check('person @id stays https://mulfinger.com/#sven-mulfinger', person?.['@id'] === 'https://mulfinger.com/#sven-mulfinger');
     check('Kuma Partners organisation at www.kuma.partners, Founding Partner title on the person', byId('kuma')?.['@type'] === 'Organization' && byId('kuma')?.url === 'https://www.kuma.partners/' && JSON.stringify(person.jobTitle).includes('Founding Partner, Kuma Partners') && !/Lead Partner/.test(JSON.stringify(g)));
-    check('Neurodisruptors modelled as a Brand, not an employer or a sameAs profile', byId('neurodisruptors')?.['@type'] === 'Brand' && person.worksFor?.['@id'] !== 'https://mulfinger.com/#neurodisruptors');
-    check('The Round service: provider Kuma Partners, URL www.kuma.partners/round/', byId('service-round')?.provider?.['@id'] === 'https://mulfinger.com/#kuma' && byId('service-round')?.url === 'https://www.kuma.partners/round/');
-    check('offsite service: provider Kuma Partners, URL www.kuma.partners/offsite/', byId('service-offsites')?.provider?.['@id'] === 'https://mulfinger.com/#kuma' && byId('service-offsites')?.url === 'https://www.kuma.partners/offsite/');
+    check('Neurodisruptors modelled as a Brand, not an employer or a sameAs profile', byId('neurodisruptors')?.['@type'] === 'Brand' && person.worksFor?.['@id'] !== 'https://neurodisruptors.com/#organization');
+    check('The Round service: provider Kuma Partners, URL www.kuma.partners/round/', byId('service-round')?.provider?.['@id'] === 'https://www.kuma.partners/#organization' && byId('service-round')?.url === 'https://www.kuma.partners/round/');
+    check('offsite service: provider Kuma Partners, URL www.kuma.partners/offsite/', byId('service-offsites')?.provider?.['@id'] === 'https://www.kuma.partners/#organization' && byId('service-offsites')?.url === 'https://www.kuma.partners/offsite/');
     check('only the 1:1 service is in Sven\'s own offer catalogue', JSON.stringify(byId('executive-advisory')?.hasOfferCatalog?.itemListElement?.map((o) => o.itemOffered['@id'])) === JSON.stringify(['https://mulfinger.com/#service-1to1']));
     check('every @id reference in the graph resolves', (() => { const ids = new Set(g.map((n) => n['@id']).filter(Boolean)); const refs = JSON.stringify(g).match(/\{"@id":"[^"]+"\}/g) ?? []; return refs.every((r) => ids.has(JSON.parse(r)['@id'])); })());
     check('share image description in the page language on /es, /de and /fr', ['es', 'de', 'fr'].every((l) => !/<meta property="og:image:alt" content="Dr\. Sven Mulfinger, independent/.test(readFileSync(join(DIST, `${l}/index.html`), 'utf8'))));
@@ -405,6 +405,33 @@ check('old 20+ case-study figure retired', !visible.some((f) => /more than 20 ca
   const wf = readFileSync(new URL('../.github/workflows/indexnow.yml', import.meta.url), 'utf8');
   check('IndexNow: key file at the site root contains its own name and matches the workflow', keyFiles.length === 1 && readFileSync(join(DIST, keyFiles[0]), 'utf8').trim() === keyFiles[0].slice(0, -4) && wf.includes(keyFiles[0].slice(0, -4)));
   check('IndexNow: build.txt carries the commit for the deploy check', existsSync(join(DIST, 'build.txt')));
+}
+
+
+// WP3: error templates, canonical entity references, contextual links, cities, trailing slashes
+{
+  const t404 = readFileSync(join(DIST, '404.html'), 'utf8');
+  const t410 = readFileSync(join(DIST, '410/index.html'), 'utf8');
+  const errOk = (h, code, head) => h.includes('<meta name="robots" content="noindex, nofollow"') && h.includes(head) && h.includes('<a href="/" class="mt-10 inline-block link') && h.includes('Back to the homepage') && /<svg[^>]*aria-hidden="true"[^>]*focusable="false"/.test(h) && h.includes(`>${code}</p>`) && h.includes('<h1');
+  check('404 template: monster, status, headline, homepage link without JavaScript, noindex', errOk(t404, 404, 'Even monsters lose their way.') && t404.includes('This page seems to have wandered off. Let’s get you back on familiar ground.'));
+  check('410 template: monster, status, headline, homepage link without JavaScript, noindex', errOk(t410, 410, 'The monster ate this page.') && t410.includes('Some things are better left in the past. This page has retired, but there’s plenty more to explore.'));
+  const svgBytes = (t404.match(/<svg[\s\S]*?<\/svg>/)?.[0] ?? '').length;
+  check(`monster SVG inline and light (${svgBytes} bytes, under 8 KB), no external image`, svgBytes > 0 && svgBytes < 8192 && !/<img[^>]*monster/i.test(t404));
+  const sm = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+  check('error templates are not in the sitemap', !/\/(404|410)/.test(sm));
+  const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
+  check('netlify.toml: template addresses forced to 404 and 410, never 200', /from = "\/404\.html"\s+to = "\/404\.html"\s+status = 404\s+force = true/.test(toml) && /from = "\/410"\s+to = "\/410\/index\.html"\s+status = 410\s+force = true/.test(toml));
+  check('working redirects kept (www to apex, /about-me, /blog/*, sitemap)', ['from = "https://www.mulfinger.com/*"', 'from = "/about-me"', 'from = "/blog/*"', 'from = "/sitemap.xml"'].every((x) => toml.includes(x)));
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const g = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+  const ids = new Set(g.map((n) => n['@id']));
+  check('canonical external entity IDs: Kuma Organization, Neurodisruptors Brand, shared Book; no local copies', ids.has('https://www.kuma.partners/#organization') && ids.has('https://neurodisruptors.com/#organization') && ids.has('https://neurodisruptors.com/about/#book') && !['#kuma', '#neurodisruptors', '#book'].some((x) => ids.has('https://mulfinger.com/' + x)));
+  check('Person @id unchanged and The Round description names the Lead Facilitator role', ids.has('https://mulfinger.com/#sven-mulfinger') && /Lead Facilitator/.test(JSON.stringify(g.find((n) => n['@id'] === 'https://mulfinger.com/#service-round'))));
+  check('contextual links: research wording to myspikyprofile.com, FAQ wording to the Neurodisruptors Spiky Profile page', home.includes('<a href="https://myspikyprofile.com/" target="_blank" rel="noopener noreferrer" class="link">spiky cognitive profile') && readFileSync(join(DIST, 'advisory/index.html'), 'utf8').includes('href="https://neurodisruptors.com/spiky-profile/"'));
+  const pub = [...htmlFiles, join(DIST, 'llms.txt'), join(DIST, 'llms-full.txt')].map((f) => readFileSync(f, 'utf8')).join('\n');
+  check('in-person 1:1 advisory cities: no remaining "Barcelona or Madrid" wording in any language', !/Barcelona or Madrid|Barcelona oder Madrid|Barcelona o Madrid|Barcelone ou Madrid|Barcelona, Madrid or online/.test(pub));
+  const slashless = htmlFiles.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/href="\/([a-z0-9-]+)(#[^"]*)?"/g)].map((m) => m[1])).filter((p) => existsSync(join(DIST, p, 'index.html')));
+  check('internal page links carry the trailing slash of their canonical URL (no redirect hop)', slashless.length === 0, [...new Set(slashless)].join(','));
 }
 
 const failed = results.filter((r) => !r.ok);

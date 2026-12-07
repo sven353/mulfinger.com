@@ -32,6 +32,13 @@ const imageUrl = new URL(image, site.url).href;
 // sameAs lists only profiles of Sven himself (WP1B). Kuma Partners is linked through worksFor,
 // Neurodisruptors through brand. Add a profile here only once it is verified as his.
 const sameAs = [site.links.linkedin].filter(Boolean);
+// Canonical identifiers owned by the other sites (WP3, checked in their repositories and live on 7 Dec 2026):
+// Kuma Partners publishes its Organization as https://www.kuma.partners/#organization (Organization);
+// Neurodisruptors publishes its Brand as https://neurodisruptors.com/#organization (type Brand);
+// the book is described on both sites under one identifier, https://neurodisruptors.com/about/#book.
+const KUMA_ID = 'https://www.kuma.partners/#organization';
+const ND_ID = 'https://neurodisruptors.com/#organization';
+const BOOK_ID = 'https://neurodisruptors.com/about/#book';
 
 const services = [
   {
@@ -39,7 +46,7 @@ const services = [
     '@id': `${site.url}/#service-1to1`,
     name: '1:1 Executive Advisory',
     serviceType: 'Executive advisory',
-    description: 'Confidential thought partnership for founders, CEOs and C-suite leaders carrying the final call. 6 or 12-month retainer with fortnightly sessions, online or in person in Barcelona or Madrid.',
+    description: 'Confidential thought partnership for founders, CEOs and C-suite leaders carrying the final call. 6 or 12-month retainer with fortnightly sessions, online or in person in Barcelona, Madrid, Munich or Brussels.',
     url: `${site.url}/advisory`,
     provider: { '@id': `${site.url}/#sven-mulfinger` },
     areaServed: 'Europe',
@@ -50,10 +57,10 @@ const services = [
     '@id': `${site.url}/#service-round`,
     name: 'The Round',
     serviceType: 'CEO peer advisory board',
-    description: 'Confidential CEO peer board in Barcelona for founders and CEOs: 12 to 15 vetted members, a monthly half-day board and monthly 1:1 sparring with Dr. Sven Mulfinger. Admission by candidate review.',
+    description: 'Confidential CEO peer board in Barcelona for founders and CEOs, provided by Kuma Partners: 12 to 15 vetted members, a monthly half-day board and monthly 1:1 sparring with Dr. Sven Mulfinger, its Lead Facilitator. Admission by candidate review.',
     url: site.links.round,
     // Provided by Kuma Partners, not by Sven personally (WP1B).
-    provider: { '@id': `${site.url}/#kuma` },
+    provider: { '@id': KUMA_ID },
     areaServed: 'Barcelona, Europe',
   },
   {
@@ -63,7 +70,7 @@ const services = [
     serviceType: 'Executive team alignment and strategic offsites',
     description: 'Executive team alignment, decision governance, strategic offsites and the 14-Day Leadership Friction Diagnostic.',
     url: site.links.kuma,
-    provider: { '@id': `${site.url}/#kuma` },
+    provider: { '@id': KUMA_ID },
     areaServed: 'Europe',
   },
   {
@@ -73,7 +80,7 @@ const services = [
     serviceType: 'Executive offsite design and facilitation',
     description: 'Leadership team and company offsites designed and facilitated by the Kuma Partners partner team, of which Dr. Sven Mulfinger is a Founding Partner.',
     url: site.links.offsite,
-    provider: { '@id': `${site.url}/#kuma` },
+    provider: { '@id': KUMA_ID },
     areaServed: 'Europe',
   },
 ];
@@ -110,9 +117,9 @@ const jsonLd = {
       description: site.profile,
       knowsLanguage: site.languages,
       address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
-      worksFor: { '@id': `${site.url}/#kuma` },
+      worksFor: { '@id': KUMA_ID },
       // Neurodisruptors is a brand Sven founded and runs as an individual, not an employer (stated 2026-11-30).
-      brand: { '@id': `${site.url}/#neurodisruptors` },
+      brand: { '@id': ND_ID },
       // IESE: guest speaker since 2014 and protagonist of Prof. Klueter's teaching case (his recommendation and posts, checked 2026-11-08). IE Business School confirmed 2026-10-15. No alumniOf by Sven's choice.
       affiliation: [
         { '@type': 'CollegeOrUniversity', name: 'IESE Business School', url: 'https://www.iese.edu' },
@@ -132,11 +139,11 @@ const jsonLd = {
       ],
       sameAs,
       workLocation: ['Barcelona', 'Madrid', 'Munich', 'Brussels'].map((c) => ({ '@type': 'Place', name: c })),
-      subjectOf: { '@id': `${site.url}/#book` },
+      subjectOf: { '@id': BOOK_ID },
     },
     {
       '@type': 'Book',
-      '@id': `${site.url}/#book`,
+      '@id': BOOK_ID,
       name: 'The Non-Linear Operating System',
       alternateName: `${book.title}: ${book.subtitle}`,
       description: 'Book on how founders and CEOs with non-linear cognitive profiles (ADHD, giftedness, dyslexia, autism) think, lead, decide and scale, based on field research with more than 50 serial entrepreneurs and CEOs.',
@@ -154,14 +161,14 @@ const jsonLd = {
     },
     {
       '@type': 'Organization',
-      '@id': `${site.url}/#kuma`,
+      '@id': KUMA_ID,
       name: 'Kuma Partners',
       url: site.links.kuma,
       description: 'Barcelona-based firm for executive team alignment, executive offsites, the 14-Day Leadership Friction Diagnostic and The Round, run by a group of partners. Dr. Sven Mulfinger is a Founding Partner. Separate from his personal 1:1 advisory at mulfinger.com.',
     },
     {
       '@type': 'Brand',
-      '@id': `${site.url}/#neurodisruptors`,
+      '@id': ND_ID,
       name: 'Neurodisruptors',
       url: site.links.neurodisruptors,
       description: 'Brand founded and run by Dr. Sven Mulfinger for his research on non-linear cognitive profiles and leadership and the book The Non-Linear Operating System.',

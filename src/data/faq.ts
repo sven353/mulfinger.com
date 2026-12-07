@@ -8,7 +8,7 @@
 //
 // Terms confirmed by Sven on 2026-10-15: 6 or 12-month retainer, two 60 to 90-minute
 // sessions a month, unlimited direct voice and message access for critical dilemmas,
-// in-person sessions in Barcelona or Madrid, reply within 24 to 48 hours,
+// in-person sessions in Barcelona, Madrid, Munich or Brussels (owner update 7 Dec 2026), reply within 24 to 48 hours,
 // The Round by application or peer nomination. IE Business School collaboration confirmed 2026-10-15.
 
 export type FaqItem = { q: string; verdict: string; body: string };
@@ -33,7 +33,7 @@ export const faq: FaqItem[] = [
   {
     q: 'What is the cadence and how does priority direct access work?',
     verdict: 'A 6 or 12-month retainer with two working sessions a month and direct access in between.',
-    body: 'Each month includes two focused sessions of 60 to 90 minutes, online or in person in Barcelona or Madrid. Between sessions you have unlimited direct voice and message access for critical boardroom or founder dilemmas, so a decision that cannot wait for the next session does not have to. Periodically we also review your key strategic documents.',
+    body: 'Each month includes two focused sessions of 60 to 90 minutes, online or in person in Barcelona, Madrid, Munich or Brussels. Between sessions you have unlimited direct voice and message access for critical boardroom or founder dilemmas, so a decision that cannot wait for the next session does not have to. Periodically we also review your key strategic documents.',
   },
   {
     q: 'How does this personal advisory differ from Kuma Partners?',
@@ -57,7 +57,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'Where do sessions take place, and in which languages?',
-    verdict: 'In person in Barcelona or Madrid, or online from anywhere, in English, Spanish, German or French.',
+    verdict: 'In person in Barcelona, Madrid, Munich or Brussels, or online from anywhere, in English, Spanish, German or French.',
     body: 'Most clients combine the two: in person when a decision needs a longer, quieter conversation, online when time matters more than the room. I grew up between languages and institutions in Brussels and work in all four languages myself, which matters when a leadership team spans several countries.',
   },
   {
@@ -78,7 +78,7 @@ export const faq: FaqItem[] = [
   {
     q: 'Do you work with neurodivergent founders and CEOs?',
     verdict: 'Yes, and it is a focus of my research.',
-    body: `With Prof. Dr. Thomas Klueter (IESE Business School) and Prof. Dr. Nicolas Deuschel (IE Business School) I study how founders with spiky cognitive profiles, such as ADHD, giftedness or dyslexia, lead, delegate and govern. That lens informs the work whether or not a leader identifies with a label. The research is published at [neurodisruptors.com](${NEURO}).`,
+    body: `With Prof. Dr. Thomas Klueter (IESE Business School) and Prof. Dr. Nicolas Deuschel (IE Business School) I study how founders with [spiky cognitive profiles](https://neurodisruptors.com/spiky-profile/), such as ADHD, giftedness or dyslexia, lead, delegate and govern. That lens informs the work whether or not a leader identifies with a label. The research is published at [neurodisruptors.com](${NEURO}).`,
   },
 ];
 

@@ -5,10 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/build-id.mjs",
+    "build": "astro build && node scripts/trailing-slash.mjs && node scripts/build-id.mjs",
     "preview": "astro preview",
     "verify": "node scripts/verify.mjs",
-    "check": "astro build && node scripts/build-id.mjs && node scripts/verify.mjs"
+    "check": "astro build && node scripts/trailing-slash.mjs && node scripts/build-id.mjs && node scripts/verify.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

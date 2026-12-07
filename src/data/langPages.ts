@@ -52,7 +52,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
       rows: [
         ['Duración', 'Seis o doce meses'],
         ['Sesiones', 'Dos sesiones al mes, de 60 a 90 minutos'],
-        ['Dónde', 'Online, o en persona en Barcelona o Madrid'],
+        ['Dónde', 'Online, o en persona en Barcelona, Madrid, Múnich o Bruselas'],
         ['Entre sesiones', 'Contacto directo conmigo cuando surge una decisión que no puede esperar'],
         ['Honorarios', 'Se concretan tras la primera conversación, cuando sepamos qué necesita'],
       ],
@@ -104,7 +104,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
       rows: [
         ['Dauer', 'Sechs oder zwölf Monate'],
         ['Gespräche', 'Zwei Arbeitssitzungen pro Monat, jeweils 60 bis 90 Minuten'],
-        ['Ort', 'Online oder persönlich in Barcelona oder Madrid'],
+        ['Ort', 'Online oder persönlich in Barcelona, Madrid, München oder Brüssel'],
         ['Zwischen den Terminen', 'Wenn eine wichtige Entscheidung nicht warten kann, bin ich direkt erreichbar'],
         ['Honorar', 'Vereinbaren wir, sobald klar ist, worum es geht'],
       ],
@@ -156,7 +156,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
       rows: [
         ['Durée', 'Six ou douze mois'],
         ['Rendez-vous', 'Deux séances de travail par mois, de 60 à 90 minutes chacune'],
-        ['Lieu', 'À distance, ou en présentiel à Barcelone ou Madrid'],
+        ['Lieu', 'À distance, ou en présentiel à Barcelone, Madrid, Munich ou Bruxelles'],
         ['Entre les rendez-vous', 'Je reste directement joignable lorsqu’une décision importante ne peut pas attendre'],
         ['Honoraires', 'Définis après notre premier échange, une fois vos besoins et les modalités précisés'],
       ],
