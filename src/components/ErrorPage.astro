@@ -3,23 +3,22 @@
 // missing path; netlify.toml serves dist/410/index.html with status 410 for retired paths and makes the
 // template addresses themselves return their error status, so no error page is ever served with 200.
 // Error pages are noindex and kept out of the sitemap (astro.config.mjs, scripts/verify.mjs).
+// WP3.1: the monster was replaced by the flowchart illustration (ErrorIllustration.astro) and new copy.
 import Layout from '../layouts/Layout.astro';
-import Monster from './Monster.astro';
+import ErrorIllustration from './ErrorIllustration.astro';
 interface Props { status: 404 | 410 }
 const { status } = Astro.props;
 const copy = {
   404: {
     title: 'Page not found | Sven Mulfinger',
-    headline: 'Even monsters lose their way.',
-    text: 'This page seems to have wandered off. Let’s get you back on familiar ground.',
-    variant: 'lost' as const,
+    headline: 'I knew where I was going. Originally.',
+    text: 'Somewhere between here and there, a more interesting thought appeared.',
     label: 'Error 404 · Page not found',
   },
   410: {
     title: 'Page retired | Sven Mulfinger',
-    headline: 'The monster ate this page.',
-    text: 'Some things are better left in the past. This page has retired, but there’s plenty more to explore.',
-    variant: 'fed' as const,
+    headline: 'It seemed like a good idea at the time.',
+    text: 'This page no longer exists. Apparently, another idea came along.',
     label: 'Error 410 · Page retired',
   },
 }[status];
@@ -34,8 +33,8 @@ const copy = {
         <p class="mt-6 reading max-w-md">{copy.text}</p>
         <a href="/" class="mt-10 inline-block link text-[0.9375rem]">Back to the homepage</a>
       </div>
-      <div class="md:col-span-6 lg:col-span-5 lg:col-start-8 order-1 md:order-2">
-        <Monster variant={copy.variant} class="block w-full max-w-[220px] md:max-w-[380px] mx-auto h-auto" />
+      <div class="md:col-span-6 lg:col-span-6 lg:col-start-7 order-1 md:order-2">
+        <ErrorIllustration status={status} class="block w-full max-w-[320px] md:max-w-[460px] mx-auto h-auto" />
       </div>
     </div>
   </section>

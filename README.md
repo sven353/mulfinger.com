@@ -1,111 +1,303 @@
-# www.kuma.partners
+# mulfinger.com
 
-The production codebase for the Kuma Partners marketing and advisory site: "When rapid scale stalls execution, we resolve the leadership friction." An elite, operator-led leadership advisory firm working with scale-stage founders, C-suite teams, and VC or PE operating partners on executive friction, decision latency, and structural bottlenecks.
+Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-Built as a static site with no build step: semantic HTML, one shared stylesheet, one shared script. Optimized for fast load times and for being read cleanly by both search crawlers and AI answer engines (GEO).
+## Project stage (7 December 2026, WP3.1)
 
-Maintainer note: this repo occasionally gets confused with `offsite.kuma.partners`, a separate joint-venture landing page project that lives in its own repository. The `assets/offsites/` folder below holds real photography for Kuma's own Executive Offsite service line and belongs here. Nothing in this repo should reference the offsite.kuma.partners sub-brand, its configurator, or its retreat logistics. If a pull request touches any of that, it does not belong in this repository.
+WP3.1 (this repository): the error-page monster is replaced by an original flowchart illustration ("The Process", concept A of three, owner-selected 7 Dec 2026) with new copy. 404: "I knew where I was going. Originally." 410: "It seemed like a good idea at the time." Same template, statuses, redirects, noindex and sitemap exclusion as WP3. The same release restores this README and DISCOVERABILITY.md, which an upload of the Neurodisruptors and Kuma Partners WP3 packages had overwritten, and removes the files that upload added to this repository (see the WP3.1 register).
 
-## 1. Stack
+### WP3.1 change register
 
-- Semantic HTML5 across six standalone pages, no templating or SSR.
-- Vanilla JavaScript in a single `site.js`, no framework and no bundler.
-- One shared stylesheet, `styles.css`, using CSS custom properties for the brand palette and CSS Grid's `0fr`/`1fr` `grid-template-rows` trick for every expand and collapse interaction (FAQ, scan timeline, sprint phases).
-- Hosted on Netlify. The two lead-capture forms use Netlify Forms (`data-netlify="true"`) rather than a custom backend, so there is nothing to provision beyond the static files.
+| File | Change | Reason | Visible? | Approval | Verified |
+|---|---|---|---|---|---|
+| src/components/ErrorIllustration.astro (new), src/components/Monster.astro (deleted) | Inline SVG flowchart for 404 (a plan abandoned after one step, a detour to "a better question") and 410 (an idea "at the time", retired, followed by better ones) | Owner rejected the monster as generic; concept A selected | Yes (error pages only) | Approved 7 Dec 2026 | Screenshots 390, 768 and 1280 px; no overflow, no console errors |
+| src/components/ErrorPage.astro | New headline and text for 404 and 410; illustration column widened (320 px mobile, 460 px desktop) | WP3.1 wording | Yes (error pages only) | Approved wording | 221 checks |
+| scripts/verify.mjs | Error checks updated for the new copy and illustration: inline, under 8 KB, decorative, no script or animation, monster retired | Keep regression coverage | No | Within scope | 221 checks |
+| README.md, DISCOVERABILITY.md | Restored to the WP3 Package A text and updated for WP3.1 | Overwritten by the Kuma and Neurodisruptors files | No | Owner request | Text diff |
+| CHANGELOG.md, design-lock.json and the stray HTML, CSS and llms files at the repository root (deleted) | Removed | Belong to the Neurodisruptors (WP3-B) and Kuma Partners (WP3-C) repositories; never part of this site | No (the build never read them) | Owner request | Repository listing |
 
-## 2. Repository structure
+## Earlier stage (7 December 2026, WP3)
 
-```text
-index.html              # Main firm landing page
-partners.html            # Partner roster, specialist bench, governance
-friction-scan.html       # Standalone landing page for Tier 1 (the 14-Day Scan)
-alignment-sprint.html    # Standalone landing page for Tier 2 (the 60-90 Day Sprint)
-legal.html               # Legal notice
-privacy.html             # Privacy policy
-site.js                  # Nav, accordions, drawers, scorecard, form wiring
-styles.css               # Design tokens and every rule on the site
-robots.txt                # Crawler allowlist, points to sitemap.xml and llms.txt
-sitemap.xml               # Production URL list
-llms.txt                  # Plain-language site summary for AI agents (GEO)
-assets/
-  logo-icon.png            # Favicon
-  logo-lockup.png           # Header and footer wordmark
-  og-image.jpg               # Social share image
-  team/                       # Headshots for partners and the specialist bench
-  offsites/                    # Photography for the Executive Offsites service
+WP3 Package A (this repository) prepared: error pages with the Mulfinger monster (404 and 410 templates, served with their real status), canonical entity IDs shared with Kuma Partners and Neurodisruptors, two contextual links, owner-confirmed corrections (in-person 1:1 advisory in Barcelona, Madrid, Munich and Brussels; Lead Facilitator of The Round in machine-readable descriptions), internal links with trailing slashes, the incremental IndexNow workflow. Packages B (sven353/neurodisruptors) and C (sven353/kumapartners) are delivered separately. The historical Wix and HubSpot URL migration map awaits approval; no redirect for old URLs has been added or changed.
+
+### WP3 change register (Package A)
+
+| File | Change | Reason | Master PDF ref | Visible? | Approval | Verified |
+|---|---|---|---|---|---|---|
+| .github/workflows/indexnow.yml | Incremental IndexNow workflow (WP1B version) | GitHub still had the full-sitemap version | R13 | No | Approved WP1B/WP3 | Build and local diff test; live run after upload |
+| src/components/Seo.astro | Kuma Partners, Neurodisruptors and the book referenced by their canonical IDs; Round description names the Lead Facilitator; 1:1 service cities | One entity per thing across sites; owner confirmations 7 Dec 2026 | R10, D6 | No | Approved | 218 checks |
+| src/components/ErrorPage.astro, Monster.astro, src/pages/404.astro, 410.astro | Shared error template with the monster illustration (illustration replaced in WP3.1) | WP3 creative brief | Revision 2 | Yes (error pages only) | Approved | Screenshots 390 and 1280 px |
+| netlify.toml | Template addresses forced to 404 and 410 | An error page must never answer 200 (/404 and /404.html did) | Revision 2 | No | Approved | Live check after upload |
+| scripts/trailing-slash.mjs, package.json | Internal page links written with their trailing slash | Live check: /about answered 301 to /about/ | WP3 section 10 | No (href only) | Approved scope | 218 checks |
+| src/pages/index.astro | "spiky cognitive profile" links to myspikyprofile.com | Contextual link | Link 4 | Link only | Approved | Visual diff |
+| src/data/faq.ts | "spiky cognitive profiles" links to neurodisruptors.com/spiky-profile/; cities | Contextual link; owner correction | Link 5 | Link and cities | Approved | Visual diff |
+| src/components/Paths.astro, src/pages/advisory.astro, src/data/langPages.ts, llms files | Cities for in-person 1:1 advisory | Owner correction 7 Dec 2026 | Q4 | Yes, one phrase each | Approved | Text diff |
+| astro.config.mjs | 404 and 410 excluded from the sitemap | Error templates never indexable | Revision 2 | No | Approved | Check |
+| scripts/verify.mjs | 11 new checks (218 in total) | Regression protection | WP3 section 18 | No | | Pass |
+
+## Project stage (7 December 2026)
+
+WP1A audit accepted (`docs/seo-geo-audit.md`). WP1B, technical foundations, delivered: canonical external destinations, corrected entity relationships in the JSON-LD, sitemap without fabricated dates, documented crawler policy, IndexNow and new regression checks. Standards for every page: `DISCOVERABILITY.md`.
+
+Next: WP2 (professional identity and claims registry, homepage positioning, advisory differentiation), then WP3A `/offsites/`, WP3B `/research/`, WP4 Insights. Historical URL migration waits for Search Console, Bing and HubSpot data; until then `/blog/*` keeps its homepage redirect.
+
+Open factual questions (not published until confirmed): Sven's title in The Round (Group Chair of Barcelona 01?); the Neurodisruptors "100+ conversations" figure; "Wharton · ESADE" on the Neurodisruptors About page. Cross-repository backlog: `docs/seo-geo-audit.md`, section 15, and the WP1B delivery note.
+
+## Tech stack
+
+- Astro 7, fully static output in `dist/`
+- Tailwind CSS v4 via `@tailwindcss/vite`, plus `@tailwindcss/typography`
+- Self-hosted fonts via Fontsource: Newsreader (serif, all headings) and Inter (body and navigation). No Google Fonts calls, so the CSP and the Privacy Policy stay accurate.
+- `@astrojs/sitemap` for `sitemap-index.xml`
+- Netlify: hosting, CDN, HTTPS, Forms
+- No front-end framework and no trackers. Two small scripts in `public/`: `menu.js` (mobile menu) and `form.js` (form validation and in-place confirmation)
+
+## Structure
+
+```
+src/
+  data/
+    site.ts               names, links, nav and ALL public claims (badges). Edit claims here only.
+    legal.ts              owner, NIF/NIE, contact email, address, hosting: single source for both legal pages and the form notice
+    faq.ts                6-question advisory FAQ (question, one-line verdict, expanded body with [text](url) links).
+                          Feeds Faq.astro on /advisory, the FAQPage schema and /llms-full.txt.
+  layouts/Layout.astro    html shell, SEO, header, footer. Takes an optional `faq` prop.
+  components/
+    Seo.astro             meta, canonical, OpenGraph, Twitter card, JSON-LD graph
+                          (Person, Organization, ProfessionalService, 3 x Service, WebSite, WebPage, FAQPage when `faq` is passed)
+    Header.astro          sticky nav + full-screen mobile drawer (drawer sits outside <header> on purpose)
+    Footer.astro          footer with credentials row
+    Faq.astro             question + visible verdict, <details> 'Read context' toggle, outbound links only inside the toggle
+    ContactForm.astro     Netlify form "executive-diagnostic": honeypot, required privacy consent checkbox,
+                          first-layer data protection summary, in-place success state
+    LegalShell.astro      shared frame and typography for the two legal pages
+  pages/
+    index.astro           home: hero with portrait, three situations, background, four-step process,
+                          engagement paths (1:1 primary), research feature, final invitation
+    about.astro           systems lineage
+    advisory.astro        who it is for, how an engagement works, what to expect, The Round and Kuma Partners, 6-question FAQ
+    contact.astro         "Discuss a leadership challenge" with the simplified form
+    legal.astro           Legal Notice | Aviso Legal (LSSI-CE), English + Spanish, noindex follow
+    privacy.astro         Privacy Policy | Política de Privacidad (GDPR, LOPDGDD), English + Spanish, noindex follow
+    thanks.astro          fallback success page for visitors without JavaScript (noindex)
+    404.astro
+    llms-full.txt.ts      generates /llms-full.txt at build time, including all FAQ answers
+  styles/global.css       design tokens and base styles
+public/
+  llms.txt                GEO summary for AI search and assistants (static)
+  robots.txt              allows all crawlers incl. AI bots, points to the sitemap
+  favicon.svg, og.png, menu.js, form.js
+scripts/verify.mjs        post-build checks (see Verification)
+netlify.toml              build, security headers, caching, redirects
 ```
 
-There is no `assets/brand/` or `assets/clients/` folder. The client pedigree strip on the homepage is plain text (`TikTok`, `P&G`, `IBM`, `Netflix`, and so on inside `.marquee-track`), not logo image files, so there is nothing to keep in sync there.
+## Design system
 
-## 3. Page walkthrough
+Editorial authority (FT, Monocle, HBR rather than a tech landing page). Tokens in `src/styles/global.css`:
+paper #FAF9F6 (background), mist #F2F0EB (alternate sections), ink #111317 (text, dark surfaces), steel #4A5568 (secondary text), line #E2E8F0 (hairlines), fog #9AA3B2 (text on dark).
+All h1 to h3 are set in Newsreader; `display` is the serif display utility, `label` the small uppercase sans marker. No boxed cards: hairline rules and whitespace carry the rhythm.
+Primary button `bg-ink text-paper hover:bg-ink-hover`; secondary links are underlined text.
 
-### index.html
+Photography: one photograph site-wide, `src/assets/images/sven-hero.jpg`, in the home hero only. Astro converts it to responsive WebP (480 to 1256 px, 18 to 56 kB) at build time. The 4:5 crop is set by `object-[44%_40%]` in `src/pages/index.astro`; to swap the photo, replace the file under the same name and check the crop. `npm run verify` fails if a second `<img>` or a placeholder appears.
 
-1. Header and navigation. Sticky header with a mobile drawer.
-2. Hero. The core positioning line above, with two CTAs: opening the scan modal and jumping to `#engagements`.
-3. Proof bar. The text client marquee.
-4. `#problem`. A 65 percent leadership-friction stat lockup next to a three-card diagnostic grid.
-5. `#approach`, labeled "The operator difference" on the page. A comparison table contrasting Kuma against traditional consultancies and generic coaching collectives.
-6. `#engagements`. A tabbed section. The default tab holds the three paid tiers (the 14-Day Friction Scan, the 60-90 Day Alignment Sprint, and Strategic Scaling Advisory); the other two tabs cover Strategic and Executive Offsites and the AI Leadership Transition offer.
-7. `#case-studies`, labeled "Proof of impact." Three tabbed case studies, including the 48-hour decision-velocity benchmark.
-8. `#scorecard`, the free self-assessment. A 90-second interactive diagnostic that ends in a lead-capture modal.
-9. `#investors`. Addressed to VC and PE operating partners: pre-emptive diagnostics, co-founder realignment, and portfolio triage.
-10. `#faq`. Ten questions total. The first four render open by default; a "View all 10 questions" toggle reveals the rest. All ten stay present in the static markup either way, so crawlers and AI agents see the full set regardless of JavaScript.
-11. `#fit`, "We do not work with everyone. By design." Ideal client profile against out-of-scope mandates.
-12. A client-logo strip (`.global-strip`), then `#contact`: the streamlined three-field executive intake form.
-13. Footer.
+## Local development
 
-### partners.html
+Requires Node 22.
 
-Two full profile cards for the principal partners, Dr. Sven Mulfinger and Vincent Azé, followed by a ten-card specialist bench (Adrian Perreau de Pinninck, Tiffany Missiha, Bree Aesie, Ann Reily, Andrea Ross, Bryan Kramer, Angus Nelson, Colleen Tartow PhD, Márcio Marcos, and Daniel Pascual). Below that, "The Human Operator Moat" ("AI can model your org chart. It cannot fix executive friction.") and a governance section on Kuma's B Corp commitment.
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # outputs dist/
+npm run verify    # post-build checks, run after build
+npm run check     # build + verify in one go
+npm run preview   # serve dist/ locally
+```
 
-### friction-scan.html and alignment-sprint.html
+Netlify Forms only work on Netlify. Locally, the form validates but submission will fail with the error message.
 
-Dedicated, linkable pages for Tier 1 and Tier 2, used as the landing target for the corresponding tier CTAs on the homepage and in outbound links.
+## Verification
 
-### legal.html and privacy.html
+`npm run verify` checks the built site and exits non-zero on any failure:
 
-Standard compliance pages, linked from the footer.
+- required files exist: all pages, `llms.txt`, `llms-full.txt`, `robots.txt`, sitemap, `og.png`, scripts
+- sitemap lists the four main pages and excludes `/thanks`
+- every internal link and `#anchor` resolves
+- the form keeps `data-netlify="true"`, the honeypot, the hidden `form-name` and all four required fields
+- JSON-LD parses, contains Person and Service, and a 12-question FAQPage with plain-text answers on home and advisory
+- the FAQ renders 12 items, each with a toggle; all 5 outbound links sit inside the expanded context and use `target="_blank" rel="noopener noreferrer"`
+- `llms-full.txt` contains all 12 FAQ answers
+- the proof bar sits directly after the hero with 3 credentials; home links to kuma.partners and offsite.kuma.partners in a new tab
+- every page starts with `<!doctype html>` (catches a broken frontmatter fence)
+- no em dashes anywhere in pages or llms files; IE Business School appears only with Prof. Deuschel as confirmed; Klueter spelled Thomas
 
-## 4. Design tokens and background cadence
+Status on 2026-10-24: build clean, 177/177 checks passed. No horizontal overflow and nothing left half-faded on any main page from 390 to 2560 px wide.
 
-All colors are CSS custom properties defined once on `:root` in `styles.css`.
+## Deployment pipeline
 
-| Token | Value | Role |
-|---|---|---|
-| `--cream` | `#F4F1EB` | Warm stone base for narrative and diagnostic sections |
-| `--navy` | `#284050` | High-conversion action strips only: `#scorecard` and `#contact` |
-| (unnamed, set per section) | `#332F2A` | Executive slate, `#investors` only |
-| `--teal` | `#588088` | Accent color: eyebrows, links, icons, hover states |
-| `--ink` | `#1A1A1A` | Body text |
+GitHub repo `sven353/mulfinger-com`, branch `main`. Netlify builds every push to `main` (`npm run build`, publish `dist`, settings from `netlify.toml`).
 
-Sections alternate between the cream tier and a plain white tier (`.proof`, `#approach`, `#case-studies`, `.team-teaser`, `#fit`) so that no two adjacent sections share a background, with the two navy strips and the one slate strip breaking the rhythm deliberately at the highest-stakes points on the page. The slate tone for `#investors` was chosen specifically to stay warm and distinct from `--navy`, so it should not be merged into the navy token even though both read as dark.
+Command line:
 
-## 5. Forms and lead routing
+```bash
+git add .
+git commit -m "Add GEO layer, FAQ schema, hardened Netlify form, security headers, and project docs"
+git push origin main
+```
 
-Two real forms, both Netlify Forms with an honeypot field:
+Or through the GitHub web interface: Add file > Upload files, then commit to `main`. Files deleted locally must also be deleted in the repo by hand, because an upload never removes files.
 
-- `contact` (`#contact-form`, inside `#contact`). Fields: `email`, `role_stage`, `situation`. Three hidden `select` elements (`role`, `journey`, `brought_here`) still submit with the form; they get populated by JavaScript when a visitor arrives through a specific CTA elsewhere on the page (the investor track, the executive-briefing link, or the scorecard result), so removing them would silently break those flows even though they are not visible in the default form.
-- `partner-debrief` (`#debrief-form`), submitted from the Tier 3 debrief modal.
+Netlify then builds, runs the form detection and publishes atomically. If a build fails, the previous version stays live. Every deploy can be rolled back from Netlify > Deploys.
 
-Submission is handled by `wireAjaxForm()` in `site.js`, which posts via `fetch()` and swaps in an inline success state without a page reload, falling back to a normal HTML POST if JavaScript fails. Notification routing (who gets emailed on a new submission) is configured in the Netlify dashboard under Forms, not in this codebase.
+## DNS (IONOS)
 
-## 6. GEO and crawler optimization
+The domain is registered at IONOS and points to Netlify's load balancer.
 
-`robots.txt` explicitly allows `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Applebot-Extended`, and `Google-Extended`, and points to both `sitemap.xml` and `llms.txt`. `llms.txt` gives AI agents a plain-language summary of the firm, its offerings, and its positioning. `index.html` also carries JSON-LD for `ProfessionalService`, `FAQPage`, `Service`, `Offer`, `OfferCatalog`, and `Person`, all rendered directly into the static markup so nothing depends on client-side JavaScript to be readable.
+| Type  | Host | Value | Notes |
+|-------|------|-------|-------|
+| A     | @    | 75.2.60.5 | Netlify load balancer. Remove any other A or AAAA records on @. |
+| CNAME | www  | `<project-name>.netlify.app` | Netlify then redirects www to the apex, see `netlify.toml` |
 
-Entity links (25 Oct 2026): `partners.html` and `offsite/partners.html` carry JSON-LD that links Vincent Azé (`https://vincentaze.com/#vincent-aze`, Founding Partner) and Dr. Sven Mulfinger (`https://mulfinger.com/#sven-mulfinger`) to the organisation id `https://www.kuma.partners/#organization`. Use that same www id on every Kuma site, The Round included. `llms.txt` has an Ecosystem and a Disambiguation section. The team cards link to vincentaze.com. WP3 (7 Dec 2026, owner-approved, landing page JSON-LD included): every published page that describes Sven now uses the one Person id `https://mulfinger.com/#sven-mulfinger` (home page founder, partners, offsite, offsite partners, the eight offsite insights, the 14-Day Scan, The Round and the Web Summit page). Sven's Kuma role is Founding Partner everywhere (the 14-Day Scan page said Lead Partner, corrected in its text and data); in The Round he is also Lead Facilitator, recorded as a separate jobTitle. His name on the offsite page ("Who facilitates") and in The Round's sparring card links to https://mulfinger.com/about/. The rollback files (offsite/*, new.html, partners.html, leadership-friction-scan.html and others) were not edited. index-v2.html changed in its JSON-LD only; `design-lock.json` was updated in the same release after a visual check (no visible change).
+Keep the existing MX, SPF, DKIM and DMARC records for email untouched.
 
-## The Round (`round/`)
+After DNS resolves, Netlify > Domain management shows both domains as verified and issues the Let's Encrypt certificate automatically. Only then, turn on HSTS preload by submitting the domain at hstspreload.org. The header is already set, and preload is hard to undo, so be sure every subdomain serves HTTPS first.
 
-The Round by Kuma Partners lives at `https://www.kuma.partners/round/` (since 30 Oct 2026), with the City Partner page at `/round/city-partner`. It moved from theround.kuma.partners on 28 Oct and from `/the-round/` on 30 Oct; both old addresses answer with a 301 to `/round/` (`_redirects` here and in the private repo sven353/theround).
+## Security headers
 
-- Folder `round/`: `index.html`, `city-partner.html`, `round.css`, `round.js` and `assets/` (fonts, hero photos `hero-v3.webp` and `hero-m-v3.webp`, card photos, icons, share images in `assets/images/`). Every path is absolute (`/round/...`). Upload Round changes into this folder, never to the top level of the repo.
-- Share image: `round/assets/images/og-share-v9.jpg` (6 Nov 2026), a 1200 x 630 render of the hero with its text. Give a new image a new file name so LinkedIn does not show a cached copy.
-- Forms on this site: `the-round-apply-v2` (candidate review) and `city-partner-conversation`.
-- Member sign in links go to `https://ledger.kuma.partners/`, a separate Netlify project (Identity, Blobs and the ledger function) whose code stays in the private repo `sven353/theround`. Never copy ledger code, functions or ledger data into this public repo.
-- 6 Nov 2026: hero without the four fact boxes (they repeated the "at a glance" cards), new hero photo, soft left blur, phone menu bar fixed. Stray copies uploaded to the top level by mistake (`index.html`, `round.css`, `city-partner.html`, `assets/hero-*-v3.webp`, `assets/images/`) and the old `the-round/` folder were removed. This README was restored after the ledger README had overwritten it on 28 Oct.
+Set in `netlify.toml` for every response: HSTS (1 year, subdomains, preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, microphone, geolocation off), `Cross-Origin-Opener-Policy`, and a CSP. The CSP allows only scripts, fonts and images from this domain. All scripts are external files, so there is no inline JavaScript. Fetch and form posts are allowed only to this domain.
 
-## 7. Deployment
+If you ever add a third-party embed (analytics, Calendly, video), its domain must be added to the CSP or it will be blocked.
 
-Netlify deploys straight from the `main` branch of this repository. There is no CI step and no build command: whatever is on `main` is what ships. The usual flow is to commit locally, then push to `main` once changes have been checked in a browser (both viewport ranges and the DOM tag balance, since there is no linter running on save). After a push, Netlify's edge deploy is typically live within a minute.
+## Caching
+
+`/_astro/*` holds every fingerprinted build file (CSS, fonts, processed images) and is cached for a year as immutable. `/assets/*` gets the same rule for future hashed assets. Unhashed files (`og.png`, `favicon.svg`, scripts, `llms*.txt`) get short caches so edits appear after the next deploy. HTML always revalidates.
+
+## Inbound lead workflow (Netlify Forms)
+
+1. A visitor submits the application at /contact. With JavaScript, the page shows the in-place confirmation. Without it, Netlify redirects to /thanks.
+2. The visitor must tick the privacy consent box. The value `privacy_consent=accepted` is stored with the submission as the consent record.
+3. The submission lands in Netlify > Project > Forms > `executive-diagnostic`. The honeypot (`bot-field`) and Netlify's spam filter catch most bots. Flagged entries go to the Spam tab.
+4. Set up notifications once: Forms > Form notifications > Add notification > Email notification, recipient sven@mulfinger.com, form `executive-diagnostic`. For faster triage, add a Slack notification as well.
+5. Triage within a few working days, as the confirmation promises. Reply from your own inbox. The visitor's address is in the `email` field.
+6. Record qualified leads in HubSpot (private portal "Sven Mulfinger"), or export from Netlify as CSV.
+7. Delete submissions in Netlify once handled. The Privacy Policy promises deletion when no engagement follows.
+8. Data protection requests arrive at sven@kuma.partners and must be answered within one month.
+
+The free Netlify tier includes 100 submissions per month.
+
+## GEO layer
+
+Entity graph (`src/components/Seo.astro`, in the `<head>` of every page): Person `#sven-mulfinger` (permanent id; jobTitle, slogan, knowsAbout, sameAs LinkedIn only, worksFor Kuma Partners, brand Neurodisruptors, IESE and IE affiliation), Organization `https://www.kuma.partners/#organization` and Brand `https://neurodisruptors.com/#organization` (the IDs those sites publish), Book `https://neurodisruptors.com/about/#book`, ProfessionalService `#executive-advisory` whose offer catalogue holds only the 1:1 service, four Service nodes (1:1 by Sven; The Round, offsites and team work provided by Kuma Partners), WebSite, WebPage, and FAQPage on /advisory only. No alumniOf, by Sven's choice.
+
+`robots.txt` explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended and Applebot-Extended. This open policy, including training crawlers, is Sven's decision of 7 December 2026; the reasoning and the four crawler purposes are in `DISCOVERABILITY.md`. IndexNow: see `DISCOVERABILITY.md`.
+
+`llms.txt` carries an entity summary, ecosystem routing, a disambiguation note (Sven Mulfinger vs Kuma Partners) and the page index. `llms-full.txt` adds the biography, situations, core diagnostic scenarios, the advisory engagement model, entity relationships and all FAQ answers.
+
+Canonical host is the apex `https://mulfinger.com` everywhere (www redirects to it), so all schema and llms URLs use the apex form.
+
+
+`llms.txt` follows the llmstxt.org format: H1, summary, then link sections. `llms-full.txt` is the full profile with biography, credentials, approach, engagement modes, research and all FAQ answers. It is generated from `src/data/faq.ts` at build time, so FAQ edits flow through automatically. Both are linked from every page's `<head>`, are served as UTF-8 plain text and carry `X-Robots-Tag: noindex` so they do not compete with the HTML pages in classic search. Update `public/llms.txt` and the intro in `src/pages/llms-full.txt.ts` whenever a claim in `src/data/site.ts` changes.
+
+## Claims policy
+
+Only claims confirmed by Sven appear anywhere on the site, including the llms files and the schema. Confirmed on 2026-10-16: the three Field Reflections cases are real, anonymised engagements with accurate figures; the 100+ track record covers founders, managing directors and C-suite leaders across 1:1 advisory, executive peer councils and board-level interventions. Confirmed later on 2026-10-15: IE Business School collaboration (Prof. Dr. Nicolas Deuschel), Prof. Dr. Thomas Klueter (spelling), research across more than 50 serial entrepreneurs and CEOs. Not confirmed and therefore excluded: a genetics-specific doctorate, Frankfurt as a location, alumniOf institutions. Confirmed on 2026-10-15: IESE Business School research collaboration, more than 100 founders and CEOs guided, molecular genetics and chemical engineering background, doctorate, four working languages. IE Business School is deliberately not mentioned. The field of the doctorate is not stated.
+
+Commercial terms confirmed the same day and published in the FAQ: 6 or 12-month retainer, two 60 to 90-minute sessions per month, unlimited direct voice and message access, in-person sessions in Barcelona or Madrid, response to applications within 24 to 48 hours, The Round by application or peer nomination. If any of these change, update `src/data/faq.ts`, the advisory page and the contact page together.
+
+## Content to complete
+
+- `src/data/legal.ts`: replace the address placeholder with the full postal address (street, number, postcode, town). LSSI-CE Art. 10 requires it.
+- Have both legal pages reviewed by your lawyer or gestor before relying on them.
+- `src/pages/about.astro`: replace the portrait placeholder with `public/sven.jpg` (rendered greyscale)
+
+## Writing rules for this site
+
+UK spelling, no serial comma, no em dashes, no bold labels, short paragraphs.
+
+Editorial rules from the October 2026 audit, enforced by `npm run verify`:
+
+- describe real leadership situations in the words leaders use, not frameworks or conceptual jargon
+- no slogan banners: "Slow down to speed up" may appear at most once
+- no product labels (Mode, Format, Rhythm, Led by) on the home page; engagement paths are described in prose
+- every external link opens in a new tab with `rel="noopener noreferrer"`
+- the FAQ lives only on /advisory
+- primary call to action everywhere: "Discuss a leadership challenge"
+
+## Changelog
+- 2026-12-07 (v77, WP3.1): Error-page illustration replaced. The monster (Monster.astro, deleted) gives way to ErrorIllustration.astro, an inline SVG flowchart in the site palette: on the 404 a tidy plan (Start, Find the page, Found?, End) is left after one step for a "hang on" detour through "Ooh, what’s that?", "Fascinating" and "Where was I?" to "a better question", with End "still waiting"; on the 410 "Good idea? Yes, at the time" leads to a retired page while another idea brings better ones and loops back to "Good idea?" ("we’ll see"). New copy: 404 "I knew where I was going. Originally." / "Somewhere between here and there, a more interesting thought appeared."; 410 "It seemed like a good idea at the time." / "This page no longer exists. Apparently, another idea came along." Static, no scripts, decorative. verify.mjs error checks updated (221 checks). README.md and DISCOVERABILITY.md restored after the WP3-B and WP3-C packages were uploaded here by mistake; their files removed from this repository.
+- 2026-12-07 (v76, WP3 Package A): Error pages with the Mulfinger monster, a shared ErrorPage component with an inline SVG for 404 (lost, map upside down) and 410 (page eaten); /404, /404.html and /410/ forced to their error status in netlify.toml. Canonical external IDs for Kuma Partners (https://www.kuma.partners/#organization), Neurodisruptors (https://neurodisruptors.com/#organization) and the book (https://neurodisruptors.com/about/#book). In-person 1:1 advisory in Barcelona, Madrid, Munich and Brussels (owner confirmation) on home, /advisory, FAQ, language pages, JSON-LD and llms files. The Round described with Sven as Lead Facilitator in machine-readable text. Contextual links to myspikyprofile.com and the Neurodisruptors Spiky Profile page. Post-build trailing-slash step for internal links. Incremental IndexNow workflow. 218 checks.
+- 2026-12-07 (v75, WP1B): Technical foundations. External destinations moved to their canonical addresses (www.kuma.partners/, /round/ and /offsite/; the retired theround and offsite subdomains removed from all public output) with dated verification entries in `linkChecks`. JSON-LD: sameAs limited to LinkedIn, Neurodisruptors as a Brand, The Round and a new offsites Service provided by Kuma Partners, Sven's offer catalogue limited to 1:1 advisory, Person id unchanged. The Round described as on its live page (confidential CEO peer board, 12 to 15 members, monthly half-day board, candidate review) in the paths section, FAQ, advisory and llms files. Sitemap without build-time lastmod. IndexNow workflow rewritten from full-sitemap submission after a fixed 5-minute wait to incremental submission after a confirmed deploy (`scripts/indexnow.mjs`, `dist/build.txt` marker). `DISCOVERABILITY.md` and the WP1A audit in `docs/`. 207 checks.
+
+- 2026-10-16 (v20): Reading rhythm: bold lead-ins on the three situations, paragraph measure capped at 40ch, alternating paper and mist sections, grouped engagement paths, four-step process on one continuous timeline axis (vertical on mobile).
+- 2026-10-16 (v21): Mobile-only layout pass (below 1024 px): natural hero order (headline, lead, photo, full-width CTA), section padding py-10, balanced headings, hairline separators between situations and process steps, compact path cards with 44 px touch targets, softer glass header, drawer locked against sideways scroll. Desktop unchanged.
+- 2026-10-16 (v22): Documentary photographs on the 1:1 Advisory and Kuma Partners cards. All three path cards share one anatomy (16:9 photo and caption, eyebrow, title, description, action pinned to the bottom); About The Round now links to theround.kuma.partners.
+- 2026-10-16 (v23): Social sharing: new 1200x630 editorial OG card (rendered from HTML with the site's own Inter and Newsreader), complete OpenGraph and X metadata with absolute apex URLs and image alt text, og.png cached one day with must-revalidate.
+- 2026-10-16 (v24): Kuma Partners card now shows the Berlin leadership team offsite (Sven and Vincent Azé at the board), cropped at centre 35%.
+- 2026-10-17 (v25): Page hierarchy: secondary text token darkened to #2D3748, narrative body copy at 15/16 px with 1.7 leading, background section as an asymmetric statement and stacked pillars, field reflections as white outcome cards with a highlighted resolution, research band on a soft mist background.
+- 2026-10-23 (v26): Redesign, "the working paper". The site now reads like an edited essay: one warm ivory background, warm hairlines, Newsreader for reading text, Inter only for navigation and notes, a single petrol accent, section names as quiet margin notes. No gradients, cards, uppercase labels or scroll animation. Typographic hero; documentary photographs only (Berlin offsite, The Round), square-cornered with captions. Homepage adds "How I think" (two draft patterns for Sven to replace) and a background told as operator, scientist and advisor. About, Advisory, Contact, FAQ, header, footer and social card rebuilt in the same system. Removed: public/reveal.js and the two staged photographs.
+- 2026-10-24 (v27): Motion that follows the reader's scroll. The opening composes itself on arrival; a thin petrol reading-progress line runs along the top; section rules draw in from the left; headings and blocks of text settle into place; the two client remarks are written out across the line; photographs drift slightly slower than the page; margin notes stay beside the text while a chapter is read. Built with CSS scroll-driven animations (no JavaScript); browsers without support and visitors who prefer reduced motion see the finished page.
+- 2026-10-24 (v28): New Berlin offsite photograph and caption on the homepage.
+- 2026-10-24 (v29): Homepage "The operator" paragraph rewritten: 20 years building start-ups, CEO in the corporate world, then Kuma Partners (stated by Sven).
+- 2026-10-24 (v30): Less text, more rhythm. Homepage roughly halved in reading length: 1:1 conversation photograph in the opening, bleeding off the right edge and uncovered on arrival; the three situations as cards that stack while you scroll; one "How I think" pattern (the COO pattern moved to /advisory); the Berlin offsite as a full-width strip with a large pull quote; background led by four figures; one field case open and two behind "Read the case"; research cut to two sentences. About timeline cut from six steps to five with the 20-year operator story.
+- 2026-10-24 (v31): Advisory FAQ folded: each item shows only the question; opening it shows the one-line answer, with the longer context one more click away. First five questions visible, the rest behind "Show more questions". Six questions added for GEO (who Sven is, locations and languages, coaching vs consulting vs therapy, confidentiality, fees, neurodivergent founders), all built from facts already confirmed on the site. FAQPage schema and llms-full.txt now carry 12 questions.
+- 2026-10-24 (v32): All three field cases folded on the homepage: context, title and a one-line summary visible; the full situation, underneath and what changed open with "Read the case".
+- 2026-10-24 (v33): "Three ways to work together" shows a small photograph beside each way of working (1:1, The Round, leadership teams) on the homepage and /advisory; the large Round photo moved into its row. New leadership-teams image (path-teams.jpg). The 1:1 thumbnail (path-advisory.jpg) is a copy of the hero photograph until Sven supplies its own.
+- 2026-10-24 (v34): Opening rebuilt as a full-width photograph strip with a paper panel (name, headline, subtitle, button) over its lower right corner; on phones the panel overlaps the bottom of the photo. The three situations are now one framed panel of three columns that fill in from left to right while scrolling, replacing the stacking cards and their empty space.
+- 2026-10-24 (v35): Full-width Berlin strip and its pull quote removed from the homepage. In "Three ways to work together" the Berlin offsite photo now sits beside Leadership teams; 1:1 Executive Advisory shows Sven in conversation; The Round keeps its own photo. path-teams.jpg deleted.
+- 2026-10-24 (v36): Research section: larger book cover on desktop, cover now also shown on phones above the heading, and the 50+ founders described as operating with a non-linear mind (ADHD, giftedness, dyslexia, autism and others).
+- 2026-10-24 (v37): Opening strip capped at 1,440 px wide and sized to the photograph's proportions, so very wide screens no longer blow the 1,264 px source up and crop into it; photograph served at full resolution with lighter compression.
+- 2026-10-24 (v38): Situations reframed for the people who get in touch: margin note "Why leaders get in touch", a line on founders and CEOs seeking advisory or a sparring partner, line icons instead of "One of three", titles addressed to the reader, and a link to a first conversation. Short folded FAQ (five questions) back on the homepage before the invitation, linking to all 12 on /advisory; FAQPage schema stays on /advisory only.
+- 2026-10-24 (v39): Background adds "The researcher": recent research on cognitive preferences, within and beyond the neurodivergent spectrum, with a focus on leadership (stated by Sven). Same line added to the research pillar on /about.
+- 2026-10-24 (v40): Hero rebuilt from Sven's original photograph (1,264 px) with a carefully resampled 2,528 px version for retina screens (hero-conversation.jpg), so browsers no longer stretch it. Panel moved to the right edge of the strip and narrowed so it never crosses Sven's face. advisory-conversation.jpg deleted (no longer used).
+- 2026-10-24 (v41): Opening photograph uncovered from the left; it now sits flush under the header line, aligned to its ends, with soft rounded corners (panel rounded to match). Lines site-wide drawn at a single device pixel on retina screens (Safari and Firefox) and lightened so they read as hairlines in every browser; footer and invitation rules no longer black.
+- 2026-10-24 (v42): /advisory section "When 1:1 is not the right room" renamed "Three ways I work with leaders and leadership teams" (margin note "Ways to work together"), with an intro covering 1:1, The Round and Kuma Partners.
+- 2026-10-24 (v43): Shared PhotoHero component: /advisory now opens with the same rounded photo strip and headline panel as the homepage; "On this page" links moved below it. Panel headline slightly smaller so longer titles stay inside the photo at every width.
+- 2026-10-24 (v44): True hairlines site-wide. Chrome rounds borders, thin heights and text underlines up to a full CSS pixel (two or three device pixels on retina), so every line is now drawn as an inset shadow at 1/device-pixel-ratio: section rules, boxes, list rows, FAQ, header, footer, form fields and link underlines all measure one device pixel at densities 1, 1.5, 2 and 3. New hair-* utilities in global.css; verify.mjs fails if a border, divide or underline utility reappears.
+- 2026-10-24 (v45): New opening photograph (hero-office.jpg, 1,584 px) on home and /advisory, shown without any reveal or zoom animation so it stays sharp. Panel moved to the left and narrowed so all three people stay visible; it stays inside the photo at every desktop width. hero-conversation.jpg deleted.
+- 2026-10-24 (v46): Homepage and /advisory split so nothing is said twice. Home: FAQ removed, replaced by a one-line bridge to /advisory. Advisory: "In scope" vs "Deliberately out of scope", the four steps labelled with when they happen, the COO pattern set as a field memo, the three path rows replaced by a two-line note to Kuma Partners and The Round, and its own closing invitation ("Start with a first conversation."). No new facts added.
+- 2026-10-24 (v47): Less reading fatigue on the homepage. Three surfaces only: paper, one sand band (research and book) and one dark band (field notes, with a short outcome line above each case drawn from the confirmed case text). Situations on white cards with bold opening words; background as a 2x2 grid of short blocks. Chapter takes tone="sand"|"dark", which re-maps the colour tokens so lines, links and text adapt automatically.
+- 2026-10-24 (v48): Field notes as three raised panels on the dark band; the outcome line sits at the right of the context line on desktop; an opened case shows three numbered steps (the situation, what lay beneath, what changed) side by side on desktop, stacked on phones. Case wording unchanged.
+- 2026-10-24 (v49): Hero copy. Eyebrow "Dr. Sven Mulfinger · Independent counsel for founders and CEOs"; subtitle "For the moments that weigh most: a turning point for the company, friction inside the executive team or a call that only you can make."; button "Start a confidential conversation"; line under it "I read every message myself. No obligation to continue." Same button and line on /advisory.
+- 2026-10-24 (v50): Case studies section renamed ("Case studies" / "Results from the room."); The lonely decision now one year of sparring (stated by Sven). Path thumbnails served sharper (higher resolution, quality 90) with 2px corners. Footer credentials: serial entrepreneur and CEO, 100+ leaders, IESE and IE; in person in Barcelona, Madrid, Munich and Brussels, online across the world (stated by Sven).
+- 2026-10-24 (v51): Research text rewritten by Sven (three paragraphs on the spiky profile, the 50+ founders and CEOs and the aim of the research); book cover larger (up to 272 px desktop, 184 px phones).
+- 2026-10-24 (v52): /advisory gets colour and icons. Engagement terms as six white icon tiles on a sand band; What to expect as three icon cards; the COO field memo on a dark band in the middle of the page; tick and cross marks on the in-scope and out-of-scope lists. New Icon component (line icons in the petrol accent).
+- 2026-10-24 (v53): GEO and mobile pass. llms.txt and llms-full.txt updated (serial entrepreneur and CEO, 20 years, Munich and Brussels, recent research on cognitive preferences, IE and Prof. Deuschel in the research text, retired slogan removed, contact wording) and llms-full.txt now carries the three case studies, generated from src/data/cases.ts like the homepage. JSON-LD: Book node, work locations, extra knowsAbout, broken #one-to-one anchor fixed. Sitemap lastmod dates. Mobile: invisible 44px tap areas on text links for touch screens, larger menu buttons, shorter opening photo on phones so the headline is in the first view.
+- 2026-10-24 (v54): Client voices. Three verbatim LinkedIn recommendation excerpts (Wilhelm Taht, Scopely; Albrecht von der Recke, fonYou; Sergi Estragues, Griffith Foods) with small greyscale portraits, from src/data/testimonials.ts. Homepage strip "What clients say." after the case studies, one quote (Wilhelm) above the closing invite on /advisory, and the quotes in llms-full.txt. No review schema, since Google ignores self-published reviews.
+- 2026-10-24 (v55): New opening photo (hero-office.jpg, same file name, 1584×672) on the homepage and /advisory. Crop centred on larger screens and at 64% on phones so both faces stay clear of the text panel; neutral alt text.
+- 2026-10-24 (v56): Invite becomes a petrol band (.tone-petrol) with a short Netlify form, "first-conversation" (name, email, message, consent, first-layer data protection), on the homepage, /about and /advisory. Button "Start a confidential conversation", note "I read every message myself. No obligation to continue." The full form ("executive-diagnostic") stays on /contact and is linked from the band. form.js now handles any number of forms per page.
+- 2026-11-08 (v57): IESE corrected from evidence (Prof. Klueter's and Prof. Gallo's recommendations, four LinkedIn posts, HBR listing IES325). Removed the 2015 co-author claim; now guest speaker since 2014, protagonist of the Klueter teaching case taught every year in the MBA and Executive MBA, and the Gallo Royco case via Harvard Business Publishing. New dated section "In the classroom at IESE." on /about. Kluetter corrected to Klueter everywhere, with his IESE page as sameAs. Repo cleanup: stale public/llms-full.txt (it blocked the generated profile since 15 Oct), nested mulfinger-com/ copy, old images, reveal.js, unused Badges.astro. Includes the v56 contact band, which had not been pushed.
+- 2026-11-08 (v58): Phase 2 facts confirmed by Sven. Doctorate as Dr.-Ing., Technische Universität München (chemical engineering removed). Advising founders and CEOs since 2017, executive coaching the main focus since 2023. Founding Partner (was Lead Partner). Career with named companies and years (Wacker Chemie, Diana Media Group, trnd, TERRITORY Influence, Dana), Gruner + Jahr stake 2014 and 2016 with press link in llms-full. MaterFly removed. Book shown as published 25 May 2026 with ISBN and Amazon links (book data in site.ts); Book schema authors as on Amazon, collaborators removed. Case outcomes labelled as reported by the clients. og:locale alternates removed.
+- 2026-11-08 (v59): /about opens with a plain answer to "Who is Dr. Sven Mulfinger?" (also in llms-full). Coaching training line as Sven states it: Vistage and AQai (Adaptability), plus Exponential Organizations; DISC, Insight and Leadership Circle as tools. "Last updated" date on /about and in llms-full, from site.ts. /about is now a ProfilePage in the search data with Sven as mainEntity.
+- 2026-11-08 (v60): The neon cover on the homepage is the Kindle edition (the paperback has a red cover), so the research section links both editions on Amazon and the alt text names the Kindle cover.
+- 2026-11-08 (v61): New page /recommendations with the 14 LinkedIn recommendations Sven approved, verbatim and generated from his copy (src/data/recommendations.ts), grouped as advisory, facilitation, operator and IESE faculty. Each has a pull quote, title, date and LinkedIn relationship, with the full text in native details. blockquote cite to the LinkedIn originals, no Review schema. Linked from the homepage quotes, the footer and llms.txt; full texts in llms-full. Em dash check exempts the one verbatim dash in Wilhelm Taht's text.
+- 2026-11-08 (v62): Redesign to direction C (graphite, stone and muted blue), chosen from the design board. Tokens: stone #EEECE8, graphite #23262A, muted blue #4A6274; Schibsted Grotesk for headings (self-hosted, @fontsource-variable/schibsted-grotesk), Newsreader kept for reading. Full-width hero photo with muted colour and the headline below on the grid (home and /advisory). Numbered sections ("02 / How I think") with a graphite rule. How I think on a sand band as a table, the obvious answer struck through. Case studies as three columns on graphite, outcome first, figures only for case 01. Situations without cards. The invitation band is muted blue (tone-accent, was tone-petrol). Checks updated to the new design.
+- 2026-11-08 (v63): New share image (public/og.png, 1200×630) in the direction C style: hero photo with muted colour, grotesk headline, the four cities and IESE and IE Business School. Replaces the old serif card with the Berlin photo and "Barcelona and Madrid". Alt text updated.
+- 2026-11-08 (v64): Share image address now carries a version (og.png?v=2026-11-08) so WhatsApp, Slack and Teams fetch the new image. New hero photo from Sven (hero-office.jpg, same file name, 2172×724), cropped at 72% on phones and 62% on larger screens so both faces stay in view; a 2172px size added for sharp retina screens. Share image re-rendered with the new photo.
+- 2026-11-08 (v65): Phone view only (desktop unchanged). Tighter section rhythm below 640px; smaller situation numbers; book cover small beside the links instead of large above the research heading; ways to work together with a small square photo beside the title and the text full width; /advisory term tiles and expectation cards as rows without boxes on phones (new hair-r-0 utility); form notes 13px on phones; footer link lists side by side. Homepage about 900px shorter on a phone.
+- 2026-11-08 (v66): Language landing pages /es, /de and /fr (src/components/LangHome.astro, content in src/data/langPages.ts, written from confirmed facts only; usted, Sie, vous). Each has html lang, og:locale, a self canonical and the same hreflang set as the homepage (en, es, de, fr, x-default); the sitemap pairs them (xhtml:link). The short form in the invite band speaks the page language (src/data/formText.ts) and sends a page_language field; the full form on /contact stays English. Client quotes stay verbatim in English. Linked from the footer on every page (English · Español · Deutsch · Français), from /contact and from llms.txt.
+- 2026-11-08 (v67): Editorial pass on /es after an outside review: plainer Spanish in the hero, Quién soy, situations, how it works and the invitation ("Un criterio independiente…", "He estado al otro lado de la mesa", "Hablemos de su situación"); Strategic Friction Diagnostic described in plain words on all three language pages; socio fundador, Gründungspartner, associé fondateur; one line on when work moves to Kuma Partners. Header and footer now follow the page language (chrome in src/data/i18n.ts), the logo and contact links stay on the language page, and the footer says the other pages are in English.
+- 2026-11-08 (v68): Editorial pass on /de after an outside review: "Ein Sparringspartner für Entscheidungen, die nur Sie treffen können.", "Ich weiß, wie es ist, selbst die Verantwortung zu tragen.", plainer situations, "Vertrauliches Sparring für Gründer und CEOs", direct contact between sessions in plain words, "Was beschäftigt Sie gerade?". Button "Ein vertrauliches Gespräch vereinbaren". German footer brand line reworded; Startseite. Optional how.intro line in the template.
+- 2026-11-08 (v69): Editorial pass on /fr after an outside review: "Un regard indépendant sur les décisions que vous seul pouvez prendre.", "J’ai moi aussi été à votre place.", concrete situations, "Un accompagnement personnel pour les fondateurs et dirigeants" (was Conseil exécutif 1:1), no "si cela a du sens", "Parlons de ce qui vous préoccupe.", button "Échanger en toute confidentialité". Form and footer text in French reworked; menu item Accompagnement.
+- 2026-11-08 (v70): Coloured bands (sand, graphite) keep the same distance between the section rule and the heading as plain sections: 112px on desktop, 95px on phones, measured on every page. Fixed in Chapter.astro, so all four languages and the homepage and /advisory bands follow.
+- 2026-11-08 (v71): SEO and GEO check after the redesign and language pages. Titles up to 60 characters and descriptions 70 to 160 on every indexable page (homepage was 301, Spanish title 86); site.profile keeps the long text for the person data. Person jobTitle now the confirmed titles (Independent executive advisor; Founding Partner, Kuma Partners) with alternateName Dr. Sven Mulfinger and Dr.-Ing. Sven Mulfinger. Share image description in the page language on /es, /de and /fr. New checks for all three.
+- 2026-11-08 (v72): Real portrait, confirmed by Sven. public/sven-mulfinger.jpg (1000×1000, stable URL) is the Person image in the JSON-LD; the same portrait sits beside the opening on /about. The hero photo alt text now names Sven on the homepage, /advisory and the three language pages, since he is in the picture. New check.
+- 2026-11-16 (v73): Clear bot label in the form emails. Both forms carry a hidden human_check field that is empty in the HTML; form.js sets it to "passed" when a person sends the form from the page. Scanners that post straight to Netlify leave it empty or fill it with junk, so the notification shows "Human Check: passed" only for real enquiries. New check.
+- 2026-11-16 (v74): LinkedIn line after sending. The in-place confirmation of both forms (in the page language) and the /thanks fallback now say "While you wait, you can also connect with me on LinkedIn", opening in a new tab. Nothing added beside the forms, so the form stays the only action before sending. New check.
+- 2026-10-16 (v19): Favicon Direction A: Newsreader capital M (wght 650, opsz 24, outlined from the site font) in a squircle tile, inverting in dark browser chrome.
+- 2026-10-16 (v18): /advisory and /about aligned with the homepage: diagonal paper gradient heroes (not animated), serif headings, hairline grids, scroll reveal with stagger, rounded path cards on /advisory, rounded hover rows in the FAQ, warm closing panel on /about. FAQ stays at six questions.
+- 2026-10-16 (v17): The Round session photo (`src/assets/images/the-round-session.jpg`) in The Round card, 16:9 crop at 35% height, rounded-2xl, caption. Site now carries two photographs.
+- 2026-10-16 (v16): Field Reflections section (three anonymised cases: dilemma, what lay beneath, resolution) between the process and the engagement paths. 100+ track record clarified on home, About, proof bar and both llms files.
+- 2026-10-16 (v15): Scroll reveal (`public/reveal.js`, IntersectionObserver, threshold 0.12, 100/200/300 ms stagger), hidden state only with JavaScript and no reduced-motion preference; hero never animated. Background and process sections restructured, engagement paths as three equal cards with 1:1 tinted as primary, light proof bar above the footer on every page.
+- 2026-10-15 (v14): Situations section rebuilt as a three-column editorial grid: header, one full-width hairline, then three equal columns. Staggered indents and per-item rules removed.
+- 2026-10-15 (v13): Hero rebalanced to a 42/58 split from md upwards with the photo in its natural 3:2 landscape ratio, showing both conversation partners and the city view. Mobile order: eyebrow, headline, photo, supporting text, call to action. Text column capped at 27.5rem.
+- 2026-10-15 (v12): Hero photo frame softened (3:4, rounded-2xl mobile, 1.5rem desktop, ink/5 hairline, faint shadow), subtle diagonal cream-to-grey gradients on the hero and situations sections, quieter caption, more air above the CTA.
+- 2026-10-15 (v11): Real book cover in the research section (optimised WebP, 3.4 MB source down to 32 to 280 kB per size). Research copy updated with Prof. Dr. Thomas Klueter (IESE) and Prof. Dr. Nicolas Deuschel (IE Business School) and the 50+ figure, carried through About, schema affiliation and both llms files.
+- 2026-10-15 (v10): Single photograph in the hero (`src/assets/images/sven-hero.jpg`), optimised to responsive WebP, eager and high priority, 4:5 crop centred on Sven. Hero rebuilt as 7/5 columns; on mobile the order is headline, subhead, photo, call to action. Portrait placeholder removed from About. Legal pages no longer reference the removed mono font. Verify script at 121 checks.
+- 2026-10-15 (v9): GEO upgrade. Person `#sven-mulfinger` with new jobTitle, knowsAbout and LinkedIn in sameAs; ProfessionalService `#executive-advisory` with serviceType, areaServed and language codes; Kuma Partners organisation described for disambiguation. llms.txt restructured (entity summary, ecosystem routing, disambiguation); llms-full.txt gains the engagement model, diagnostic scenarios and entity relationships. Applebot-Extended allowed in robots.txt. LinkedIn link in the footer. Verify script at 115 checks.
+- 2026-10-15 (v8): Editorial authority redesign. Newsreader serif headings with Inter body, warm paper palette, boxed cards replaced by hairline rules. New home in eight sections: two-column hero with portrait frame and reassurance note, three narrative situations, background, four-step process, engagement paths with 1:1 as the primary offer, research feature, final invitation. Advisory restructured around buyer questions. Contact simplified to four fields plus consent (fields `role_organisation`, `decision_challenge`). Privacy Policy updated to match. All external links open in a new tab. New favicon and OG image. Verify script at 93 checks.
+- 2026-10-15 (v7): Editorial overhaul. New hero ("A thinking partner for the decisions you cannot delegate."), four real situations replace the philosophy cards, one approach section carries "Slow down to speed up", engagement modes rewritten as prose without product labels, home FAQ removed, advisory FAQ cut to six qualification questions, footer slogan removed, CTAs unified, site title, description, OG image and llms files updated.
+- 2026-10-15 (v6): Legal Notice (/legal) and Privacy Policy (/privacy) in English and Spanish under LSSI-CE, GDPR and LOPDGDD, both noindex follow and excluded from the sitemap. Footer links to both on every page. Form gains a required privacy consent checkbox and a first-layer data protection summary. Verify script at 87 checks.
+- 2026-10-15 (v5): Hero refined: hairline grid at 40% of the line colour, paragraph directly under the headline, horizontal button group, clear primary and outline hierarchy, more editorial spacing. Proof bar rebuilt as a full-width three-credential strip (IESE, 100+, EN · ES · DE · FR). Engagement cards gain a descriptor line and a second Kuma link to offsite.kuma.partners; external links open in a new tab. Verify script at 66 checks.
+- 2026-10-15 (v4): 12-question FAQ with visible one-line verdicts and 'Read context' toggles, smooth expansion where supported, outbound links to kuma.partners, offsite.kuma.partners, theround.kuma.partners and neurodisruptors.com only inside the expanded context. FAQPage schema extended to 12 answers. `/llms-full.txt` now generated from the FAQ data. Confirmed terms applied site-wide (24 to 48 hour reply, Madrid sessions, nomination route for The Round, retainer cadence). Verify script extended to 61 checks.
+- 2026-10-15 (v3): GEO layer (`llms.txt`, `llms-full.txt`, AI-friendly `robots.txt`), FAQ component with FAQPage schema on home and advisory, Service schema for the three engagement modes, WebPage schema. Form renamed to `executive-diagnostic` with new fields, inline validation and in-place confirmation. Hardened headers and caching in `netlify.toml`, `/sitemap.xml` redirect. `scripts/verify.mjs` and npm `verify` and `check` scripts. Full README.
+- 2026-10-15 (v2): Monochrome Swiss redesign, Layout and Badges components, /contact page, new copy, The Round and Kuma comparison on /advisory.
+- 2026-10-15 (v1): Initial build.

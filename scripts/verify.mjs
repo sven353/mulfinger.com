@@ -413,10 +413,15 @@ check('old 20+ case-study figure retired', !visible.some((f) => /more than 20 ca
   const t404 = readFileSync(join(DIST, '404.html'), 'utf8');
   const t410 = readFileSync(join(DIST, '410/index.html'), 'utf8');
   const errOk = (h, code, head) => h.includes('<meta name="robots" content="noindex, nofollow"') && h.includes(head) && h.includes('<a href="/" class="mt-10 inline-block link') && h.includes('Back to the homepage') && /<svg[^>]*aria-hidden="true"[^>]*focusable="false"/.test(h) && h.includes(`>${code}</p>`) && h.includes('<h1');
-  check('404 template: monster, status, headline, homepage link without JavaScript, noindex', errOk(t404, 404, 'Even monsters lose their way.') && t404.includes('This page seems to have wandered off. Let’s get you back on familiar ground.'));
-  check('410 template: monster, status, headline, homepage link without JavaScript, noindex', errOk(t410, 410, 'The monster ate this page.') && t410.includes('Some things are better left in the past. This page has retired, but there’s plenty more to explore.'));
-  const svgBytes = (t404.match(/<svg[\s\S]*?<\/svg>/)?.[0] ?? '').length;
-  check(`monster SVG inline and light (${svgBytes} bytes, under 8 KB), no external image`, svgBytes > 0 && svgBytes < 8192 && !/<img[^>]*monster/i.test(t404));
+  check('404 template: illustration, status, headline, homepage link without JavaScript, noindex', errOk(t404, 404, 'I knew where I was going. Originally.') && t404.includes('Somewhere between here and there, a more interesting thought appeared.'));
+  check('410 template: illustration, status, headline, homepage link without JavaScript, noindex', errOk(t410, 410, 'It seemed like a good idea at the time.') && t410.includes('This page no longer exists. Apparently, another idea came along.'));
+  // WP3.1: the flowchart illustration, one inline SVG per error page, light, static and decorative
+  const art = (h) => h.match(/<svg[^>]*viewBox="0 0 400 340"[\s\S]*?<\/svg>/)?.[0] ?? '';
+  const a404 = art(t404), a410 = art(t410);
+  check(`error illustrations inline and light (${a404.length} and ${a410.length} bytes, under 8 KB each), decorative, no script or animation`, [a404, a410].every((a) => a.length > 0 && a.length < 8192 && /aria-hidden="true"/.test(a) && !/<script|<animate|@keyframes|<image|href="http/i.test(a)));
+  check('404 flowchart: the plan left "still waiting", the detour ends at "a better question"', a404.includes('still waiting') && a404.includes('Where was I?') && a404.includes('a better question'));
+  check('410 flowchart: the page "at the time" is retired and the next idea asks again', a410.includes('at the time') && a410.includes('retired') && a410.includes('we’ll see'));
+  check('the monster is retired from both error pages', ![t404, t410].some((h) => /monster/i.test(h)));
   const sm = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
   check('error templates are not in the sitemap', !/\/(404|410)/.test(sm));
   const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8');
