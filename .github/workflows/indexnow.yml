@@ -1,37 +1,80 @@
-# Tells Bing (and the other IndexNow search engines) about every page in the sitemap.
-# Runs after each upload to main, once the site has redeployed, and on demand from the Actions tab.
+# IndexNow for mulfinger.com (WP1B). Tells Bing and the other IndexNow search engines which canonical
+# pages were added, changed or removed. It does not guarantee indexing or inclusion in AI answers.
+#
+# On a push to main: builds the previous and the new commit with the same npm run build pipeline
+# Netlify uses (including the trailing-slash step), compares them page by page
+# (scripts/indexnow.mjs diff), waits until https://mulfinger.com/build.txt shows the pushed commit
+# (Netlify has deployed it), then submits only the changed URLs.
+# Manual run (Actions > IndexNow > Run workflow): submits every URL in the sitemap.
+# Every step is continue-on-error and the submit step always exits 0: IndexNow never blocks or
+# fails a deployment. Needs no secrets; the key file is public by design.
 name: IndexNow
 
 on:
   push:
     branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**']
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   indexnow:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SITE: https://mulfinger.com
+      KEY: 05728cfd347ffce834af279fdd643d69
     steps:
-      - name: Wait for the Netlify deploy
-        if: github.event_name == 'push'
-        run: sleep 300
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-      - name: Submit sitemap URLs
-        env:
-          HOST: mulfinger.com
-          KEY: 05728cfd347ffce834af279fdd643d69
-          SITEMAP: https://mulfinger.com/sitemap-index.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the new commit
+        continue-on-error: true
+        run: npm ci && npm run build && mv dist "$RUNNER_TEMP/new"
+
+      - name: Build the previous commit
+        if: github.event_name == 'push'
+        continue-on-error: true
         run: |
-          set -e
-          curl -fsSL "https://$HOST/$KEY.txt" | grep -qx "$KEY" || { echo "Key file not live yet at https://$HOST/$KEY.txt"; exit 1; }
-          curl -fsSL "$SITEMAP" -o sitemap.xml
-          if grep -q "<sitemapindex" sitemap.xml; then
-            for u in $(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//'); do curl -fsSL "$u"; done > all.xml
+          git worktree add "$RUNNER_TEMP/prev" HEAD~1
+          cd "$RUNNER_TEMP/prev" && npm ci && npm run build
+
+      - name: List the URLs to submit
+        id: urls
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ -d "$RUNNER_TEMP/prev/dist" ]; then
+            node scripts/indexnow.mjs diff "$RUNNER_TEMP/prev/dist" "$RUNNER_TEMP/new" > urls.json
           else
-            cp sitemap.xml all.xml
+            node scripts/indexnow.mjs all "$RUNNER_TEMP/new" > urls.json
           fi
-          URLS=$(grep -o '<loc>[^<]*' all.xml | sed 's/<loc>//' | python3 -c 'import sys, json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
-          echo "Submitting: $URLS"
-          BODY=$(printf '{"host":"%s","key":"%s","keyLocation":"https://%s/%s.txt","urlList":%s}' "$HOST" "$KEY" "$HOST" "$KEY" "$URLS")
-          CODE=$(curl -sS -o resp.txt -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" -d "$BODY")
-          echo "IndexNow answered HTTP $CODE"; cat resp.txt || true
-          case "$CODE" in 200|202) ;; *) exit 1;; esac
+          cat urls.json
+
+      - name: Wait until Netlify serves this commit
+        id: live
+        continue-on-error: true
+        run: |
+          for i in $(seq 1 40); do
+            LIVE=$(curl -fsS "$SITE/build.txt" 2>/dev/null | tr -d '[:space:]' || true)
+            if [ "$LIVE" = "$GITHUB_SHA" ]; then echo "Deploy of $GITHUB_SHA is live."; exit 0; fi
+            echo "Live build is '$LIVE', waiting for $GITHUB_SHA ($i/40)"; sleep 15
+          done
+          echo "Deploy not confirmed after 10 minutes, skipping submission."; exit 1
+
+      - name: Check the key file
+        if: steps.live.outcome == 'success'
+        id: key
+        continue-on-error: true
+        run: curl -fsS "$SITE/$KEY.txt" | grep -qx "$KEY"
+
+      - name: Submit to IndexNow
+        if: steps.live.outcome == 'success' && steps.key.outcome == 'success' && steps.urls.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs submit urls.json
