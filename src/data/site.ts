@@ -33,7 +33,7 @@ export const whoIs = 'Dr. Sven Mulfinger is an executive advisor based in Barcel
 export const training = 'Coaching training through Vistage and AQai (Adaptability), plus Exponential Organizations. I work with DISC, Insight and Leadership Circle as tools.';
 
 // Shown on /about and used as dateModified for the profile page. Update when the profile facts change.
-export const profileUpdated = { iso: '2026-11-08', label: '8 November 2026' };
+export const profileUpdated = { iso: '2026-12-07', label: '7 December 2026' };
 
 // The book, as listed on Amazon (checked 2026-11-08). Klueter and Deuschel are research collaborators, not authors.
 export const book = {
