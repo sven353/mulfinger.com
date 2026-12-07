@@ -1,0 +1,65 @@
+# Neurodisruptors
+
+> Strategic sparring and cognitive architecture for non-linear leaders, and My Spiky Profile, a free self-reflection for adults. Dr. Sven Mulfinger, based in Barcelona, works with founders, CEOs, boards and HR leaders across Europe (in person in Barcelona, Madrid, Munich and Brussels, or remote) in English, Spanish, German and French.
+
+Last updated: 30 November 2026.
+
+Who runs it: Neurodisruptors is the brand under which Dr. Sven Mulfinger, a self-employed professional (autónomo) in Spain, operates this website, provides My Spiky Profile and offers executive sparring. It is not a separate company. Kuma Partners, which he co-founded, is a separate firm and does not operate Neurodisruptors.
+
+Neurodisruptors offers confidential one-to-one executive sparring for founders and CEOs with ADHD, autism, giftedness, dyslexia, dyspraxia, dyscalculia or a twice-exceptional (2e) profile, with or without a diagnosis, plus keynotes, board working sessions and enterprise workshops. The work is built on The Non-Linear Operating System, Sven Mulfinger's framework and book, developed with input from academic collaborators (Prof. Thomas Klueter, IESE Business School; Prof. Nicolas Deuschel, IE Business School). These are collaborations with individual academics, not institutional endorsements.
+
+## Offerings
+
+- [Executive Sparring](https://neurodisruptors.com/executive-services/): confidential one-to-one strategic sparring for the person who carries the final decision
+- [The leadership journey](https://neurodisruptors.com/executive-services/#start): 01 Discover, build your Spiky Profile (free self-assessment); 02 Explore, a free 30-minute introductory call; 03 Understand and design, the Executive Operating Review, three sessions with a written operating plan; 04 Transform and lead, Private Executive Sparring for six months with two sessions a month and direct access for critical decisions. Fees are confirmed in a written proposal; any step can be started directly.
+- [My Spiky Profile](https://neurodisruptors.com/my-spiky-profile/): free, non-diagnostic self-assessment (English only for now) in one adaptive journey: 20 common questions plus statements from one perspective the visitor chooses (ADHD, dyslexia, autism, giftedness or general exploration) give Report 01, My Spiky Profile; an optional second part that carries the answers forward gives Report 02, My Operating Profile, and an optional one-page How to work with me card that the visitor composes from their own answers. All are PDFs created on the visitor's own device. Research-informed self-reflection, not a validated psychometric instrument and not a diagnostic test
+- [Boards and Teams](https://neurodisruptors.com/boards/): The Non-Linear Mind at Work (interactive keynote, 60 minutes, online); boards and executive sessions; leadership team workshops, delivered through Kuma Partners where appropriate
+- [What is a spiky profile?](https://neurodisruptors.com/spiky-profile/): the established term for an uneven pattern of strengths and difficulties (widely used in neurodiversity practice and occupational psychology, not coined by Neurodisruptors), how Neurodisruptors applies it to work and leadership, and the 20 areas of work in six groups that My Spiky Profile asks about
+- [A spiky profile, whatever you call it](https://neurodisruptors.com/framework/#spiky-profile): neurodivergence (ADHD, autism, giftedness, dyslexia, dyspraxia, dyscalculia, 2e) seen through how a mind works on a good day and a bad day, with diagnosis left to clinicians
+- [The Non-Linear Operating System framework](https://neurodisruptors.com/framework/): five concepts (cognitive architecture, hidden effort, operating variability, energy architecture, environmental scaffolding), five stages (Understand, Recognise, Redesign, Equip, Expand) and, in sparring, the method Map, Stress-test, Scaffold, Translate
+
+## About
+
+- Relationship between the sites: MySpikyProfile.com is the educational and personal discovery gateway to the Non-Linear Operating System. Neurodisruptors.com is the home of the framework, the original My Spiky Profile application, personalised reports and professional development resources, created by Dr. Sven Mulfinger. MySpikyProfile.com is a separate website, currently in English only.
+
+- [Dr. Sven Mulfinger](https://neurodisruptors.com/about/): engineer (Dr.-Ing., Technical University of Munich; not a medical doctor or psychologist), serial entrepreneur, researcher and executive sparring partner, diagnosed with ADHD at 50; founding partner of Kuma Partners. The page shows his own conceptual Spiky Profile
+- Same person elsewhere: [LinkedIn](https://www.linkedin.com/in/svenmulfinger), [mulfinger.com](https://mulfinger.com/) (his personal site and general executive advisory). He is a Founding Partner of [Kuma Partners](https://www.kuma.partners/), a separate firm.
+- [The Non-Linear Operating System](https://neurodisruptors.com/about/#book): Designing executive performance for complex, high-intensity minds. Available on Amazon: https://www.amazon.es/-/en/Non-Linear-Operating-System-Exceptional-Differently/dp/B0H2XQMBV2
+- [Academic collaborations](https://neurodisruptors.com/about/#research): research with individual academics at IESE Business School and IE Business School; no institutional endorsement is implied
+- [Frequently asked questions](https://neurodisruptors.com/faq/): 30 questions with full answers, including 11 on the free self-assessment
+- [Full text for AI assistants](https://neurodisruptors.com/llms-full.txt): explainer, definitions and every FAQ answer in one plain file
+- [Insights](https://neurodisruptors.com/insights/): essays by Dr. Sven Mulfinger on non-linear leadership
+- [How to work with a non-linear founder](https://neurodisruptors.com/insights/working-with-a-non-linear-founder/): a guide for the COO, chief of staff or co-founder who holds a founder-led company together, with references
+- [Neurodiversity, neurodivergence and the non-linear operating system](https://neurodisruptors.com/insights/neurodiversity-neurodivergence-non-linear-operating-system/): the medical model, the neurodiversity movement and an operating-system frame for leaders, with references
+- [Why boards misread founder variability as unreliability](https://neurodisruptors.com/insights/boards-misread-founder-variability/): how a board can tell a different rhythm from a real struggle, with research references
+- [Diagnosed with ADHD at 50: what I know now that I wish I had known earlier](https://neurodisruptors.com/insights/diagnosed-with-adhd-at-50/): what a late diagnosis explains and leaves open, with six figures, an FAQ and research references (Kooij et al., NICE NG87)
+- [Map your good day and your bad day](https://neurodisruptors.com/good-day-bad-day/): a non-clinical self-reflection prompt for your own AI assistant, using the Spiky Profile lens (not a medical diagnosis)
+
+## Limits
+
+- My Spiky Profile is for adults aged 18 and over and is available in English only for now.
+- It is research-informed self-reflection. It is not a validated psychometric instrument, not a medical or psychological assessment and not a measure of ability or intelligence. It cannot diagnose, confirm or exclude ADHD, autism, dyslexia or any other condition, and it does not establish giftedness.
+- Research participation is not active. Saving answers on the server is optional and offered only when it is switched on.
+- Neurodisruptors does not diagnose or treat. Questions about diagnosis belong with qualified healthcare professionals.
+
+## Contact
+
+- [Request a conversation](https://neurodisruptors.com/executive-services/#connect): intake form
+- [LinkedIn](https://www.linkedin.com/in/svenmulfinger)
+
+## Optional
+
+- [Privacy Policy](https://neurodisruptors.com/privacy-policy/)
+- [Legal Notice](https://neurodisruptors.com/legal-notice/)
+
+## Español
+
+- [Neurodisruptors en español](https://neurodisruptors.com/es/): la página principal en español, con las mismas preguntas frecuentes
+
+## Français
+
+- [Neurodisruptors en français](https://neurodisruptors.com/fr/): la page d'accueil en français, avec les mêmes questions fréquentes
+
+## Deutsch
+
+- [Neurodisruptors auf Deutsch](https://neurodisruptors.com/de/): die Startseite auf Deutsch, mit denselben häufigen Fragen
