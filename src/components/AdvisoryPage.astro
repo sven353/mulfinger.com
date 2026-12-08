@@ -9,7 +9,6 @@ import Invite from './Invite.astro';
 import Icon from './Icon.astro';
 import Voice from './Voice.astro';
 import PhotoHero from './PhotoHero.astro';
-import heroPhoto from '../assets/images/hero-office.jpg';
 import { testimonials } from '../data/testimonials';
 import { segments } from '../data/faq';
 import { advisory, advisoryPaths } from '../data/advisoryPages';
@@ -23,8 +22,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
 <Layout lang={lang} alternates={advisoryPaths} faq={c.faq.items} title={c.title} description={c.description} imageAlt={c.ogAlt}>
   <!-- Opening: same photo hero as the homepage -->
   {en
-    ? <PhotoHero src={heroPhoto} alt={c.heroAlt} pos="object-[72%_center] lg:object-[62%_center]" headingId="advisory-heading" tag={c.tag} title={c.h1} body={c.lead} />
-    : <PhotoHero src={heroPhoto} alt={c.heroAlt} pos="object-[72%_center] lg:object-[62%_center]" headingId="advisory-heading" tag={c.tag} title={c.h1} body={c.lead} cta={c.cta} note={c.note} href="#contact" />}
+    ? <PhotoHero src={c.hero.src} alt={c.heroAlt} pos={c.hero.pos} headingId="advisory-heading" tag={c.tag} title={c.h1} body={c.lead} />
+    : <PhotoHero src={c.hero.src} alt={c.heroAlt} pos={c.hero.pos} headingId="advisory-heading" tag={c.tag} title={c.h1} body={c.lead} cta={c.cta} note={c.note} href="#contact" />}
 
   <nav aria-label={en ? 'On this page' : c.onPage.label} class="container-x mt-2 lg:mt-6 pb-2">
     <div class="lg:grid lg:grid-cols-12 lg:gap-x-10">
@@ -129,10 +128,21 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
     </div>
   </section>
 
+  <!-- Three client voices before the FAQ (English, 8 Dec 2026): one lead quote across the column, two below -->
+  {c.voices && (
+    <Chapter id="voices" note={c.voices.label} heading={c.voices.heading} tone="sand">
+      <div class="mt-8 max-w-[40rem]"><Voice t={c.voices.items[0]} large /></div>
+      <div class="mt-10 pt-10 hair-t grid gap-10 md:grid-cols-2 md:gap-12">
+        {c.voices.items.slice(1).map((t) => <Voice t={t} />)}
+      </div>
+      <p class="mt-10 text-[0.9375rem]"><a href={c.voices.href} {...ext}>{c.voices.link}<span class="sr-only">{c.newTab}</span></a></p>
+    </Chapter>
+  )}
+
   <Faq items={c.faq.items} heading={c.faq.heading} intro={c.faq.intro} labels={en ? undefined : { count: c.faq.count, more: c.faq.more, less: c.faq.less, showMore: c.faq.showMore, showFewer: c.faq.showFewer, newTab: c.newTab }} />
 
-  <!-- One client voice, at the moment of deciding -->
-  <section aria-label={en ? 'A client on working with Sven' : c.voice.label}>
+  <!-- One client voice, at the moment of deciding (translated pages) -->
+  {!c.voices && <section aria-label={en ? 'A client on working with Sven' : c.voice.label}>
     <div class="container-x">
       <div class="relative py-12 lg:py-16 lg:grid lg:grid-cols-12 lg:gap-x-10">
         <span aria-hidden="true" class="draw absolute inset-x-0 top-0 h-px hair-t hair-strong"></span>
@@ -142,7 +152,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
         </div>
       </div>
     </div>
-  </section>
+  </section>}
 
   <Invite lang={lang} heading={c.invite.heading} body={c.invite.body} text={c.form} />
 </Layout>

@@ -2,7 +2,24 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (8 December 2026, WP6 Advisory in Spanish, French and German, awaiting owner approval)
+## Project stage (8 December 2026, WP7 Advisory hero and client voices, awaiting owner approval)
+
+WP7 changes the English /advisory/ page only, from Mulfinger_Advisory_Claude_Prompt.pdf (8 Dec 2026). Baseline: main bf6a3b4 (WP6 live). Every other page, including the homepage, About and the Spanish, French and German Advisory pages, builds to identical HTML; homepage and About screenshots at 1440 and 390 px are pixel-identical.
+
+### WP7 change register
+
+| File | Change |
+|---|---|
+| src/assets/images/advisory-barcelona-executive-sunset.webp (new) | Hero strip supplied by Sven (2172 x 724, converted from PNG at quality 95). Illustrative, AI-generated imagery: never described as a client photograph or a verified view. Served as responsive WebP, eager, high priority |
+| src/assets/images/clients/silvia-gonzalez-ehlers.jpg, astrid-camprubi.jpg, lorenzo-fiorani.jpg (new) | Portraits supplied by Sven (400 x 400), shown small, round and greyscale like the homepage, lazy |
+| src/data/testimonials.ts | `advisoryVoices`: three verbatim excerpts, checked against the published recommendations in src/data/recommendations.ts; Astrid's title in English as briefed |
+| src/data/advisoryPages.ts | Hero image and crop per language (English: the sunset strip, crop tuned at 390, 768, 1024 and 1440 px; translations keep the office photograph); English voices section |
+| src/components/AdvisoryPage.astro | Hero from the content file; "In their words / What changes when we work together." before the FAQ (lead quote across the column, two below, link to the LinkedIn recommendations); the single Wilhelm Taht voice remains on the translated pages only |
+| scripts/verify.mjs | Three new checks (hero, voices verbatim and in order, layout and link); two existing checks updated |
+
+Unchanged: title, description, canonical, headline, heading order and structured data (no Review or rating schema). Open: publication permission for the three portraits and recommendations; the LinkedIn recommendations URL is the one already used on /recommendations/ and was not opened (no LinkedIn browsing); the translated Advisory pages still show the office photograph and Wilhelm Taht. Test results: 239/239 checks.
+
+## Earlier stage (8 December 2026, WP6 Advisory in Spanish, French and German, live in bf6a3b4)
 
 WP6 adds /es/advisory/, /fr/advisory/ and /de/advisory/ from Mulfinger_Advisory_ES_FR_DE.pdf (8 Dec 2026). Baseline: main 2fc490b (WP5 live). The English Advisory page now renders from the same template; its visible output is unchanged (full-page screenshots at 390 and 1280 px pixel-identical); only its hreflang links and the footer language links (now to the equivalent Advisory pages) changed.
 
@@ -284,6 +301,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-08 (v81, WP7, pending approval): English /advisory/ gets the Barcelona sunset hero strip (advisory-barcelona-executive-sunset.webp) and three client voices before the FAQ (Silvia Gonzalez Ehlers, Astrid Camprubi, Lorenzo Fiorani) with a link to the LinkedIn recommendations; Wilhelm Taht leaves the English Advisory page and stays on the homepage. Copy, FAQ, metadata and structured data unchanged. 239 checks.
 - 2026-12-08 (v80, WP6, pending approval): Advisory in Spanish, French and German at /es/advisory/, /fr/advisory/ and /de/advisory/, rendered with the English page from one template (AdvisoryPage.astro, advisoryPages.ts). Reciprocal hreflang with x-default English, self canonicals, sitemap alternates, FAQPage per language, localised form wording on the existing first-conversation form, Neurodisruptors links to its language homepages. Language homepages link to their Advisory page. English Advisory visibly unchanged. 236 checks.
 - 2026-12-08 (v79, WP5, pending approval): Homepage research section rebuilt from the Research Implementation Brief: "Different minds. Different ways to lead.", a short introduction (field research with more than 50 serial entrepreneurs and CEOs; research collaboration with Prof. Dr. Thomas Klueter, IESE, and Prof. Dr. Nicolas Deuschel, IE) and three rows from research to practice: the book, Neurodisruptors and My Spiky Profile, with the original book cover, the Neurodisruptors mark and the My Spiky Profile symbol. Section 07 heading "Executive offsites & leadership teams". llms files and link checks updated. Structured data unchanged. 228 checks.
 - 2026-12-07 (v78, WP4, pending approval): /about/ rebuilt as a personal introduction from the editorial brief: transparent arms-crossed portrait without a frame, compact career timeline (1996 to today, trnd France and the Gruner + Jahr stakes kept), executive experience since 2017 with Vistage, The Round and Kuma Partners and a Costa Brava offsite photograph, a short academic section (IESE since 2014, the Klueter teaching case, the Royco case on Harvard Business Publishing, research with Prof. Klueter and Prof. Deuschel, Neurodisruptors), the four principles and the unchanged invite form. Title "Dr. Sven Mulfinger | Career & Executive Experience". The IESE classroom chronology and the "Three sources of judgement" and "Neuroscience, organisations and governance" sections are removed. profileUpdated set to 7 December 2026. Homepage pixel-identical.

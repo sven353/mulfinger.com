@@ -10,6 +10,11 @@ import type { FaqItem } from './faq';
 import { faq as faqEn } from './faq';
 import { site } from './site';
 import type { FormText } from './formText';
+import type { ImageMetadata } from 'astro';
+import type { Testimonial } from './testimonials';
+import { advisoryVoices, linkedinRecommendations } from './testimonials';
+import heroOffice from '../assets/images/hero-office.jpg';
+import heroSunset from '../assets/images/advisory-barcelona-executive-sunset.webp';
 
 const KUMA = site.links.kuma;
 const OFFSITE = site.links.offsite;
@@ -26,6 +31,8 @@ const ND: Record<Lang, string> = {
 export type Step = { when: string; t: string; b: string };
 export type AdvisoryContent = {
   title: string; description: string; ogAlt?: string;
+  /** Hero photograph and its crop. English since 8 Dec 2026: the Barcelona sunset strip (illustrative, AI-generated). */
+  hero: { src: ImageMetadata; pos: string };
   heroAlt: string; tag: string; h1: string; lead: string; cta?: string; note?: string;
   onPage: { label: string; items: [string, string][] };
   who: { note: string; heading: string; intro: string; forWhom: string[]; inH: string; inScope: string[]; outH: string; outScope: string[] };
@@ -37,6 +44,8 @@ export type AdvisoryContent = {
   diversity?: { heading: string; body: string; links: { label: string; href: string; en?: boolean }[] };
   faq: { heading: string; intro: string; items: FaqItem[]; count: (n: number) => string; more: string; less: string; showMore: (n: number) => string; showFewer: string };
   voice: { label: string; note?: string; alt?: string };
+  /** Three voices before the FAQ (English, 8 Dec 2026). Without it the page shows the single voice after the FAQ. */
+  voices?: { label: string; heading: string; items: Testimonial[]; link: string; href: string };
   invite: { heading: string; body: string };
   /** Screen-reader note on links that open in a new tab, and the visible note for English-only destinations. */
   newTab: string; enOnly?: string;
@@ -50,7 +59,8 @@ export const advisory: Record<Lang, AdvisoryContent> = {
   en: {
     title: '1:1 Executive Advisory | Dr. Sven Mulfinger',
     description: 'How 1:1 advisory with Sven Mulfinger works: who it is for, a 6 or 12-month retainer with two sessions a month and the questions leaders ask first.',
-    heroAlt: 'Dr. Sven Mulfinger in a 1:1 advisory conversation at a table by the window, in an office overlooking the city',
+    hero: { src: heroSunset, pos: 'object-[33%_center] sm:object-[38%_center] lg:object-[52%_62%]' },
+    heroAlt: 'Executive woman looking out over Barcelona at sunset from an office, with a mug resting on her desk.',
     tag: 'Dr. Sven Mulfinger · 1:1 Executive Advisory',
     h1: 'Confidential counsel for the decisions that carry consequences.',
     lead: 'We work together over six or twelve months. Twice a month we sit down for 60 to 90 minutes on the decisions in front of you, in Barcelona, Madrid, Munich, Brussels or online, with direct access in between.',
@@ -130,6 +140,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
       items: faqEn, count: (n) => `${n} questions`, more: 'More context', less: 'Less context', showMore: (n) => `Show ${n} more questions`, showFewer: 'Show fewer questions',
     },
     voice: { label: 'In a client’s words' },
+    voices: { label: 'In their words', heading: 'What changes when we work together.', items: advisoryVoices, link: 'Read all recommendations on LinkedIn', href: linkedinRecommendations },
     invite: { heading: 'Start with a first conversation.', body: 'Confidential and exploratory. If there is a fit, we map the situation in a short Strategic Friction Diagnostic before anything is signed. If I am not the right person for what you describe, I will say so.' },
     newTab: ' (opens in a new tab)',
   },
@@ -138,6 +149,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     title: 'Asesoramiento estratégico individual | Dr. Sven Mulfinger',
     description: 'Asesoramiento confidencial para fundadores, CEOs y altos directivos. Sesiones en Barcelona, Madrid, Múnich, Bruselas y online.',
     ogAlt: 'Dr. Sven Mulfinger, asesoramiento estratégico individual para fundadores, CEOs y altos directivos',
+    hero: { src: heroOffice, pos: 'object-[72%_center] lg:object-[62%_center]' },
     heroAlt: 'Dr. Sven Mulfinger en una conversación de asesoramiento 1:1 junto a la ventana, en una oficina con vistas a la ciudad',
     tag: 'Dr. Sven Mulfinger · Asesoramiento estratégico individual',
     h1: 'Un interlocutor de confianza para las decisiones que tienen consecuencias.',
@@ -267,6 +279,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     title: 'Conseil stratégique aux dirigeants | Dr. Sven Mulfinger',
     description: 'Accompagnement confidentiel des fondateurs, CEO et cadres dirigeants, à Barcelone, Madrid, Munich, Bruxelles et à distance.',
     ogAlt: 'Dr. Sven Mulfinger, conseil stratégique individuel aux fondateurs, CEO et cadres dirigeants',
+    hero: { src: heroOffice, pos: 'object-[72%_center] lg:object-[62%_center]' },
     heroAlt: 'Dr. Sven Mulfinger lors d’une conversation de conseil 1:1 près de la fenêtre, dans un bureau qui donne sur la ville',
     tag: 'Dr. Sven Mulfinger · Conseil stratégique individuel aux dirigeants',
     h1: 'Un interlocuteur de confiance pour les décisions qui engagent l’avenir.',
@@ -384,6 +397,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     title: 'Executive Advisory & Sparring | Dr. Sven Mulfinger',
     description: 'Vertrauliches strategisches Sparring für Gründer, CEOs und Führungskräfte in Barcelona, Madrid, München, Brüssel und online.',
     ogAlt: 'Dr. Sven Mulfinger, Executive Advisory und strategisches Sparring für Gründer, CEOs und Führungskräfte',
+    hero: { src: heroOffice, pos: 'object-[72%_center] lg:object-[62%_center]' },
     heroAlt: 'Dr. Sven Mulfinger in einem vertraulichen 1:1-Beratungsgespräch am Fenster, in einem Büro mit Blick auf die Stadt',
     tag: 'Dr. Sven Mulfinger · Executive Advisory im Einzelgespräch',
     h1: 'Ein vertraulicher Sparringspartner für Entscheidungen mit Tragweite.',
