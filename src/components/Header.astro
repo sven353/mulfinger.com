@@ -8,8 +8,12 @@ const c = chrome[lang];
 const homeHref = langs[lang].path;
 const contactHref = lang === 'en' ? '/contact' : '#contact';
 const en = lang === 'en' ? {} : { hreflang: 'en' };
+// On a language page the Advisory link leads to that language's Advisory page (WP6); the other links stay English.
+const local = (href: string) => (lang !== 'en' && href === '/advisory' ? `${langs[lang].path}advisory/` : null);
+const hrefOf = (href: string) => local(href) ?? href;
+const attrs = (href: string) => (local(href) ? {} : en);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => path === href;
+const isActive = (href: string) => path === hrefOf(href).replace(/\/$/, '');
 ---
 <header class="bg-paper">
   <div class="container-x">
@@ -19,8 +23,8 @@ const isActive = (href: string) => path === href;
       <nav aria-label="Main" class="hidden md:flex items-center gap-7 text-[0.875rem]">
         {nav.filter((i) => i.href !== '/contact').map((item) => (
           <a
-            href={item.href}
-            {...en}
+            href={hrefOf(item.href)}
+            {...attrs(item.href)}
             class:list={['py-1 transition-colors hover:text-ink', isActive(item.href) ? 'text-ink hair-u  ' : 'text-muted']}
             aria-current={isActive(item.href) ? 'page' : undefined}
           >{c.nav[item.href as keyof typeof c.nav]}</a>
@@ -50,7 +54,7 @@ const isActive = (href: string) => path === href;
     <nav aria-label="Mobile" class="container-x flex flex-col">
       <a href={homeHref} data-close class="py-4 hair-b font-display font-medium tracking-[-0.02em] text-[2rem]">{c.home}</a>
       {nav.map((item) => (
-        <a href={item.href === '/contact' ? contactHref : item.href} {...(item.href === '/contact' ? {} : en)} data-close class="py-4 hair-b font-display font-medium tracking-[-0.02em] text-[2rem]">{c.nav[item.href as keyof typeof c.nav]}</a>
+        <a href={item.href === '/contact' ? contactHref : hrefOf(item.href)} {...(item.href === '/contact' ? {} : attrs(item.href))} data-close class="py-4 hair-b font-display font-medium tracking-[-0.02em] text-[2rem]">{c.nav[item.href as keyof typeof c.nav]}</a>
       ))}
       <a href={site.links.kuma} target="_blank" rel="noopener noreferrer" class="py-4 hair-b font-display font-medium tracking-[-0.02em] text-[2rem]">Kuma Partners ↗</a>
     </nav>

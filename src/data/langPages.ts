@@ -1,6 +1,7 @@
 // Content of the Spanish, German and French landing pages (v66). Written from the confirmed facts on the
 // English site only: who-is answer, career, doctorate, IESE, the 1:1 Advisory terms and the figures.
-// Register: usted, Sie, vous. Client quotes stay in English, verbatim. Sven reviews every line before launch.
+// Register: usted, Sie, vous. The how section links to the page's own Advisory page (/es/advisory/ and so on, WP6).
+// Client quotes stay in English, verbatim. Sven reviews every line before launch.
 import type { Lang } from './i18n';
 
 type Page = {
@@ -8,7 +9,7 @@ type Page = {
   tag: string; h1: string; lead: string; cta: string; note: string; alt: string;
   who: { note: string; heading: string; paras: string[]; figures: [string, string][] };
   when: { note: string; heading: string; intro: string; items: { t: string; b: string }[] };
-  how: { note: string; heading: string; intro?: string; rows: [string, string][]; sequence: string; kuma: [string, string] };
+  how: { note: string; heading: string; intro?: string; rows: [string, string][]; sequence: string; kuma: [string, string]; advisory: string };
   voices: { note: string; heading: string; intro: string; all: string };
   more: { note: string; heading: string; links: [string, string][] };
   invite: { heading: string; body: string };
@@ -58,11 +59,12 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
       ],
       sequence: 'Empezamos con una conversación para entender qué está ocurriendo. Si veo que puedo ayudarle, analizamos dónde se están atascando las decisiones y acordamos qué queremos conseguir; al final del periodo revisamos juntos los resultados.',
       kuma: ['Trabajo personalmente con fundadores y CEOs. Cuando el reto requiere intervenir con todo el equipo directivo, lo abordamos desde ', '.'],
+      advisory: 'Cómo funciona el asesoramiento individual',
     },
     voices: { note: 'Lo que dicen mis clientes', heading: 'Su experiencia, en sus propias palabras.', intro: 'Recomendaciones publicadas por mis clientes en LinkedIn. Se mantienen en su idioma original.', all: 'Todas las recomendaciones (en inglés)' },
     more: {
       note: 'Más información', heading: 'El resto de la web está en inglés.',
-      links: [['/advisory', 'Cómo funciona el asesoramiento individual'], ['/about', 'Trayectoria y perspectiva'], ['/#research', 'Investigación y libro'], ['/recommendations', 'Recomendaciones']],
+      links: [['/about', 'Trayectoria y perspectiva'], ['/#research', 'Investigación y libro'], ['/recommendations', 'Recomendaciones']],
     },
     invite: { heading: 'Cuénteme qué le preocupa.', body: 'Explíqueme brevemente qué está ocurriendo, qué ha intentado hasta ahora y qué necesita resolver. Le responderé personalmente y, si creo que puedo ayudarle, concertaremos una primera conversación confidencial.' },
   },
@@ -110,11 +112,12 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
       ],
       sequence: 'Am Anfang steht ein vertrauliches Gespräch: was Sie beschäftigt, wo Sie nicht weiterkommen und was Sie bereits versucht haben. Wenn wir beide eine Zusammenarbeit für sinnvoll halten, schauen wir zuerst, wo Entscheidungen ins Stocken geraten, vereinbaren den Rahmen und legen fest, woran wir Fortschritte erkennen. Am Ende der Laufzeit ziehen wir gemeinsam Bilanz.',
       kuma: ['Als Sparringspartner arbeite ich persönlich mit Gründern und CEOs. Wenn es darum geht, ein ganzes Führungsteam auszurichten oder Veränderungen im Unternehmen umzusetzen, übernehmen wir das über ', '.'],
+      advisory: 'So funktioniert Executive Advisory im Einzelgespräch',
     },
     voices: { note: 'Was meine Kunden sagen', heading: 'In ihren eigenen Worten.', intro: 'Die Aussagen stammen aus Empfehlungen auf LinkedIn. Ich habe sie im englischen Original belassen.', all: 'Alle 14 Empfehlungen lesen (auf Englisch)' },
     more: {
       note: 'Mehr über meine Arbeit', heading: 'Die weiteren Seiten sind auf Englisch.',
-      links: [['/advisory', 'Wie ich arbeite'], ['/about', 'Mein Werdegang'], ['/#research', 'Forschung und Buch'], ['/recommendations', 'Empfehlungen meiner Kunden']],
+      links: [['/about', 'Mein Werdegang'], ['/#research', 'Forschung und Buch'], ['/recommendations', 'Empfehlungen meiner Kunden']],
     },
     invite: { heading: 'Was beschäftigt Sie gerade?', body: 'Vielleicht steht eine Entscheidung an, bei der Sie eine zweite Perspektive brauchen, oder Sie kommen mit Ihrem Führungsteam nicht weiter. Schreiben Sie mir kurz, worum es geht. Ich antworte Ihnen persönlich, und gemeinsam finden wir heraus, ob und wie ich Sie unterstützen kann.' },
   },
@@ -162,11 +165,12 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
       ],
       sequence: 'Tout commence par une conversation confidentielle : votre situation, les décisions qui vous préoccupent et ce que vous avez déjà essayé. Si nous pensons qu’une collaboration serait utile, nous identifions d’abord les décisions qui bloquent et leurs causes, puis nous convenons d’un cadre de travail et de la manière d’évaluer les progrès. En fin de période, nous faisons le bilan ensemble.',
       kuma: ['J’accompagne personnellement les fondateurs et dirigeants dans leurs décisions. Lorsque la situation demande un travail avec l’ensemble de l’équipe de direction, nous intervenons avec les associés de ', '.'],
+      advisory: 'Comment se déroule l’accompagnement individuel',
     },
     voices: { note: 'Témoignages', heading: 'Ce qu’en disent mes clients.', intro: 'Ces témoignages sont issus de recommandations publiées sur LinkedIn. Ils sont reproduits dans leur langue d’origine.', all: 'Lire les 14 recommandations (en anglais)' },
     more: {
       note: 'Pour aller plus loin', heading: 'Les pages suivantes sont en anglais.',
-      links: [['/about', 'Mon parcours'], ['/advisory', 'Mon approche de l’accompagnement'], ['/#research', 'Recherche et livre'], ['/recommendations', 'Les recommandations de mes clients']],
+      links: [['/about', 'Mon parcours'], ['/#research', 'Recherche et livre'], ['/recommendations', 'Les recommandations de mes clients']],
     },
     invite: { heading: 'Parlons de ce qui vous préoccupe.', body: 'Vous avez peut-être une décision importante à prendre, ou vous cherchez à faire évoluer le fonctionnement de votre équipe de direction. Expliquez-moi brièvement votre situation. Je vous répondrai personnellement, et nous verrons ensemble si je peux vous être utile.' },
   },

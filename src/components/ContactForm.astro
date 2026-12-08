@@ -8,11 +8,13 @@
 import { legal as L } from '../data/legal';
 import { formText } from '../data/formText';
 import { site } from '../data/site';
+import type { FormText } from '../data/formText';
 import type { Lang } from '../data/i18n';
-interface Props { compact?: boolean; lang?: Lang }
-const { compact = false, lang = 'en' } = Astro.props;
+interface Props { compact?: boolean; lang?: Lang; text?: Partial<FormText> }
+const { compact = false, lang = 'en', text } = Astro.props;
 // The short form speaks the page language; the full form on /contact stays in English.
-const t = formText[compact ? lang : 'en'];
+// text: page-specific wording over the language defaults (WP6).
+const t: FormText = { ...formText[compact ? lang : 'en'], ...(compact ? text : undefined) };
 const fill = (x: string) => x.replace('{owner}', L.owner).replace('{email}', L.email);
 const formName = compact ? 'first-conversation' : 'executive-diagnostic';
 const id = (k: string) => (compact ? `fc-${k}` : k);

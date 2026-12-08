@@ -5,15 +5,20 @@
 // Everything is native <details> (accessible, works without JavaScript, readable by crawlers).
 // Outbound links appear only inside the expanded context.
 // FAQPage JSON-LD is emitted in <head> by Seo.astro via the `faq` prop on Layout.
-import { faq, segments } from '../data/faq';
+import { faq as faqEn, segments, type FaqItem } from '../data/faq';
 
-interface Props { heading?: string; intro?: string; visible?: number; short?: boolean }
+// labels: the component's own words in the page language (WP6); English when omitted.
+type Labels = { count: (n: number) => string; more: string; less: string; showMore: (n: number) => string; showFewer: string; newTab: string };
+interface Props { heading?: string; intro?: string; visible?: number; short?: boolean; items?: FaqItem[]; labels?: Labels }
 const {
   heading = 'Questions leaders ask first.',
   intro = 'Open any question for the short answer.',
   visible = 5,
   short = false,
+  items = faqEn,
+  labels: L = { count: (n: number) => `${n} questions`, more: 'More context', less: 'Less context', showMore: (n: number) => `Show ${n} more questions`, showFewer: 'Show fewer questions', newTab: ' (opens in a new tab)' },
 } = Astro.props;
+const faq = items;
 // short: homepage version, first questions only plus a link to the full list on /advisory
 const first = faq.slice(0, visible);
 const rest = short ? [] : faq.slice(visible);
@@ -23,7 +28,7 @@ const rest = short ? [] : faq.slice(visible);
     <div class="relative py-14 lg:py-20 lg:grid lg:grid-cols-12 lg:gap-x-10">
       <span aria-hidden="true" class="draw absolute inset-x-0 top-0 h-px hair-t hair-strong"></span>
       <div class="lg:col-span-3">
-        <p class="label lg:pt-2 lg:sticky lg:top-10">{short ? 'Before you get in touch' : `${faq.length} questions`}</p>
+        <p class="label lg:pt-2 lg:sticky lg:top-10">{short ? 'Before you get in touch' : L.count(faq.length)}</p>
       </div>
       <div class="mt-3 lg:mt-0 lg:col-span-8 xl:col-span-7">
         <h2 id="faq-heading" class="settle text-[2rem] sm:text-[2.5rem] leading-[1.1] tracking-[-0.012em] text-ink text-balance">{heading}</h2>
@@ -46,13 +51,13 @@ const rest = short ? [] : faq.slice(visible);
                         <p class="reading text-ink!">{item.verdict}</p>
                         <details class="faq-ctx group/ctx mt-3">
                           <summary class="inline-flex cursor-pointer list-none items-center gap-2 text-[0.9375rem] text-accent hover:text-accent-hover [&::-webkit-details-marker]:hidden" aria-describedby={id}>
-                            <span class="group-open/ctx:hidden">More context</span>
-                            <span class="hidden group-open/ctx:inline">Less context</span>
+                            <span class="group-open/ctx:hidden">{L.more}</span>
+                            <span class="hidden group-open/ctx:inline">{L.less}</span>
                           </summary>
                           <p class="mt-3 hair-l hair-strong pl-5 reading">
                             {segments(item.body).map((s) =>
                               s.href
-                                ? <a href={s.href} target="_blank" rel="noopener noreferrer" class="link">{s.text}<span class="sr-only"> (opens in a new tab)</span></a>
+                                ? <a href={s.href} target="_blank" rel="noopener noreferrer" class="link">{s.text}<span class="sr-only">{L.newTab}</span></a>
                                 : s.text
                             )}
                           </p>
@@ -67,8 +72,8 @@ const rest = short ? [] : faq.slice(visible);
           return g === 0 ? list : rest.length > 0 && (
             <details class="faq-more group/more">
               <summary class="mt-6 inline-flex cursor-pointer list-none items-center gap-2 text-[0.9375rem] text-accent hover:text-accent-hover [&::-webkit-details-marker]:hidden">
-                <span class="group-open/more:hidden">Show {rest.length} more questions</span>
-                <span class="hidden group-open/more:inline">Show fewer questions</span>
+                <span class="group-open/more:hidden">{L.showMore(rest.length)}</span>
+                <span class="hidden group-open/more:inline">{L.showFewer}</span>
                 <span aria-hidden="true" class="transition-transform duration-200 group-open/more:rotate-180">↓</span>
               </summary>
               {list}

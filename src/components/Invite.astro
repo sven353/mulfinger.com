@@ -3,14 +3,17 @@
 // so a leader can write without a second click. The full form stays on /contact.
 import ContactForm from './ContactForm.astro';
 import { formText } from '../data/formText';
+import type { FormText } from '../data/formText';
 import type { Lang } from '../data/i18n';
-interface Props { heading?: string; body?: string; lang?: Lang }
+// text (WP6): wording for this page only, over formText[lang] (the Spanish Advisory page uses tú).
+interface Props { heading?: string; body?: string; lang?: Lang; text?: Partial<FormText> }
 const {
   heading = 'Bring the problem you have not been able to solve.',
   body = 'Tell me what is happening, what you have tried and what is at stake. We will work out together whether working with me would make a difference.',
   lang = 'en',
+  text,
 } = Astro.props;
-const t = formText[lang];
+const t = { ...formText[lang], ...text };
 ---
 <section id="contact" aria-labelledby="invite-heading" class="tone-accent scroll-mt-20">
   <div class="container-x">
@@ -23,7 +26,7 @@ const t = formText[lang];
           <p class="mt-6 text-[0.9375rem] text-steel">{t.more[0]}<a href="/contact" class="link">{t.more[1]}</a>{t.more[2]}</p>
         </div>
         <div class="mt-10 lg:mt-0 lg:col-span-5">
-          <ContactForm compact lang={lang} />
+          <ContactForm compact lang={lang} text={text} />
         </div>
       </div>
     </div>

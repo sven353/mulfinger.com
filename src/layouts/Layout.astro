@@ -15,13 +15,17 @@ interface Props {
   robots?: string;
   /** Page language; English unless one of the language pages */
   lang?: Lang;
-  /** True on the homepage and the language pages, which point to each other for search engines */
-  alternates?: boolean;
+  /** True on the homepage and the language pages, which point to each other for search engines.
+   *  A map of equivalent paths for other page groups (WP6: the four Advisory pages); x-default is the English one. */
+  alternates?: boolean | Record<Lang, string>;
   /** Description of the share image, in the page language */
   imageAlt?: string;
 }
 const { title, description, noindex, type, faq, robots, lang = 'en', alternates = false, imageAlt } = Astro.props;
 const self = new URL(Astro.url.pathname, 'https://mulfinger.com').href;
+const alts: Record<Lang, string> | null = alternates === true
+  ? Object.fromEntries((Object.keys(langs) as Lang[]).map((l) => [l, langs[l].path])) as Record<Lang, string>
+  : alternates || null;
 ---
 <!doctype html>
 <html lang={langs[lang].tag}>
@@ -32,8 +36,8 @@ const self = new URL(Astro.url.pathname, 'https://mulfinger.com').href;
     <meta name="author" content="Sven Mulfinger" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {alternates
-      ? <>{(Object.keys(langs) as Lang[]).map((l) => <link rel="alternate" hreflang={l} href={`https://mulfinger.com${langs[l].path}`} />)}<link rel="alternate" hreflang="x-default" href="https://mulfinger.com/" /></>
+    {alts
+      ? <>{(Object.keys(langs) as Lang[]).map((l) => <link rel="alternate" hreflang={l} href={`https://mulfinger.com${alts[l]}`} />)}<link rel="alternate" hreflang="x-default" href={`https://mulfinger.com${alts.en}`} /></>
       : <><link rel="alternate" hreflang="en" href={self} /><link rel="alternate" hreflang="x-default" href={self} /></>}
     <Seo title={title} description={description} noindex={noindex} type={type} faq={faq} robots={robots} lang={lang} imageAlt={imageAlt} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
@@ -45,6 +49,6 @@ const self = new URL(Astro.url.pathname, 'https://mulfinger.com').href;
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} switcher={typeof alternates === "object" ? alternates : undefined} />
   </body>
 </html>

@@ -4,8 +4,12 @@ import { site } from '../data/site';
 const year = new Date().getFullYear();
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 import { langs, chrome, type Lang } from '../data/i18n';
-interface Props { lang?: Lang }
-const { lang = 'en' } = Astro.props;
+// switcher: the equivalent page in each language (WP6). Without it the language links lead to the language homepages.
+// On English pages the current language keeps its previous look (no highlight), so the English site looks unchanged.
+interface Props { lang?: Lang; switcher?: Record<Lang, string> }
+const { lang = 'en', switcher } = Astro.props;
+// On a language page the Advisory link leads to that language's Advisory page (WP6); the rest are English pages.
+const advHref = lang === 'en' ? '/advisory' : `${langs[lang].path}advisory/`;
 const c = chrome[lang];
 const en = lang === 'en' ? {} : { hreflang: 'en' };
 const here = Astro.url.pathname.replace(/\/?$/, '/');
@@ -27,7 +31,7 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
       <nav aria-label="Footer" class="mt-8 lg:mt-0 lg:col-span-2 text-[0.875rem] max-lg:inline-block max-lg:w-[48%] max-lg:align-top">
         <ul class="space-y-2">
           <li><a class="text-steel hover:text-ink" href="/about" {...en}>{c.nav['/about']}</a></li>
-          <li><a class="text-steel hover:text-ink" href="/advisory" {...en}>{c.nav['/advisory']}</a></li>
+          <li><a class="text-steel hover:text-ink" href={advHref}>{c.nav['/advisory']}</a></li>
           <li><a class="text-steel hover:text-ink" href="/#research" {...en}>{c.nav['/#research']}</a></li>
           <li><a class="text-steel hover:text-ink" href="/recommendations" {...en}>{c.nav['/recommendations']}</a></li>
           <li><a class="text-steel hover:text-ink" href={lang === 'en' ? '/contact' : '#contact'}>{c.nav['/contact']}</a></li>
@@ -46,7 +50,7 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
       <p class="sm:order-1">© {year} Sven Mulfinger · Barcelona</p>
       <nav aria-label="Languages" class="flex flex-wrap gap-x-4 gap-y-2 sm:order-2">
         {(Object.keys(langs) as Lang[]).map((l) => (
-          <a href={langs[l].path} hreflang={langs[l].tag} lang={langs[l].tag} aria-current={here === langs[l].path ? 'page' : undefined} class:list={['hover:text-ink hover:hair-u', here === langs[l].path && 'text-ink']}>{langs[l].name}</a>
+          <a href={switcher ? switcher[l] : langs[l].path} hreflang={langs[l].tag} lang={langs[l].tag} aria-current={here === (switcher ? switcher[l] : langs[l].path) ? 'page' : undefined} class:list={['hover:text-ink hover:hair-u', here === (switcher ? switcher[l] : langs[l].path) && (lang !== 'en' || !switcher) && 'text-ink']}>{langs[l].name}</a>
         ))}
       </nav>
       <nav aria-label="Legal" class="flex flex-wrap gap-x-6 gap-y-2 sm:order-3">

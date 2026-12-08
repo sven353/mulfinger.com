@@ -26,7 +26,7 @@ ${whoIs}
 - Base: Barcelona, Spain
 - Locations: in person in Barcelona, Madrid, Munich and Brussels; online worldwide
 - 1:1 advisory sessions in person: Barcelona, Madrid, Munich or Brussels; otherwise online
-- Working languages: English, Spanish, German, French (pages in those languages: https://mulfinger.com/es/, https://mulfinger.com/de/, https://mulfinger.com/fr/)
+- Working languages: English, Spanish, German, French (pages in those languages: https://mulfinger.com/es/, https://mulfinger.com/de/, https://mulfinger.com/fr/, and the Advisory page at https://mulfinger.com/es/advisory/, https://mulfinger.com/fr/advisory/, https://mulfinger.com/de/advisory/)
 - Website: https://mulfinger.com
 - LinkedIn: https://www.linkedin.com/in/svenmulfinger
 

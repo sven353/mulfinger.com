@@ -2,7 +2,28 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (8 December 2026, WP5 Research section, awaiting owner approval)
+## Project stage (8 December 2026, WP6 Advisory in Spanish, French and German, awaiting owner approval)
+
+WP6 adds /es/advisory/, /fr/advisory/ and /de/advisory/ from Mulfinger_Advisory_ES_FR_DE.pdf (8 Dec 2026). Baseline: main 2fc490b (WP5 live). The English Advisory page now renders from the same template; its visible output is unchanged (full-page screenshots at 390 and 1280 px pixel-identical); only its hreflang links and the footer language links (now to the equivalent Advisory pages) changed.
+
+### WP6 change register
+
+| File | Change |
+|---|---|
+| src/components/AdvisoryPage.astro (new) | One template for the four Advisory pages, markup moved unchanged from src/pages/advisory.astro |
+| src/data/advisoryPages.ts (new) | English words (verbatim) and the Spanish, French and German words from the brief, adapted to the newer English page |
+| src/pages/advisory.astro, src/pages/es/advisory.astro, src/pages/fr/advisory.astro, src/pages/de/advisory.astro (three new) | Each renders the template in its language |
+| src/layouts/Layout.astro | `alternates` takes a map of equivalent pages; footer language links follow it |
+| src/components/Header.astro, Footer.astro | On language pages the Advisory link leads to that language's Advisory page |
+| src/components/Faq.astro, Voice.astro, Invite.astro, ContactForm.astro | Optional props for items and interface words, a localised portrait alt with the quote marked as English, and page-specific form wording; English defaults unchanged |
+| src/components/LangHome.astro, src/data/langPages.ts, src/data/formText.ts | Language homepages link to their Advisory page (contextual link, menu, footer, success message); Advisory removed from their "in English" list |
+| public/llms.txt, src/pages/llms-full.txt.ts | The three Advisory pages listed |
+| scripts/verify.mjs | Eight Advisory checks (equivalents and hreflang, structure parity, terms, no English leftovers, links, form, landing links, English unchanged); sitemap alternates 32; image allow-list |
+| README.md, DISCOVERABILITY.md | This register; languages and hreflang |
+
+Decisions taken during implementation (owner review): Spanish Advisory uses tú as briefed while the Spanish homepage uses usted; the PDF FAQ answers are split into the visible answer and the context line, with material details from the English FAQ restored (unlimited direct access, molecular genetics, coaching focus since 2023, advisory agreement before work starts, in-person or online combination); the French and German SEO titles were shortened to fit the 60-character check (Conseil stratégique aux dirigeants, Executive Advisory & Sparring); interface words the PDF did not give (section labels, memo margin note and quote, FAQ controls, step labels, success links) were translated here and need native review. Test results: 236/236 checks.
+
+## Earlier stage (8 December 2026, WP5 Research section, live in 2fc490b)
 
 WP5 changes homepage section 06 (#research) and one heading in section 07, from Mulfinger_Research_Implementation_Brief.pdf (8 Dec 2026). Baseline: main bf1deb9, which is also the live production build (build.txt checked 8 Dec 2026). WP3, WP3.1 and WP4 (About) are live and preserved.
 
@@ -263,6 +284,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-08 (v80, WP6, pending approval): Advisory in Spanish, French and German at /es/advisory/, /fr/advisory/ and /de/advisory/, rendered with the English page from one template (AdvisoryPage.astro, advisoryPages.ts). Reciprocal hreflang with x-default English, self canonicals, sitemap alternates, FAQPage per language, localised form wording on the existing first-conversation form, Neurodisruptors links to its language homepages. Language homepages link to their Advisory page. English Advisory visibly unchanged. 236 checks.
 - 2026-12-08 (v79, WP5, pending approval): Homepage research section rebuilt from the Research Implementation Brief: "Different minds. Different ways to lead.", a short introduction (field research with more than 50 serial entrepreneurs and CEOs; research collaboration with Prof. Dr. Thomas Klueter, IESE, and Prof. Dr. Nicolas Deuschel, IE) and three rows from research to practice: the book, Neurodisruptors and My Spiky Profile, with the original book cover, the Neurodisruptors mark and the My Spiky Profile symbol. Section 07 heading "Executive offsites & leadership teams". llms files and link checks updated. Structured data unchanged. 228 checks.
 - 2026-12-07 (v78, WP4, pending approval): /about/ rebuilt as a personal introduction from the editorial brief: transparent arms-crossed portrait without a frame, compact career timeline (1996 to today, trnd France and the Gruner + Jahr stakes kept), executive experience since 2017 with Vistage, The Round and Kuma Partners and a Costa Brava offsite photograph, a short academic section (IESE since 2014, the Klueter teaching case, the Royco case on Harvard Business Publishing, research with Prof. Klueter and Prof. Deuschel, Neurodisruptors), the four principles and the unchanged invite form. Title "Dr. Sven Mulfinger | Career & Executive Experience". The IESE classroom chronology and the "Three sources of judgement" and "Neuroscience, organisations and governance" sections are removed. profileUpdated set to 7 December 2026. Homepage pixel-identical.
 - 2026-12-07 (v77, WP3.1): Error-page illustration replaced. The monster (Monster.astro, deleted) gives way to ErrorIllustration.astro, an inline SVG flowchart in the site palette: on the 404 a tidy plan (Start, Find the page, Found?, End) is left after one step for a "hang on" detour through "Ooh, what’s that?", "Fascinating" and "Where was I?" to "a better question", with End "still waiting"; on the 410 "Good idea? Yes, at the time" leads to a retired page while another idea brings better ones and loops back to "Good idea?" ("we’ll see"). New copy: 404 "I knew where I was going. Originally." / "Somewhere between here and there, a more interesting thought appeared."; 410 "It seemed like a good idea at the time." / "This page no longer exists. Apparently, another idea came along." Static, no scripts, decorative. verify.mjs error checks updated (221 checks). README.md and DISCOVERABILITY.md restored after the WP3-B and WP3-C packages were uploaded here by mistake; their files removed from this repository.

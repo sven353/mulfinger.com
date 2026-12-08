@@ -26,9 +26,12 @@ Applies to every public page. Adapted from the Neurodisruptors standards for thi
 
 ## Languages and hreflang
 
-- English pages plus `/es/`, `/de/` and `/fr/` homepages. No automatic redirect by browser language.
-- The homepage and the three language pages carry the full reciprocal set (en, es, de, fr, x-default). English-only pages carry only their own canonical; language pages link to them with `hreflang="en"` and say "(in English)".
-- German uses the formal Sie throughout.
+- English pages plus `/es/`, `/de/` and `/fr/` homepages and, since WP6 (8 Dec 2026), `/es/advisory/`, `/fr/advisory/` and `/de/advisory/`. No automatic redirect by browser language.
+- Two groups of equivalents carry the full reciprocal set (en, es, de, fr, x-default English): the homepage with the three language homepages, and `/advisory/` with the three Advisory pages. Each page has a self-referencing canonical; translations are never canonicalised to English. Pass the group to `Layout` as `alternates` (a map of paths); the footer language links then lead to the equivalent page. The sitemap pairs both groups automatically (i18n option), 32 `xhtml:link` entries.
+- English-only pages carry only their own canonical; language pages link to them with `hreflang="en"` and say "(in English)". On language pages the Advisory menu and footer link lead to that language's Advisory page.
+- One template renders all four Advisory pages (`src/components/AdvisoryPage.astro`, words in `src/data/advisoryPages.ts`). FAQPage JSON-LD is emitted in the page language; the Person, the Service `#service-1to1` and the provider stay the shared IDs.
+- Register: the landing pages use usted, Sie and vous; the Advisory pages use tú (owner brief, 8 Dec 2026), Sie and vous. German uses the formal Sie throughout.
+- Links to Neurodisruptors use its own language homepages (checked live 8 Dec 2026); My Spiky Profile, Kuma Partners, The Round and the offsite page are English and are labelled as such.
 
 ## Sitemap
 
