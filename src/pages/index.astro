@@ -6,6 +6,8 @@ import Paths from '../components/Paths.astro';
 import Invite from '../components/Invite.astro';
 import PhotoHero from '../components/PhotoHero.astro';
 import bookCover from '../assets/images/book-cover-nonlinear.png';
+import ndMark from '../assets/images/brand/neurodisruptors-mark.svg';
+import mspSymbol from '../assets/images/brand/myspikyprofile-symbol.svg';
 import heroPhoto from '../assets/images/hero-office.jpg';
 import { site, book } from '../data/site';
 import { cases } from '../data/cases';
@@ -159,23 +161,50 @@ const pattern = {
     <p class="mt-10 text-[0.9375rem]"><a href="/recommendations" class="link">Read all fourteen recommendations</a></p>
   </Chapter>
 
-  <!-- 6 · Research, short -->
-  <Chapter id="research" num="06" tone="sand" note="Research" heading="Why do some leaders excel at seeing possibilities but struggle with the systems needed to scale them?">
-    <figure slot="margin" class="hidden lg:block lg:mt-6 lg:w-[min(17rem,calc(100%+1rem))]">
-      <Image src={bookCover} alt="Kindle cover of The Non-Linear Operating System by Dr. Sven Mulfinger" widths={[184, 272, 368, 544, 816]} sizes="(min-width: 1024px) 272px, 184px" format="webp" quality={85} loading="lazy" decoding="async" class="settle block w-full h-auto shadow-lg" />
-    </figure>
+  <!-- 6 · Research (8 Dec 2026, Research Implementation Brief): a short introduction, then three editorial rows
+       from research to practice. Visuals are original assets: the book cover, the Neurodisruptors mark (as in
+       the neurodisruptors.com header) and the My Spiky Profile symbol (brand kit of sven353/myspikyprofile). -->
+  <Chapter id="research" num="06" tone="sand" note="Research" heading="Different minds. Different ways to lead.">
     <div class="mt-8 space-y-5 max-w-[38rem]">
-      <p class="settle reading">Many founders and executives have a <a href="https://myspikyprofile.com/" target="_blank" rel="noopener noreferrer" class="link">spiky cognitive profile<span class="sr-only"> (opens in a new tab)</span></a>. The same wiring that helps them see around corners also shapes how they delegate, make decisions and handle conflict as their companies grow. Thinking differently brings distinct advantages, but it also comes with its own particular challenges.</p>
-      <p class="settle reading"><cite class="text-ink">The Non-Linear Operating System</cite> ({book.publisher.toLowerCase()}, {book.publishedLabel}), written with the Neurodisruptors Research Team in research collaboration with Prof. Dr. Thomas Klueter (IESE Business School) and Prof. Dr. Nicolas Deuschel (IE Business School), draws on field research involving more than 50 serial entrepreneurs and CEOs with non-linear cognitive profiles, including ADHD, giftedness, dyslexia and autism.</p>
-      <p class="settle reading">The research explores the similarities and differences in how they think, lead, make decisions and navigate the challenges of scaling a business. Its aim is to understand how their distinctive cognitive strengths shape their leadership, where friction tends to emerge, and how they can build an operating system that works with their minds rather than against them.</p>
+      <p class="settle reading text-ink! text-[1.25rem]! sm:text-[1.3125rem]! leading-[1.5]!">Why do some founders excel at navigating complexity yet struggle with seemingly straightforward aspects of running a business?</p>
+      <p class="settle reading">My research explores how cognitive diversity shapes executive decision-making, leadership and the ability to scale organisations. It examines the relationship between the way leaders think and the operating conditions in which they perform.</p>
+      <p class="settle reading">The work draws on field research involving more than 50 serial entrepreneurs and CEOs with non-linear cognitive profiles, including ADHD, giftedness, dyslexia and autism. Research collaboration with Prof. Dr. Thomas Klueter (IESE Business School) and Prof. Dr. Nicolas Deuschel (IE Business School).</p>
     </div>
-    <!-- Phones: a small cover beside the links instead of a large one above the heading -->
-    <div class="mt-8 flex items-end gap-5 lg:block">
-    <figure class="lg:hidden w-24 shrink-0">
-      <Image src={bookCover} alt="Kindle cover of The Non-Linear Operating System by Dr. Sven Mulfinger" widths={[96, 192, 288]} sizes="96px" format="webp" quality={85} loading="lazy" decoding="async" class="block w-full h-auto shadow-md" />
-    </figure>
-    <p class="flex flex-col sm:flex-row gap-x-8 gap-y-3 text-[0.9375rem]"><a href={book.kindle} target="_blank" rel="noopener noreferrer" class="link">Kindle edition<span class="sr-only"> on Amazon (opens in a new tab)</span></a><a href={book.paperback} target="_blank" rel="noopener noreferrer" class="link">Paperback<span class="sr-only"> on Amazon (opens in a new tab)</span></a><a href={site.links.neurodisruptors} target="_blank" rel="noopener noreferrer" class="link">Explore the research at neurodisruptors.com<span class="sr-only"> (opens in a new tab)</span></a></p>
-    </div>
+    <ol class="mt-10 hair-t max-w-[44rem]">
+      <li class="settle py-7 grid grid-cols-[4rem_1fr] sm:grid-cols-[6rem_1fr] gap-x-5 sm:gap-x-8 hair-b">
+        <div class="self-start">
+          <Image src={bookCover} alt="Kindle cover of The Non-Linear Operating System by Dr. Sven Mulfinger" widths={[64, 96, 128, 192, 288]} sizes="(min-width: 640px) 96px, 64px" format="webp" quality={85} loading="lazy" decoding="async" class="block w-full h-auto shadow-md" />
+        </div>
+        <div>
+          <p class="secnum">01 / The book</p>
+          <h3 class="mt-2 text-[1.35rem] sm:text-2xl leading-snug text-ink"><cite class="not-italic">{book.title}</cite></h3>
+          <p class="mt-2 reading">Exploring how leaders with non-linear cognitive profiles can build operating conditions that work with their minds rather than against them. {book.publisher}, {book.publishedLabel}, written with the Neurodisruptors Research Team.</p>
+          <p class="mt-3 text-[0.9375rem] flex flex-wrap gap-x-6 gap-y-2"><a href={book.kindle} target="_blank" rel="noopener noreferrer" class="link">Kindle edition<span class="sr-only"> on Amazon (opens in a new tab)</span></a><a href={book.paperback} target="_blank" rel="noopener noreferrer" class="link">Paperback<span class="sr-only"> on Amazon (opens in a new tab)</span></a></p>
+        </div>
+      </li>
+      <li class="settle py-7 grid grid-cols-[4rem_1fr] sm:grid-cols-[6rem_1fr] gap-x-5 sm:gap-x-8 hair-b">
+        <div class="self-start flex justify-center pt-1">
+          <Image src={ndMark} alt="" loading="lazy" decoding="async" class="block w-12 sm:w-16 h-auto" />
+        </div>
+        <div>
+          <p class="secnum">02 / Research and frameworks</p>
+          <h3 class="mt-2 text-[1.35rem] sm:text-2xl leading-snug text-ink">Neurodisruptors</h3>
+          <p class="mt-2 reading">Explore cognitive diversity, non-linear thinking and the implications for executive performance and organisational leadership.</p>
+          <p class="mt-3 text-[0.9375rem]"><a href={site.links.neurodisruptors} target="_blank" rel="noopener noreferrer" class="link">Explore Neurodisruptors<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+      </li>
+      <li class="settle py-7 grid grid-cols-[4rem_1fr] sm:grid-cols-[6rem_1fr] gap-x-5 sm:gap-x-8 hair-b">
+        <div class="self-start flex justify-center pt-1">
+          <Image src={mspSymbol} alt="" loading="lazy" decoding="async" class="block w-auto h-16 sm:h-20" />
+        </div>
+        <div>
+          <p class="secnum">03 / Personal exploration</p>
+          <h3 class="mt-2 text-[1.35rem] sm:text-2xl leading-snug text-ink">My Spiky Profile</h3>
+          <p class="mt-2 reading">Explore your cognitive strengths, preferences and areas of friction through a non-diagnostic reflective experience.</p>
+          <p class="mt-3 text-[0.9375rem]"><a href={site.links.myspikyprofile} target="_blank" rel="noopener noreferrer" class="link">Explore your cognitive profile<span class="sr-only"> at My Spiky Profile (opens in a new tab)</span></a></p>
+        </div>
+      </li>
+    </ol>
   </Chapter>
 
   <!-- 7 · Three ways to work together -->

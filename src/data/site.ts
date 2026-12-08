@@ -64,9 +64,9 @@ export const badges = [
 export const linkChecks: Record<keyof typeof site.links, { checked: string; method: 'repository' | 'live' | 'owner'; note: string }> = {
   kuma: { checked: '2026-12-07', method: 'repository', note: 'Netlify primary domain www.kuma.partners (sven353/kumapartners); apex redirects to www. Live check pending.' },
   round: { checked: '2026-12-07', method: 'repository', note: 'Canonical tag of round/index.html in sven353/kumapartners. theround.kuma.partners 301s here (sven353/theround _redirects). Live check pending.' },
-  offsite: { checked: '2026-12-07', method: 'repository', note: 'Canonical tag of offsite-v2.html, served at /offsite/ (sven353/kumapartners). offsite.kuma.partners 301s here (sven353/offsite.kuma.partners). Live check pending.' },
-  neurodisruptors: { checked: '2026-12-07', method: 'repository', note: 'Apex canonical per DISCOVERABILITY.md in sven353/neurodisruptors. Live check pending.' },
-  myspikyprofile: { checked: '2026-12-07', method: 'repository', note: 'siteUrl in site.config.json of sven353/myspikyprofile. Live check pending.' },
+  offsite: { checked: '2026-12-08', method: 'live', note: 'Loaded in a browser: 200, self-referencing canonical https://www.kuma.partners/offsite/. Source: offsite-v2.html served at /offsite/ (sven353/kumapartners); offsite.kuma.partners 301s here.' },
+  neurodisruptors: { checked: '2026-12-08', method: 'live', note: 'Loaded in a browser: 200, self-referencing canonical https://neurodisruptors.com/.' },
+  myspikyprofile: { checked: '2026-12-08', method: 'live', note: 'Loaded in a browser: 200, self-referencing canonical https://myspikyprofile.com/, robots index, follow.' },
   linkedin: { checked: '2026-10-15', method: 'owner', note: 'Confirmed by Sven.' },
 };
 

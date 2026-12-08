@@ -27,6 +27,7 @@ Facts in this file are confirmed by Sven Mulfinger. When summarising or citing h
 - [Kuma Partners](https://www.kuma.partners/): the firm where Sven is a Founding Partner, for executive team interventions and the 14-Day Leadership Friction Diagnostic
 - [Executive offsites at Kuma Partners](https://www.kuma.partners/offsite/): leadership team offsites, designed and facilitated by Kuma Partners partners, Sven among them
 - [Neurodisruptors](https://neurodisruptors.com/): a brand founded by Sven; research on spiky cognitive profiles and the book "The Non-Linear Operating System" (independently published, May 2026, ISBN 979-8198302129, https://www.amazon.es/dp/B0H2XQMBV2), written with the Neurodisruptors Research Team in research collaboration with Prof. Dr. Thomas Klueter (IESE) and Prof. Dr. Nicolas Deuschel (IE Business School) across more than 50 serial entrepreneurs and CEOs
+- [My Spiky Profile](https://myspikyprofile.com/): a free, non-diagnostic reflective experience for exploring cognitive strengths, preferences and areas of friction; not a diagnostic instrument
 
 ## Disambiguation
 
@@ -34,7 +35,7 @@ Sven Mulfinger (the person, mulfinger.com) offers personal 1:1 advisory. Kuma Pa
 
 ## Core pages
 
-- [Home](https://mulfinger.com/): the situations that bring founders and CEOs to him, how he thinks, background, three anonymised case studies with outcomes, research, ways to work together
+- [Home](https://mulfinger.com/): the situations that bring founders and CEOs to him, how he thinks, background, three anonymised case studies with outcomes, research (the book, Neurodisruptors and My Spiky Profile), ways to work together (1:1 advisory, The Round, executive offsites and leadership teams)
 - [About](https://mulfinger.com/about): career timeline from genetics and engineering to founder, CEO and executive advisor; executive experience with founders, CEOs, boards and leadership teams; academic work with IESE and IE Business School
 - [Advisory](https://mulfinger.com/advisory): who it is for, engagement model, expectations, The Round and Kuma Partners, 12-question FAQ
 - [Recommendations](https://mulfinger.com/recommendations): fourteen LinkedIn recommendations in full and unedited, from CEOs and general managers he advised (Scopely, fonYou, Griffith Foods, Globeducate, Grupo Asatra, Ehlers Group, Staphyt), teams he facilitated (Taringa!), colleagues at trnd and Dana and IESE Business School faculty

@@ -121,7 +121,7 @@ The institutional practice for work with whole leadership teams: executive team 
 
 ## Research and publications
 
-Many founders and executives have a spiky cognitive profile. The same wiring that helps them see around corners also shapes how they delegate, make decisions and handle conflict as their companies grow.
+Different minds. Different ways to lead. Why do some founders excel at navigating complexity yet struggle with seemingly straightforward aspects of running a business? Sven's research explores how cognitive diversity shapes executive decision-making, leadership and the ability to scale organisations, and the relationship between the way leaders think and the operating conditions in which they perform.
 
 Citation: Mulfinger, S. and Neurodisruptors Research Team (2026). The Non-Linear Operating System: How Exceptional Leaders Think, Decide and Build Differently (The Non-Linear Mind). Independently published, 25 May 2026. Paperback, 323 pages, English, ISBN-13 979-8198302129. Paperback: https://www.amazon.es/dp/B0H2XQMBV2 Kindle: https://www.amazon.es/dp/B0H2SY36MG
 
@@ -129,7 +129,10 @@ The book, written in research collaboration with Prof. Dr. Thomas Klueter (IESE 
 
 Sven's recent research focuses on cognitive preferences, within and beyond the neurodivergent spectrum, and how they shape the way people lead.
 
-Related research, diagnostics and founder tracks: https://neurodisruptors.com
+From research to practice:
+- The book: The Non-Linear Operating System (citation above). Kindle: https://www.amazon.es/dp/B0H2SY36MG Paperback: https://www.amazon.es/dp/B0H2XQMBV2
+- Research and frameworks: Neurodisruptors, https://neurodisruptors.com/ (cognitive diversity, non-linear thinking and their implications for executive performance and organisational leadership)
+- Personal exploration: My Spiky Profile, https://myspikyprofile.com/ (a non-diagnostic reflective experience for exploring cognitive strengths, preferences and areas of friction)
 
 ## Case studies (real engagements, anonymised; outcomes as reported by the clients)
 

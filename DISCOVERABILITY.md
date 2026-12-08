@@ -86,6 +86,14 @@ Sources checked on 7 December 2026: OpenAI "Overview of OpenAI crawlers" (develo
 
 - Unapproved content never ships to production. Future Insights articles carry a draft flag: drafts are not built into the sitemap and carry `noindex` until Sven approves them.
 
+## Homepage research section (WP5, 8 December 2026)
+
+- `#research` stays on the homepage; there is no separate research page. Heading h2 "Different minds. Different ways to lead.", rows as h3 in order: the book, Neurodisruptors, My Spiky Profile, each with a crawlable link with a descriptive anchor, opening in a new tab with `rel="noopener noreferrer"`.
+- The wording keeps to the verified scope: field research with more than 50 serial entrepreneurs and CEOs, named individual research collaborators (no institutional partnership, endorsement, peer review, clinical validation or causal finding). My Spiky Profile is described as non-diagnostic.
+- Visuals are original assets only: the book cover, the Neurodisruptors header mark and the My Spiky Profile brand-kit symbol (copied unchanged, see README). The two marks are decorative (empty alt) because the heading beside each names the brand. No illustrative profile scores are shown.
+- Structured data did not need changes: the Book, the Neurodisruptors Brand and the Person stay as they were. myspikyprofile.com publishes no entity identifier, so the graph does not describe it; add one only once that site publishes its own `@id`.
+- llms.txt and llms-full.txt name the three pathways in the same words as the page.
+
 ## Cross-domain brand ownership
 
 | Topic | Owner |
