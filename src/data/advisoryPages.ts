@@ -12,8 +12,7 @@ import { site } from './site';
 import type { FormText } from './formText';
 import type { ImageMetadata } from 'astro';
 import type { Testimonial } from './testimonials';
-import { advisoryVoices, linkedinRecommendations } from './testimonials';
-import heroOffice from '../assets/images/hero-office.jpg';
+import { advisoryVoicesIn, linkedinRecommendations } from './testimonials';
 import heroSunset from '../assets/images/advisory-barcelona-executive-sunset.webp';
 
 const KUMA = site.links.kuma;
@@ -31,7 +30,7 @@ const ND: Record<Lang, string> = {
 export type Step = { when: string; t: string; b: string };
 export type AdvisoryContent = {
   title: string; description: string; ogAlt?: string;
-  /** Hero photograph and its crop. English since 8 Dec 2026: the Barcelona sunset strip (illustrative, AI-generated). */
+  /** Hero photograph and its crop: the Barcelona sunset strip in all four languages (WP7, WP7B; illustrative, AI-generated). */
   hero: { src: ImageMetadata; pos: string };
   heroAlt: string; tag: string; h1: string; lead: string; cta?: string; note?: string;
   onPage: { label: string; items: [string, string][] };
@@ -43,9 +42,8 @@ export type AdvisoryContent = {
   /** Not on the English page: research and the optional, non-diagnostic My Spiky Profile (localisation brief). */
   diversity?: { heading: string; body: string; links: { label: string; href: string; en?: boolean }[] };
   faq: { heading: string; intro: string; items: FaqItem[]; count: (n: number) => string; more: string; less: string; showMore: (n: number) => string; showFewer: string };
-  voice: { label: string; note?: string; alt?: string };
-  /** Three voices before the FAQ (English, 8 Dec 2026). Without it the page shows the single voice after the FAQ. */
-  voices?: { label: string; heading: string; items: Testimonial[]; link: string; href: string };
+  /** Three client voices before the FAQ (WP7, WP7B). note: shown on translated pages only; portrait: alt text per person. */
+  voices: { label: string; heading: string; items: Testimonial[]; link: string; href: string; note?: string; portrait?: (name: string) => string; marks: [string, string] };
   invite: { heading: string; body: string };
   /** Screen-reader note on links that open in a new tab, and the visible note for English-only destinations. */
   newTab: string; enOnly?: string;
@@ -53,13 +51,16 @@ export type AdvisoryContent = {
   form?: Partial<FormText>;
 };
 
+// One hero for all four languages: same asset, crop and loading (WP7B).
+const HERO = { src: heroSunset, pos: 'object-[33%_center] sm:object-[38%_center] lg:object-[52%_62%]' };
+
 export const advisoryPaths: Record<Lang, string> = { en: '/advisory/', es: '/es/advisory/', fr: '/fr/advisory/', de: '/de/advisory/' };
 
 export const advisory: Record<Lang, AdvisoryContent> = {
   en: {
     title: '1:1 Executive Advisory | Dr. Sven Mulfinger',
     description: 'How 1:1 advisory with Sven Mulfinger works: who it is for, a 6 or 12-month retainer with two sessions a month and the questions leaders ask first.',
-    hero: { src: heroSunset, pos: 'object-[33%_center] sm:object-[38%_center] lg:object-[52%_62%]' },
+    hero: HERO,
     heroAlt: 'Executive woman looking out over Barcelona at sunset from an office, with a mug resting on her desk.',
     tag: 'Dr. Sven Mulfinger · 1:1 Executive Advisory',
     h1: 'Confidential counsel for the decisions that carry consequences.',
@@ -139,8 +140,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
       heading: 'Before you get in touch.', intro: 'The questions leaders ask before a first conversation. Open any one for the short answer.',
       items: faqEn, count: (n) => `${n} questions`, more: 'More context', less: 'Less context', showMore: (n) => `Show ${n} more questions`, showFewer: 'Show fewer questions',
     },
-    voice: { label: 'In a client’s words' },
-    voices: { label: 'In their words', heading: 'What changes when we work together.', items: advisoryVoices, link: 'Read all recommendations on LinkedIn', href: linkedinRecommendations },
+    voices: { label: 'In their words', heading: 'What changes when we work together.', items: advisoryVoicesIn('en'), link: 'Read all recommendations on LinkedIn', href: linkedinRecommendations, marks: ['“', '”'] },
     invite: { heading: 'Start with a first conversation.', body: 'Confidential and exploratory. If there is a fit, we map the situation in a short Strategic Friction Diagnostic before anything is signed. If I am not the right person for what you describe, I will say so.' },
     newTab: ' (opens in a new tab)',
   },
@@ -149,8 +149,8 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     title: 'Asesoramiento estratégico individual | Dr. Sven Mulfinger',
     description: 'Asesoramiento confidencial para fundadores, CEOs y altos directivos. Sesiones en Barcelona, Madrid, Múnich, Bruselas y online.',
     ogAlt: 'Dr. Sven Mulfinger, asesoramiento estratégico individual para fundadores, CEOs y altos directivos',
-    hero: { src: heroOffice, pos: 'object-[72%_center] lg:object-[62%_center]' },
-    heroAlt: 'Dr. Sven Mulfinger en una conversación de asesoramiento 1:1 junto a la ventana, en una oficina con vistas a la ciudad',
+    hero: HERO,
+    heroAlt: 'Una directiva contempla Barcelona al atardecer desde su despacho, con una taza de café a su lado.',
     tag: 'Dr. Sven Mulfinger · Asesoramiento estratégico individual',
     h1: 'Un interlocutor de confianza para las decisiones que tienen consecuencias.',
     lead: 'Trabajamos juntos durante seis o doce meses. Dos veces al mes dedicamos entre 60 y 90 minutos a las decisiones que tienes sobre la mesa, en Barcelona, Madrid, Múnich, Bruselas o por videollamada. Entre sesiones tienes acceso directo a mí.',
@@ -248,7 +248,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
         { q: '¿Trabajas con fundadores y CEOs neurodivergentes?', verdict: 'Sí. Mi investigación aborda cómo los perfiles cognitivos desiguales influyen en la dirección, la delegación y la gobernanza.', body: `No hace falta identificarse con una etiqueta. Más información en [Neurodisruptors](${ND.es}); exploración personal opcional en [My Spiky Profile](${MSP}) (en inglés).` },
       ],
     },
-    voice: { label: 'En palabras de un cliente', note: 'Testimonio original en inglés.', alt: 'Retrato de Wilhelm Taht' },
+    voices: { label: 'En sus propias palabras', heading: 'Lo que cambia cuando trabajamos juntos.', items: advisoryVoicesIn('es'), note: 'Testimonios traducidos del inglés.', link: 'Leer todas las recomendaciones en LinkedIn', href: linkedinRecommendations, portrait: (n) => `Retrato de ${n}`, marks: ['«', '»'] },
     invite: { heading: 'Empecemos con una conversación.', body: 'Confidencial y exploratoria. Si encajamos, analizamos la situación mediante un breve diagnóstico de fricciones estratégicas antes de firmar nada. Si no soy la persona adecuada, te lo diré.' },
     newTab: ' (se abre en una pestaña nueva)', enOnly: '(en inglés)',
     // The Spanish landing page uses usted; this page uses tú, as the brief asks, so its form does too.
@@ -279,8 +279,8 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     title: 'Conseil stratégique aux dirigeants | Dr. Sven Mulfinger',
     description: 'Accompagnement confidentiel des fondateurs, CEO et cadres dirigeants, à Barcelone, Madrid, Munich, Bruxelles et à distance.',
     ogAlt: 'Dr. Sven Mulfinger, conseil stratégique individuel aux fondateurs, CEO et cadres dirigeants',
-    hero: { src: heroOffice, pos: 'object-[72%_center] lg:object-[62%_center]' },
-    heroAlt: 'Dr. Sven Mulfinger lors d’une conversation de conseil 1:1 près de la fenêtre, dans un bureau qui donne sur la ville',
+    hero: HERO,
+    heroAlt: 'Une dirigeante contemple Barcelone au coucher du soleil depuis son bureau, une tasse de café à portée de main.',
     tag: 'Dr. Sven Mulfinger · Conseil stratégique individuel aux dirigeants',
     h1: 'Un interlocuteur de confiance pour les décisions qui engagent l’avenir.',
     lead: 'Nous travaillons ensemble pendant six ou douze mois. Deux fois par mois, nous consacrons 60 à 90 minutes aux décisions qui vous occupent, à Barcelone, Madrid, Munich, Bruxelles ou à distance. Entre les séances, vous pouvez me joindre directement.',
@@ -378,7 +378,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
         { q: 'Accompagnez-vous des dirigeants neurodivergents ?', verdict: 'Oui. Mes recherches portent sur les profils cognitifs hétérogènes et leurs liens avec la direction, la délégation et la gouvernance.', body: `Aucune étiquette n’est nécessaire. En savoir plus sur [Neurodisruptors](${ND.fr}) ; exploration personnelle facultative sur [My Spiky Profile](${MSP}) (en anglais).` },
       ],
     },
-    voice: { label: 'Parole de client', note: 'Témoignage original en anglais.', alt: 'Portrait de Wilhelm Taht' },
+    voices: { label: 'Leurs témoignages', heading: 'Ce qui change lorsque nous travaillons ensemble.', items: advisoryVoicesIn('fr'), note: 'Témoignages traduits de l’anglais.', link: 'Lire toutes les recommandations sur LinkedIn', href: linkedinRecommendations, portrait: (n) => `Portrait de ${n}`, marks: ['«\u00a0', '\u00a0»'] },
     invite: { heading: 'Commençons par un échange.', body: 'Confidentiel et exploratoire. Si une collaboration paraît pertinente, nous identifions les points de friction stratégiques avant toute signature. Si je ne suis pas la bonne personne, je vous le dirai.' },
     newTab: ' (s’ouvre dans un nouvel onglet)', enOnly: '(en anglais)',
     form: {
@@ -397,8 +397,8 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     title: 'Executive Advisory & Sparring | Dr. Sven Mulfinger',
     description: 'Vertrauliches strategisches Sparring für Gründer, CEOs und Führungskräfte in Barcelona, Madrid, München, Brüssel und online.',
     ogAlt: 'Dr. Sven Mulfinger, Executive Advisory und strategisches Sparring für Gründer, CEOs und Führungskräfte',
-    hero: { src: heroOffice, pos: 'object-[72%_center] lg:object-[62%_center]' },
-    heroAlt: 'Dr. Sven Mulfinger in einem vertraulichen 1:1-Beratungsgespräch am Fenster, in einem Büro mit Blick auf die Stadt',
+    hero: HERO,
+    heroAlt: 'Eine Führungskraft blickt bei Sonnenuntergang aus ihrem Büro über Barcelona, neben ihr eine Tasse Kaffee.',
     tag: 'Dr. Sven Mulfinger · Executive Advisory im Einzelgespräch',
     h1: 'Ein vertraulicher Sparringspartner für Entscheidungen mit Tragweite.',
     lead: 'Wir arbeiten sechs oder zwölf Monate zusammen. Zweimal im Monat nehmen wir uns 60 bis 90 Minuten für die Entscheidungen, die bei Ihnen anstehen: in Barcelona, Madrid, München, Brüssel oder online. Auch zwischen den Terminen bin ich direkt erreichbar.',
@@ -496,7 +496,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
         { q: 'Arbeiten Sie mit neurodivergenten Gründern und CEOs?', verdict: 'Ja. Meine Forschung beschäftigt sich damit, wie ungleich ausgeprägte kognitive Stärken Führung, Delegation und Governance beeinflussen.', body: `Eine Selbstzuordnung zu einer bestimmten Kategorie ist nicht erforderlich. Mehr auf [Neurodisruptors](${ND.de}); freiwillige Selbstreflexion auf [My Spiky Profile](${MSP}) (auf Englisch).` },
       ],
     },
-    voice: { label: 'Eine Kundenstimme', note: 'Kundenstimme im englischen Original.', alt: 'Porträt von Wilhelm Taht' },
+    voices: { label: 'Kundenstimmen', heading: 'Was sich durch unsere Zusammenarbeit verändert.', items: advisoryVoicesIn('de'), note: 'Aus dem Englischen übersetzte Kundenstimmen.', link: 'Alle Empfehlungen auf LinkedIn lesen', href: linkedinRecommendations, portrait: (n) => `Porträt von ${n}`, marks: ['„', '“'] },
     invite: { heading: 'Beginnen wir mit einem Gespräch.', body: 'Vertraulich und ergebnisoffen. Wenn eine Zusammenarbeit sinnvoll erscheint, analysieren wir vor Vertragsabschluss die strategischen Reibungspunkte. Wenn ich nicht der Richtige für Ihr Anliegen bin, sage ich Ihnen das.' },
     newTab: ' (öffnet in einem neuen Tab)', enOnly: '(auf Englisch)',
     form: {

@@ -2,7 +2,24 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (8 December 2026, WP7 Advisory hero and client voices, awaiting owner approval)
+## Project stage (8 December 2026, WP7B Advisory alignment in French, German and Spanish, awaiting owner approval)
+
+WP7 (English /advisory/: Barcelona sunset hero and three client voices before the FAQ) was uploaded as 396d3ef and is live (Netlify deploy of 396d3ef, 8 Dec 2026, 22:37). WP7B extends it to /fr/advisory/, /de/advisory/ and /es/advisory/ from the owner's brief of 8 Dec 2026. Baseline: main 396d3ef.
+
+### WP7B change register
+
+| File | Change |
+|---|---|
+| src/data/testimonials.ts | `advisoryVoicesText`: the owner's French, German and Spanish wording of the three excerpts and localised titles; `advisoryVoicesIn(lang)` returns the same people and portraits with the page-language words. English excerpts stay the source |
+| src/data/advisoryPages.ts | One shared hero (same asset, crop and loading) for all four languages with localised alt text; the voices block in every language with label, heading, translation note, link text, portrait alt text and quotation marks; the single Wilhelm Taht voice and the office photograph removed from the translated pages |
+| src/components/AdvisoryPage.astro | The voices section renders in every language; the translation note sits below the voices and before the LinkedIn link, on translated pages only; the old single-voice section is gone |
+| src/components/Voice.astro | Optional quotation marks (« » with non-breaking spaces in French, «» in Spanish, „“ in German); English unchanged |
+| scripts/verify.mjs | Hero, voices and translation checks cover all four languages; one new check for the translated wording |
+| README.md | This register |
+
+No new image files: the translated pages reuse advisory-barcelona-executive-sunset.webp and the three portraits. Results: 240/240 checks; every page except /fr/advisory/, /de/advisory/ and /es/advisory/ builds to identical HTML (homepage, About, recommendations, the language homepages and the English Advisory page also pixel-identical at 1440 px); all four Advisory pages checked at 1440, 1024, 768 and 390 px with no overflow, no layout shift, no truncated quotes and all portraits loaded. Outstanding before publication: permission for the three portraits and recommendations (including the translated versions); the LinkedIn recommendations URL is the existing one and was not opened.
+
+## Earlier stage (8 December 2026, WP7 Advisory hero and client voices, live in 396d3ef)
 
 WP7 changes the English /advisory/ page only, from Mulfinger_Advisory_Claude_Prompt.pdf (8 Dec 2026). Baseline: main bf6a3b4 (WP6 live). Every other page, including the homepage, About and the Spanish, French and German Advisory pages, builds to identical HTML; homepage and About screenshots at 1440 and 390 px are pixel-identical.
 
@@ -301,6 +318,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-08 (v82, WP7B, pending approval): French, German and Spanish Advisory pages aligned with WP7: the Barcelona sunset hero (localised alt text) and the three client voices before the FAQ in the owner’s translations, with a translation note and the LinkedIn recommendations link; Wilhelm Taht removed from the translated Advisory pages and kept on the homepage. 240 checks.
 - 2026-12-08 (v81, WP7, pending approval): English /advisory/ gets the Barcelona sunset hero strip (advisory-barcelona-executive-sunset.webp) and three client voices before the FAQ (Silvia Gonzalez Ehlers, Astrid Camprubi, Lorenzo Fiorani) with a link to the LinkedIn recommendations; Wilhelm Taht leaves the English Advisory page and stays on the homepage. Copy, FAQ, metadata and structured data unchanged. 239 checks.
 - 2026-12-08 (v80, WP6, pending approval): Advisory in Spanish, French and German at /es/advisory/, /fr/advisory/ and /de/advisory/, rendered with the English page from one template (AdvisoryPage.astro, advisoryPages.ts). Reciprocal hreflang with x-default English, self canonicals, sitemap alternates, FAQPage per language, localised form wording on the existing first-conversation form, Neurodisruptors links to its language homepages. Language homepages link to their Advisory page. English Advisory visibly unchanged. 236 checks.
 - 2026-12-08 (v79, WP5, pending approval): Homepage research section rebuilt from the Research Implementation Brief: "Different minds. Different ways to lead.", a short introduction (field research with more than 50 serial entrepreneurs and CEOs; research collaboration with Prof. Dr. Thomas Klueter, IESE, and Prof. Dr. Nicolas Deuschel, IE) and three rows from research to practice: the book, Neurodisruptors and My Spiky Profile, with the original book cover, the Neurodisruptors mark and the My Spiky Profile symbol. Section 07 heading "Executive offsites & leadership teams". llms files and link checks updated. Structured data unchanged. 228 checks.

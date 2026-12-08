@@ -68,4 +68,29 @@ export const advisoryVoices: Testimonial[] = [
   },
 ];
 
+// WP7B (8 Dec 2026): the owner's translations of the same three excerpts, word for word from the brief
+// (apostrophes set typographically). The English excerpts above remain the source of truth; the translated
+// pages say that the quotes are translated. Names and companies are never translated.
+export type VoiceText = { quote: string; role: string; company: string };
+export const advisoryVoicesText: Record<'es' | 'fr' | 'de', VoiceText[]> = {
+  fr: [
+    { quote: 'Certaines expériences de coaching restent gravées dans votre mémoire parce qu’elles changent votre façon de penser, et pas seulement votre façon d’agir. Travailler avec Sven a été l’une de ces expériences.', role: 'Directrice générale', company: 'Ehlers Group' },
+    { quote: 'Je recommande vivement Sven aux dirigeants et cadres supérieurs qui apprécient les échanges de qualité entre pairs, une animation réfléchie et une approche du coaching qui aide à mieux penser, plutôt qu’à simplement en faire davantage.', role: 'Directrice générale', company: 'Grupo Asatra' },
+    { quote: 'Ses éclairages et ses conseils avisés m’ont aidé à aborder des décisions importantes avec davantage de clarté.', role: 'Directeur général Iberia', company: 'Globeducate' },
+  ],
+  de: [
+    { quote: 'Manche Coaching-Erfahrungen bleiben einem in Erinnerung, weil sie nicht nur verändern, was man tut, sondern auch, wie man denkt. Die Zusammenarbeit mit Sven war eine solche Erfahrung.', role: 'CEO', company: 'Ehlers Group' },
+    { quote: 'Ich empfehle Sven ausdrücklich CEOs und erfahrenen Führungskräften, die einen hochwertigen Austausch auf Augenhöhe, eine durchdachte Moderation und einen Coaching-Ansatz schätzen, der dabei hilft, besser zu denken, statt einfach noch mehr zu tun.', role: 'Geschäftsführerin', company: 'Grupo Asatra' },
+    { quote: 'Seine Impulse und seine fundierte Begleitung haben mir geholfen, wichtige Entscheidungen mit größerer Klarheit anzugehen.', role: 'CEO Iberia', company: 'Globeducate' },
+  ],
+  es: [
+    { quote: 'Hay experiencias de coaching que dejan huella porque cambian tu forma de pensar, no solo lo que haces. Trabajar con Sven fue una de ellas.', role: 'CEO', company: 'Ehlers Group' },
+    { quote: 'Recomendaría sin duda a Sven a CEOs y altos directivos que valoren el intercambio de calidad entre iguales, una facilitación reflexiva y un estilo de coaching que ayuda a pensar mejor, no simplemente a hacer más.', role: 'Directora general', company: 'Grupo Asatra' },
+    { quote: 'Sus aportaciones y su orientación me ayudaron a afrontar decisiones importantes con mayor claridad.', role: 'CEO Iberia', company: 'Globeducate' },
+  ],
+};
+/** The three advisory voices in a page language: same people and portraits, translated words. */
+export const advisoryVoicesIn = (lang: 'en' | 'es' | 'fr' | 'de'): Testimonial[] =>
+  lang === 'en' ? advisoryVoices : advisoryVoices.map((t, i) => ({ ...t, ...advisoryVoicesText[lang][i] }));
+
 export const linkedinRecommendations = 'https://www.linkedin.com/in/svenmulfinger/details/recommendations/';
