@@ -16,7 +16,7 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 <footer class="mt-auto">
   <div class="container-x">
-    <div class="hair-t hair-strong pt-12 pb-10 lg:grid lg:grid-cols-12 lg:gap-x-10">
+    <div class="hair-t hair-strong pt-12 pb-10 lg:grid lg:grid-cols-12 lg:gap-x-8">
       <div class="lg:col-span-3">
         <p class="font-display font-semibold text-[1.125rem] text-ink">Sven Mulfinger</p>
         <p class="mt-2 label">{c.brand}</p>
@@ -48,7 +48,7 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
     </div>
     <div class="pb-10 pt-5 hair-t flex flex-col sm:flex-row gap-2 justify-between label">
       <p class="sm:order-1">© {year} Sven Mulfinger · Barcelona</p>
-      <nav aria-label="Languages" class="flex flex-wrap gap-x-4 gap-y-2 sm:order-2">
+      <nav aria-label={c.chooseLang} class="flex flex-wrap gap-x-4 gap-y-2 sm:order-2">
         {(Object.keys(langs) as Lang[]).map((l) => (
           <a href={switcher ? switcher[l] : langs[l].path} hreflang={langs[l].tag} lang={langs[l].tag} aria-current={here === (switcher ? switcher[l] : langs[l].path) ? 'page' : undefined} class:list={['hover:text-ink hover:hair-u', here === (switcher ? switcher[l] : langs[l].path) && (lang !== 'en' || !switcher) && 'text-ink']}>{langs[l].name}</a>
         ))}

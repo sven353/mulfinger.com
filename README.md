@@ -2,7 +2,43 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (8 December 2026, WP7B Advisory alignment in French, German and Spanish, awaiting owner approval)
+## Project stage (9 December 2026, WP8 multilingual editorial design system, awaiting owner approval)
+
+WP7B was uploaded as 6f17e7f and is live (Netlify deploy 6b187c58). WP8 applies the global design specification of 9 Dec 2026 (WP8_Mulfinger_Global_Design_Specification.pdf) to every route in English, Spanish, German and French as one change. Baseline: main 6f17e7f. No new framework, dependency, remote font or image.
+
+### WP8 decisions
+
+- Tokens: ink #24282B, slate blue #35576B (links, labels, focus, the contact band), paper #F8F7F4 (canvas), warm stone #EAE5DC (selected bands), hairline #D5D1CA, white for form fields. Measured contrast on paper: ink 13.9:1, steel 11.3:1, muted 5.7:1, slate 7.2:1; on stone muted 4.9:1; on slate text 7.2:1.
+- Type: `type-h1` clamp(36px to 64px), line height 1.06; `type-h2` clamp(28px to 42px), 1.15; `type-h3` clamp(20px to 25px), 1.25, weight 500. Labels and navigation 14 px; buttons and fields 16 px with a 48 px minimum height (`btn`).
+- Body text stays at 18 px on mobile and 19 px from 640 px. The specification asks for 17 and 18 px; the larger size was the first priority of the design audit and is kept as a deliberate deviation.
+- Layout: content up to 1200 px with 20, 32 and 48 px gutters; 12 columns with a 32 px gap, section label in 2 columns and content in 10; prose measure 42rem (about 670 px); section spacing 48/64/88 px; hero heading in 7 columns and supporting copy in 4; photo strip clamp(200px, 25vw, 360px) with the WP7 focal points.
+- Header 68 px with a menu below 900 px. A compact language chooser (EN, ES, DE, FR) sits in the header on every page and links to the equivalent route; the footer switcher stays.
+- Cards on the Advisory page (terms, expectations, the memo) became hairline-ruled columns; the shadow on the book cover is gone. The data protection disclosure in the forms keeps its frame because it is a control, not decoration.
+- Forms: visible asterisk with the localised "Required field" legend; screen readers hear the full word. Fields, validation, privacy links, consent text, endpoints and Netlify form names are unchanged. The success message still appears only after a confirmed submission.
+- FAQ: rows of at least 48 px, native details and summary (the browser exposes the expanded state), keyboard operable; all questions and answers unchanged.
+- Interface strings from the specification are applied where the role already exists. Register: the Spanish homepage keeps usted, so its error and success messages keep their approved usted wording; the Spanish Advisory page uses tú and takes the specification's tú strings. The full English contact form keeps its approved label "Professional or direct email" and its additional field. Message-field prompts stay as approved.
+
+### WP8 change register
+
+| File | Change |
+|---|---|
+| src/styles/global.css | Tokens, container and gutters, `type-h1/h2/h3`, `btn`, 14 px labels, stone and slate tones with inverted buttons, language-chooser marker |
+| src/components/Header.astro, public/menu.js | 68 px bar, menu below 900 px, header language chooser (closes on outside click and Escape), menu button named "Menu" |
+| src/components/Chapter.astro, PhotoHero.astro, Invite.astro, Faq.astro | 2 + 10 column grid, 32 px gaps, new spacing, type scale; hero 7 + 4 columns |
+| src/components/AdvisoryPage.astro, Paths.astro, LangHome.astro, Footer.astro | Grid alignment, hairline columns instead of boxes, type scale, wider measure |
+| src/components/ContactForm.astro | Visible required markers, 48 px button, white button on slate, "Send message" on /contact |
+| src/pages/index.astro, about.astro, recommendations.astro, contact.astro, thanks.astro | Type scale, grid, measure, no book shadow, "Read all recommendations", 44 px case toggles |
+| src/data/i18n.ts, formText.ts, langPages.ts, advisoryPages.ts | Interface and form strings from the specification in four languages |
+| scripts/verify.mjs | Checks updated for the new grid, tokens and strings; four new WP8 checks (244 in total) |
+| README.md | This section and the design system notes |
+
+Results: 244/244 checks. Titles, descriptions, canonicals, hreflang, structured data, headings, sitemap, robots.txt and llms.txt are identical to 6f17e7f. All 16 routes tested at 320, 390, 768, 1024 and 1440 px: no horizontal scroll, no console errors, no broken images; reflow at 320 and 720 px (200% zoom). Axe (WCAG 2.2 AA) reports only the two findings that predate WP8 (definition-list on Advisory, link-in-text-block where underlines are drawn as box-shadows); colour-contrast hits appear only mid-animation and disappear with reduced motion. No IndexNow until deployment.
+
+Outstanding for WP9 and WP10: the research anchor (#research) stays as it is until WP9; the full contact form and the legal pages remain English only; the Spanish homepage register (usted) against the specification (tú) is for the owner to decide.
+
+Rollback: `git revert` the WP8 commit, or redeploy Netlify deploy 6b187c58 (6f17e7f).
+
+## Earlier stage (8 December 2026, WP7B Advisory alignment in French, German and Spanish, live in 6f17e7f)
 
 WP7 (English /advisory/: Barcelona sunset hero and three client voices before the FAQ) was uploaded as 396d3ef and is live (Netlify deploy of 396d3ef, 8 Dec 2026, 22:37). WP7B extends it to /fr/advisory/, /de/advisory/ and /es/advisory/ from the owner's brief of 8 Dec 2026. Baseline: main 396d3ef.
 
@@ -188,10 +224,10 @@ netlify.toml              build, security headers, caching, redirects
 
 ## Design system
 
-Editorial authority (FT, Monocle, HBR rather than a tech landing page). Tokens in `src/styles/global.css`:
-paper #FAF9F6 (background), mist #F2F0EB (alternate sections), ink #111317 (text, dark surfaces), steel #4A5568 (secondary text), line #E2E8F0 (hairlines), fog #9AA3B2 (text on dark).
-All h1 to h3 are set in Newsreader; `display` is the serif display utility, `label` the small uppercase sans marker. No boxed cards: hairline rules and whitespace carry the rhythm.
-Primary button `bg-ink text-paper hover:bg-ink-hover`; secondary links are underlined text.
+Editorial authority (FT, Monocle, HBR rather than a tech landing page). Tokens in `src/styles/global.css` (WP8, 9 Dec 2026):
+paper #F8F7F4 (canvas), stone #EAE5DC (selected bands), ink #24282B (text, primary button), steel #33363A (reading text), muted #5E6266 (notes), line #D5D1CA (hairlines), accent #35576B (links, labels, focus, contact band).
+Headings use the display face with the `type-h1`, `type-h2` and `type-h3` utilities; `label` is the 14 px sans marker. No boxed cards or decorative shadows: hairline rules and whitespace carry the rhythm.
+Primary button `btn` (ink on paper, white on dark bands, 48 px minimum); secondary links are underlined text.
 
 Photography: one photograph site-wide, `src/assets/images/sven-hero.jpg`, in the home hero only. Astro converts it to responsive WebP (480 to 1256 px, 18 to 56 kB) at build time. The 4:5 crop is set by `object-[44%_40%]` in `src/pages/index.astro`; to swap the photo, replace the file under the same name and check the crop. `npm run verify` fails if a second `<img>` or a placeholder appears.
 
@@ -318,6 +354,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-09 (v83, WP8, pending approval): Multilingual editorial design system: tokens, type scale, 12-column grid, header language chooser, form and FAQ targets, interface strings in four languages. SEO metadata unchanged.
 - 2026-12-08 (v82, WP7B, pending approval): French, German and Spanish Advisory pages aligned with WP7: the Barcelona sunset hero (localised alt text) and the three client voices before the FAQ in the owner’s translations, with a translation note and the LinkedIn recommendations link; Wilhelm Taht removed from the translated Advisory pages and kept on the homepage. 240 checks.
 - 2026-12-08 (v81, WP7, pending approval): English /advisory/ gets the Barcelona sunset hero strip (advisory-barcelona-executive-sunset.webp) and three client voices before the FAQ (Silvia Gonzalez Ehlers, Astrid Camprubi, Lorenzo Fiorani) with a link to the LinkedIn recommendations; Wilhelm Taht leaves the English Advisory page and stays on the homepage. Copy, FAQ, metadata and structured data unchanged. 239 checks.
 - 2026-12-08 (v80, WP6, pending approval): Advisory in Spanish, French and German at /es/advisory/, /fr/advisory/ and /de/advisory/, rendered with the English page from one template (AdvisoryPage.astro, advisoryPages.ts). Reciprocal hreflang with x-default English, self canonicals, sitemap alternates, FAQPage per language, localised form wording on the existing first-conversation form, Neurodisruptors links to its language homepages. Language homepages link to their Advisory page. English Advisory visibly unchanged. 236 checks.

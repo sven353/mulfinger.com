@@ -138,7 +138,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     },
     faq: {
       heading: 'Before you get in touch.', intro: 'The questions leaders ask before a first conversation. Open any one for the short answer.',
-      items: faqEn, count: (n) => `${n} questions`, more: 'More context', less: 'Less context', showMore: (n) => `Show ${n} more questions`, showFewer: 'Show fewer questions',
+      items: faqEn, count: (n) => `${n} questions`, more: 'More context', less: 'Less context', showMore: () => 'Show more questions', showFewer: 'Show fewer questions',
     },
     voices: { label: 'In their words', heading: 'What changes when we work together.', items: advisoryVoicesIn('en'), link: 'Read all recommendations on LinkedIn', href: linkedinRecommendations, marks: ['“', '”'] },
     invite: { heading: 'Start with a first conversation.', body: 'Confidential and exploratory. If there is a fit, we map the situation in a short Strategic Friction Diagnostic before anything is signed. If I am not the right person for what you describe, I will say so.' },
@@ -232,7 +232,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     },
     faq: {
       heading: 'Antes de ponerte en contacto.', intro: 'Las preguntas que suelen hacerse los líderes antes de una primera conversación. Abre cualquiera para ver la respuesta breve.',
-      count: (n) => `${n} preguntas`, more: 'Más contexto', less: 'Menos contexto', showMore: (n) => `Ver ${n} preguntas más`, showFewer: 'Ver menos preguntas',
+      count: (n) => `${n} preguntas`, more: 'Más contexto', less: 'Menos contexto', showMore: () => 'Ver más preguntas', showFewer: 'Ver menos preguntas',
       items: [
         { q: '¿A quién va dirigido?', verdict: 'A fundadores, CEOs y altos directivos que tienen la última palabra y necesitan una perspectiva independiente ante una mayor complejidad.', body: 'Normalmente ya sabes ejecutar; lo que ha cambiado es la dimensión de la empresa y lo que está en juego. El coaching empresarial para principiantes y la orientación profesional genérica quedan fuera.' },
         { q: '¿Qué decisiones abordamos?', verdict: 'Las que solo tú puedes tomar y las que sigues aplazando.', body: 'Por ejemplo: socios, equipo, delegación, estrategia, consejo o la evolución de tu papel.' },
@@ -253,8 +253,8 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     newTab: ' (se abre en una pestaña nueva)', enOnly: '(en inglés)',
     // The Spanish landing page uses usted; this page uses tú, as the brief asks, so its form does too.
     form: {
-      name: 'Nombre completo', nameErr: 'Indica tu nombre completo.',
-      emailErr: 'Indica un correo electrónico válido.',
+      name: 'Nombre', nameErr: 'Indica tu nombre completo.',
+      emailErr: 'Introduce una dirección de correo electrónico válida.',
       msg: '¿Qué está ocurriendo?', msgPh: 'Qué has intentado y qué está en juego. Bastan unas frases.', msgErr: 'Descríbelo en una o dos frases.',
       dpRows: [
         ['Responsable', '{owner}'],
@@ -267,7 +267,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
       consentErr: 'Acepta la Política de privacidad para enviar tu mensaje.',
       note: 'Leo personalmente cada mensaje. Sin compromiso de continuar.',
       submit: 'Iniciar una conversación confidencial',
-      failure: 'No se ha podido enviar tu mensaje. Inténtalo de nuevo en unos momentos.',
+      failure: 'No se ha podido enviar tu mensaje. Inténtalo de nuevo.', okLabel: 'Tu mensaje se ha enviado.',
       okBody: 'Recibirás mi respuesta en un plazo de 24 a 48 horas. Si tiene sentido, concertaremos una primera conversación confidencial.',
       okLinks: [['/es/', 'Volver al inicio'], ['/#research', 'Sobre la investigación (en inglés)']],
       okLi: ['Mientras tanto, también puedes ', 'conectar conmigo en LinkedIn', '.'],
@@ -284,7 +284,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     tag: 'Dr. Sven Mulfinger · Conseil stratégique individuel aux dirigeants',
     h1: 'Un interlocuteur de confiance pour les décisions qui engagent l’avenir.',
     lead: 'Nous travaillons ensemble pendant six ou douze mois. Deux fois par mois, nous consacrons 60 à 90 minutes aux décisions qui vous occupent, à Barcelone, Madrid, Munich, Bruxelles ou à distance. Entre les séances, vous pouvez me joindre directement.',
-    cta: 'Engager une conversation confidentielle', note: 'Je lis personnellement chaque message. Sans engagement.',
+    cta: 'Engager un échange confidentiel', note: 'Je lis personnellement chaque message. Sans engagement.',
     onPage: { label: 'Sur cette page', items: [['#who', 'À qui s’adresse cet accompagnement'], ['#how', 'Déroulement'], ['#expect', 'Nos engagements'], ['#the-round', 'Autres formes de collaboration'], ['#faq', 'Questions fréquentes']] },
     who: {
       note: 'Pour qui', heading: 'À qui s’adresse cet accompagnement, et quelles en sont les limites ?',
@@ -362,7 +362,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     },
     faq: {
       heading: 'Avant de prendre contact.', intro: 'Les questions que se posent les dirigeants avant un premier échange. Ouvrez une question pour lire la réponse courte.',
-      count: (n) => `${n} questions`, more: 'Plus de contexte', less: 'Moins de contexte', showMore: (n) => `Afficher ${n} autres questions`, showFewer: 'Afficher moins de questions',
+      count: (n) => `${n} questions`, more: 'Plus de contexte', less: 'Moins de contexte', showMore: () => 'Afficher plus de questions', showFewer: 'Afficher moins de questions',
       items: [
         { q: 'À qui s’adresse cet accompagnement ?', verdict: 'Aux fondateurs, CEO et cadres dirigeants qui assument la décision finale et recherchent un regard indépendant face à des enjeux plus complexes.', body: 'Vous savez déjà faire avancer les choses ; ce qui a changé, c’est la taille de l’entreprise et l’importance des enjeux. Le coaching entrepreneurial pour débutants et le conseil de carrière généraliste n’en font pas partie.' },
         { q: 'Quels sujets abordons-nous ?', verdict: 'Les décisions qui vous incombent et celles que vous repoussez.', body: 'Par exemple : associés, équipe, délégation, stratégie, conseil ou évolution de votre rôle.' },
@@ -382,12 +382,12 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     invite: { heading: 'Commençons par un échange.', body: 'Confidentiel et exploratoire. Si une collaboration paraît pertinente, nous identifions les points de friction stratégiques avant toute signature. Si je ne suis pas la bonne personne, je vous le dirai.' },
     newTab: ' (s’ouvre dans un nouvel onglet)', enOnly: '(en anglais)',
     form: {
-      name: 'Nom complet', email: 'Adresse e-mail',
+      name: 'Nom', email: 'Adresse e-mail',
       msg: 'Quelle est votre situation ?', msgPh: 'Ce que vous avez essayé et ce qui est en jeu. Quelques phrases suffisent.',
       dp: 'Informations essentielles sur la protection des données',
       consentPost: ' et consens au traitement de mes données pour répondre à ce message.',
       note: 'Je lis personnellement chaque message. Sans engagement.',
-      submit: 'Engager une conversation confidentielle',
+      submit: 'Engager un échange confidentiel',
       okLinks: [['/fr/', 'Retour à l’accueil'], ['/#research', 'La recherche (en anglais)']],
       more: ['Besoin de davantage de place ? Utilisez le ', 'formulaire de contact complet', ' (en anglais) ; vous pouvez écrire en français.'],
     },
@@ -480,7 +480,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     },
     faq: {
       heading: 'Vor Ihrer Kontaktaufnahme.', intro: 'Die Fragen, die Führungskräfte vor einem ersten Gespräch stellen. Öffnen Sie eine Frage für die kurze Antwort.',
-      count: (n) => `${n} Fragen`, more: 'Mehr Kontext', less: 'Weniger Kontext', showMore: (n) => `${n} weitere Fragen anzeigen`, showFewer: 'Weniger Fragen anzeigen',
+      count: (n) => `${n} Fragen`, more: 'Mehr Kontext', less: 'Weniger Kontext', showMore: () => 'Weitere Fragen anzeigen', showFewer: 'Weniger Fragen anzeigen',
       items: [
         { q: 'Für wen ist Executive Advisory gedacht?', verdict: 'Für Gründer, CEOs und erfahrene Führungskräfte, die letztlich entscheiden müssen und angesichts wachsender Komplexität eine unabhängige Perspektive suchen.', body: 'Sie wissen bereits, wie man Dinge voranbringt; verändert haben sich die Größe des Unternehmens und die Tragweite der Entscheidungen. Business Coaching für Einsteiger und allgemeine Karriereberatung gehören nicht zum Angebot.' },
         { q: 'Welche Entscheidungen besprechen wir?', verdict: 'Diejenigen, die nur Sie treffen können, und diejenigen, die Sie immer wieder aufschieben.', body: 'Zum Beispiel zu Mitgründern, Team, Delegation, Strategie, Gremien oder Ihrer eigenen Rolle.' },
@@ -500,7 +500,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     invite: { heading: 'Beginnen wir mit einem Gespräch.', body: 'Vertraulich und ergebnisoffen. Wenn eine Zusammenarbeit sinnvoll erscheint, analysieren wir vor Vertragsabschluss die strategischen Reibungspunkte. Wenn ich nicht der Richtige für Ihr Anliegen bin, sage ich Ihnen das.' },
     newTab: ' (öffnet in einem neuen Tab)', enOnly: '(auf Englisch)',
     form: {
-      name: 'Vollständiger Name', email: 'E-Mail-Adresse',
+      name: 'Name', email: 'E-Mail-Adresse',
       msg: 'Was beschäftigt Sie gerade?', msgPh: 'Was haben Sie bereits versucht und was steht auf dem Spiel? Einige Sätze genügen.',
       dp: 'Grundinformationen zum Datenschutz',
       consentPost: ' gelesen und willige in die Verarbeitung meiner Daten zur Beantwortung dieser Nachricht ein.',

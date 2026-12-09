@@ -23,8 +23,8 @@ const field = compact
   : 'peer w-full bg-white hair-all focus:hair-accent px-4 py-3.5 text-base outline-none transition-shadow placeholder:text-steel/60 aria-[invalid=true]:hair-red';
 const lbl = 'block mb-2 text-sm font-medium text-ink';
 const err = compact ? 'mt-2 text-sm text-[#ffd2c7] hidden' : 'mt-2 text-sm text-red-700 hidden';
-const submitLabel = compact ? t.submit : 'Send';
-const btn = compact ? 'bg-[#eceae5] text-[#3e5566] hover:bg-white font-medium' : 'bg-ink text-paper hover:bg-ink-hover font-medium';
+const submitLabel = compact ? t.submit : 'Send message';
+const btn = compact ? 'bg-white text-[#24282b] hover:bg-[#eae5dc] font-medium' : 'bg-ink text-paper hover:bg-ink-hover font-medium';
 ---
 <div data-form-root>
   <form
@@ -48,25 +48,27 @@ const btn = compact ? 'bg-[#eceae5] text-[#3e5566] hover:bg-white font-medium' :
       <label>Do not fill this in: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
     </p>
 
+    <p class="text-sm text-steel" aria-hidden="true">* {t.req}</p>
+
     <div class="grid sm:grid-cols-2 gap-6">
       <div>
-        <label for={id("full_name")} class={lbl}>{t.name} <span class="sr-only">{t.req}</span></label>
+        <label for={id("full_name")} class={lbl}>{t.name} <span aria-hidden="true">*</span><span class="sr-only"> {t.req}</span></label>
         <input id={id("full_name")} name="full_name" type="text" required minlength="2" maxlength="120" autocomplete="name" aria-describedby={id("full_name-error")} class={field} />
         <p id={id("full_name-error")} class={err} data-error>{t.nameErr}</p>
       </div>
       <div>
-        <label for={id("email")} class={lbl}>{compact ? t.email : 'Professional or direct email'} <span class="sr-only">{t.req}</span></label>
+        <label for={id("email")} class={lbl}>{compact ? t.email : 'Professional or direct email'} <span aria-hidden="true">*</span><span class="sr-only"> {t.req}</span></label>
         <input id={id("email")} name="email" type="email" required maxlength="160" autocomplete="email" inputmode="email" aria-describedby={id("email-error")} class={field} />
         <p id={id("email-error")} class={err} data-error>{t.emailErr}</p>
       </div>
     </div>
     {!compact && (<div>
-      <label for={id("role")} class={lbl}>Role and organisation <span class="sr-only">(required)</span></label>
+      <label for={id("role")} class={lbl}>Role and organisation <span aria-hidden="true">*</span><span class="sr-only"> {t.req}</span></label>
       <input id={id("role")} name="role_organisation" type="text" required minlength="2" maxlength="200" autocomplete="organization-title" placeholder="CEO, Acme Robotics" aria-describedby={id("role-error")} class={field} />
       <p id={id("role-error")} class={err} data-error>Please tell me your role and organisation.</p>
     </div>)}
     <div>
-      <label for={id("challenge")} class={lbl}>{compact ? t.msg : 'The decision or challenge occupying your attention'} <span class="sr-only">{t.req}</span></label>
+      <label for={id("challenge")} class={lbl}>{compact ? t.msg : 'The decision or challenge occupying your attention'} <span aria-hidden="true">*</span><span class="sr-only"> {t.req}</span></label>
       <textarea id={id("challenge")} name="decision_challenge" rows={compact ? 4 : 6} required minlength="20" maxlength="4000" placeholder={compact ? t.msgPh : 'A few sentences is enough.'} aria-describedby={id("challenge-error")} class={field + ' resize-y'}></textarea>
       <p id={id("challenge-error")} class={err} data-error>{t.msgErr}</p>
     </div>
@@ -83,14 +85,14 @@ const btn = compact ? 'bg-[#eceae5] text-[#3e5566] hover:bg-white font-medium' :
     <div>
       <label class="flex items-start gap-3 text-sm text-steel leading-relaxed cursor-pointer">
         <input id={id("privacy_consent")} name="privacy_consent" type="checkbox" value="accepted" required aria-describedby={id("privacy_consent-error")} class="mt-0.5 size-4 shrink-0 accent-[var(--color-ink)] aria-[invalid=true]:outline aria-[invalid=true]:outline-red-700" />
-        <span>{t.consentPre}<a href="/privacy" class="hair-u text-ink">{t.consentLink}</a>{t.consentPost} <span class="sr-only">{t.req}</span></span>
+        <span>{t.consentPre}<a href="/privacy" class="hair-u text-ink">{t.consentLink}</a>{t.consentPost} <span aria-hidden="true">*</span><span class="sr-only"> {t.req}</span></span>
       </label>
       <p id={id("privacy_consent-error")} class={err} data-error>{t.consentErr}</p>
     </div>
 
     <div class={compact ? "flex flex-col-reverse items-stretch sm:items-start gap-4 pt-2" : "flex flex-col sm:flex-row sm:items-center gap-6 justify-between pt-2"}>
       <p id={id("form-note")} class="text-[0.8125rem] lg:text-xs text-steel max-w-sm leading-relaxed">{compact ? t.note : 'Read by Sven personally and treated as confidential.'}</p>
-      <button type="submit" data-submit class={`shrink-0 sm:whitespace-nowrap ${btn} px-8 py-4 text-[0.9375rem] disabled:opacity-60 disabled:cursor-wait transition-colors inline-flex items-center justify-center gap-3`}>
+      <button type="submit" data-submit class={`shrink-0 sm:whitespace-nowrap ${btn} min-h-12 px-5 py-3 text-base disabled:opacity-60 disabled:cursor-wait transition-colors inline-flex items-center justify-center gap-3`}>
         <span data-submit-label>{submitLabel}</span> <span aria-hidden="true">→</span>
       </button>
     </div>

@@ -53,12 +53,12 @@ const pattern = {
 
   <!-- 2 · Situations: why founders and CEOs get in touch -->
   <Chapter id="situations" num="01" note="Why leaders get in touch" heading="When the usual answers stop working." wide>
-    <p class="mt-6 reading max-w-[38rem]">Most founders and CEOs who contact me for advisory or a sparring partner arrive with one of these three situations.</p>
+    <p class="mt-6 reading max-w-[42rem]">Most founders and CEOs who contact me for advisory or a sparring partner arrive with one of these three situations.</p>
     <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-x-6 gap-y-10">
       {situations.map((s, i) => (
         <article class:list={['situation settle pt-5 hair-t hair-strong', `s${i + 1}`]}>
           <p class="display text-[1.75rem] sm:text-[2.4rem] leading-none text-accent">0{i + 1}</p>
-          <h3 class="mt-3 sm:mt-5 text-[1.45rem] sm:text-[1.6rem] leading-[1.12] text-ink">{s.title}.</h3>
+          <h3 class="mt-3 sm:mt-5 type-h3 text-ink">{s.title}.</h3>
           <p class="mt-4 reading"><span class="text-ink">{s.lead}</span> {s.body}</p>
         </article>
       ))}
@@ -99,7 +99,7 @@ const pattern = {
         </div>
       ))}
     </dl>
-    <div class="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-8">
+    <div class="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-8">
       {[
         ['The operator', 'Twenty years building start-ups and serving as CEO in the corporate world, then founding Kuma Partners. I know what it is to carry the whole company.'],
         ['The scientist', 'Molecular genetics and a doctorate in engineering taught me to look for the mechanism underneath the symptom.'],
@@ -107,7 +107,7 @@ const pattern = {
         ['The researcher', 'Recent research on cognitive preferences, within and beyond the neurodivergent spectrum, and how they shape the way people lead.'],
       ].map(([t, b], i) => (
         <div class:list={['settle', `s${i + 1}`, 'pt-5 hair-t']}>
-          <h3 class="text-[1.35rem] leading-snug text-ink">{t}</h3>
+          <h3 class="type-h3 text-ink">{t}</h3>
           <p class="mt-2 reading text-[1.0625rem]!">{b}</p>
         </div>
       ))}
@@ -117,7 +117,7 @@ const pattern = {
 
   <!-- 5 · Case studies: three real engagements, each folded -->
   <Chapter id="cases" num="04" note="Case studies" heading="Results from the room." tone="dark" wide>
-    <p class="mt-6 reading max-w-[38rem]">Three real engagements and what changed for the leaders involved. Confidentiality prevents names, not the substance. Outcomes as reported by the clients.</p>
+    <p class="mt-6 reading max-w-[42rem]">Three real engagements and what changed for the leaders involved. Confidentiality prevents names, not the substance. Outcomes as reported by the clients.</p>
     <div class="mt-12 grid gap-y-12 lg:grid-cols-3 lg:gap-x-6">
     {cases.map((c, i) => (
       <article class:list={['settle pt-5 hair-t hair-strong flex flex-col', `s${i + 1}`]}>
@@ -132,10 +132,10 @@ const pattern = {
         ) : (
           <p class="mt-6 display text-[1.75rem] sm:text-[2rem] leading-[1.08] text-ink">{c.outcome ?? c.proof}</p>
         )}
-        <h3 class="mt-7 text-[1.25rem] leading-snug text-ink">{c.title}</h3>
+        <h3 class="mt-7 type-h3 text-ink">{c.title}</h3>
         <p class="mt-2 reading text-[1.0625rem]!">{c.summary}</p>
         <details class="case group mt-4">
-          <summary class="list-none cursor-pointer [&::-webkit-details-marker]:hidden inline-flex items-center gap-2 text-[0.9375rem] text-accent">
+          <summary class="list-none cursor-pointer [&::-webkit-details-marker]:hidden inline-flex min-h-11 items-center gap-2 text-[0.9375rem] text-accent">
             <span class="group-open:hidden">Read the case</span><span class="hidden group-open:inline">Close the case</span>
             <span aria-hidden="true" class="transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
@@ -158,14 +158,14 @@ const pattern = {
     <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
       {testimonials.map((t) => <Voice t={t} />)}
     </div>
-    <p class="mt-10 text-[0.9375rem]"><a href="/recommendations" class="link">Read all fourteen recommendations</a></p>
+    <p class="mt-10 text-[0.9375rem]"><a href="/recommendations" class="link">Read all recommendations</a></p>
   </Chapter>
 
   <!-- 6 · Research (8 Dec 2026, Research Implementation Brief): a short introduction, then three editorial rows
        from research to practice. Visuals are original assets: the book cover, the Neurodisruptors mark (as in
        the neurodisruptors.com header) and the My Spiky Profile symbol (brand kit of sven353/myspikyprofile). -->
   <Chapter id="research" num="06" tone="sand" note="Research" heading="Different minds. Different ways to lead.">
-    <div class="mt-8 space-y-5 max-w-[38rem]">
+    <div class="mt-8 space-y-5 max-w-[42rem]">
       <p class="settle reading text-ink! text-[1.25rem]! sm:text-[1.3125rem]! leading-[1.5]!">Why do some founders excel at navigating complexity yet struggle with seemingly straightforward aspects of running a business?</p>
       <p class="settle reading">My research explores how cognitive diversity shapes executive decision-making, leadership and the ability to scale organisations. It examines the relationship between the way leaders think and the operating conditions in which they perform.</p>
       <p class="settle reading">The work draws on field research involving more than 50 serial entrepreneurs and CEOs with non-linear cognitive profiles, including ADHD, giftedness, dyslexia and autism. Research collaboration with Prof. Dr. Thomas Klueter (IESE Business School) and Prof. Dr. Nicolas Deuschel (IE Business School).</p>
@@ -173,11 +173,11 @@ const pattern = {
     <ol class="mt-10 hair-t max-w-[44rem]">
       <li class="settle py-7 grid grid-cols-[4rem_1fr] sm:grid-cols-[6rem_1fr] gap-x-5 sm:gap-x-8 hair-b">
         <div class="self-start">
-          <Image src={bookCover} alt="Kindle cover of The Non-Linear Operating System by Dr. Sven Mulfinger" widths={[64, 96, 128, 192, 288]} sizes="(min-width: 640px) 96px, 64px" format="webp" quality={85} loading="lazy" decoding="async" class="block w-full h-auto shadow-md" />
+          <Image src={bookCover} alt="Kindle cover of The Non-Linear Operating System by Dr. Sven Mulfinger" widths={[64, 96, 128, 192, 288]} sizes="(min-width: 640px) 96px, 64px" format="webp" quality={85} loading="lazy" decoding="async" class="block w-full h-auto" />
         </div>
         <div>
           <p class="secnum">01 / The book</p>
-          <h3 class="mt-2 text-[1.35rem] sm:text-2xl leading-snug text-ink"><cite class="not-italic">{book.title}</cite></h3>
+          <h3 class="mt-2 type-h3 text-ink"><cite class="not-italic">{book.title}</cite></h3>
           <p class="mt-2 reading">Exploring how leaders with non-linear cognitive profiles can build operating conditions that work with their minds rather than against them. {book.publisher}, {book.publishedLabel}, written with the Neurodisruptors Research Team.</p>
           <p class="mt-3 text-[0.9375rem] flex flex-wrap gap-x-6 gap-y-2"><a href={book.kindle} target="_blank" rel="noopener noreferrer" class="link">Kindle edition<span class="sr-only"> on Amazon (opens in a new tab)</span></a><a href={book.paperback} target="_blank" rel="noopener noreferrer" class="link">Paperback<span class="sr-only"> on Amazon (opens in a new tab)</span></a></p>
         </div>
@@ -188,7 +188,7 @@ const pattern = {
         </div>
         <div>
           <p class="secnum">02 / Research and frameworks</p>
-          <h3 class="mt-2 text-[1.35rem] sm:text-2xl leading-snug text-ink">Neurodisruptors</h3>
+          <h3 class="mt-2 type-h3 text-ink">Neurodisruptors</h3>
           <p class="mt-2 reading">Explore cognitive diversity, non-linear thinking and the implications for executive performance and organisational leadership.</p>
           <p class="mt-3 text-[0.9375rem]"><a href={site.links.neurodisruptors} target="_blank" rel="noopener noreferrer" class="link">Explore Neurodisruptors<span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
@@ -199,7 +199,7 @@ const pattern = {
         </div>
         <div>
           <p class="secnum">03 / Personal exploration</p>
-          <h3 class="mt-2 text-[1.35rem] sm:text-2xl leading-snug text-ink">My Spiky Profile</h3>
+          <h3 class="mt-2 type-h3 text-ink">My Spiky Profile</h3>
           <p class="mt-2 reading">Explore your cognitive strengths, preferences and areas of friction through a non-diagnostic reflective experience.</p>
           <p class="mt-3 text-[0.9375rem]"><a href={site.links.myspikyprofile} target="_blank" rel="noopener noreferrer" class="link">Explore your cognitive profile<span class="sr-only"> at My Spiky Profile (opens in a new tab)</span></a></p>
         </div>
@@ -209,17 +209,17 @@ const pattern = {
 
   <!-- 7 · Three ways to work together -->
   <Chapter id="paths" num="07" note="Ways to work together" heading="Three ways to work together.">
-    <p class="mt-6 reading max-w-[38rem]">1:1 advisory is the core of my work. The other two exist for when the tension sits elsewhere: between peers, or inside the executive team.</p>
+    <p class="mt-6 reading max-w-[42rem]">1:1 advisory is the core of my work. The other two exist for when the tension sits elsewhere: between peers, or inside the executive team.</p>
     <Paths />
   </Chapter>
 
   <!-- 8 · Bridge to /advisory (the FAQ lives there only) -->
   <section aria-label="How 1:1 advisory works">
     <div class="container-x">
-      <div class="relative py-10 lg:py-12 lg:grid lg:grid-cols-12 lg:gap-x-10">
+      <div class="relative py-10 lg:py-12 lg:grid lg:grid-cols-12 lg:gap-x-8">
         <span aria-hidden="true" class="draw absolute inset-x-0 top-0 h-px hair-t hair-strong"></span>
-        <p class="secnum lg:col-span-3 lg:pt-1">Considering an engagement?</p>
-        <p class="mt-2 lg:mt-0 lg:col-span-9 reading text-ink!">See how 1:1 advisory works, from the first conversation to the terms, and the twelve questions leaders ask before getting in touch. <a href="/advisory" class="link whitespace-nowrap">How 1:1 advisory works →</a></p>
+        <p class="secnum lg:col-span-2 lg:pt-1">Considering an engagement?</p>
+        <p class="mt-2 lg:mt-0 lg:col-span-8 reading text-ink!">See how 1:1 advisory works, from the first conversation to the terms, and the twelve questions leaders ask before getting in touch. <a href="/advisory" class="link whitespace-nowrap">How 1:1 advisory works →</a></p>
       </div>
     </div>
   </section>

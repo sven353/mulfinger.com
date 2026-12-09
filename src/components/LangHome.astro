@@ -19,7 +19,7 @@ const p = langPages[lang];
   <PhotoHero src={heroImg} alt={p.alt} headingId="hero-heading" title={p.h1} body={p.lead} tag={p.tag} pos="object-[72%_center] lg:object-[62%_center]" cta={p.cta} note={p.note} href="#contact" />
 
   <Chapter id="who" num="01" note={p.who.note} heading={p.who.heading}>
-    <div class="mt-6 space-y-5 max-w-[38rem]">
+    <div class="mt-6 space-y-5 max-w-[42rem]">
       {p.who.paras.map((t) => <p class="settle reading">{t}</p>)}
     </div>
     <dl class="mt-10 grid grid-cols-3 gap-x-6 hair-t hair-strong">
@@ -34,12 +34,12 @@ const p = langPages[lang];
   </Chapter>
 
   <Chapter id="situations" num="02" note={p.when.note} heading={p.when.heading} wide>
-    <p class="mt-6 reading max-w-[38rem]">{p.when.intro}</p>
+    <p class="mt-6 reading max-w-[42rem]">{p.when.intro}</p>
     <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-x-6 gap-y-10">
       {p.when.items.map((s, i) => (
         <article class:list={['settle pt-5 hair-t hair-strong', `s${i + 1}`]}>
           <p class="display text-[1.75rem] sm:text-[2.4rem] leading-none text-accent">0{i + 1}</p>
-          <h3 class="mt-3 sm:mt-5 text-[1.45rem] sm:text-[1.6rem] leading-[1.12] text-ink">{s.t}.</h3>
+          <h3 class="mt-3 sm:mt-5 type-h3 text-ink">{s.t}.</h3>
           <p class="mt-4 reading">{s.b}</p>
         </article>
       ))}
@@ -47,7 +47,7 @@ const p = langPages[lang];
   </Chapter>
 
   <Chapter id="how" num="03" note={p.how.note} heading={p.how.heading} tone="sand" wide>
-    {p.how.intro && <p class="mt-6 reading max-w-[38rem]">{p.how.intro}</p>}
+    {p.how.intro && <p class="mt-6 reading max-w-[42rem]">{p.how.intro}</p>}
     <dl class="mt-10">
       {p.how.rows.map(([k, v], i) => (
         <div class:list={['settle py-5 hair-t hair-strong sm:grid sm:grid-cols-9 sm:gap-x-6', i === p.how.rows.length - 1 && 'hair-b']}>
@@ -56,8 +56,8 @@ const p = langPages[lang];
         </div>
       ))}
     </dl>
-    <p class="mt-8 reading max-w-[38rem]">{p.how.sequence}</p>
-    <p class="mt-5 reading max-w-[38rem]">{p.how.kuma[0]}<a href={site.links.kuma} target="_blank" rel="noopener noreferrer" class="link">Kuma Partners<span class="sr-only"> (opens in a new tab)</span></a>{p.how.kuma[1]}</p>
+    <p class="mt-8 reading max-w-[42rem]">{p.how.sequence}</p>
+    <p class="mt-5 reading max-w-[42rem]">{p.how.kuma[0]}<a href={site.links.kuma} target="_blank" rel="noopener noreferrer" class="link">Kuma Partners<span class="sr-only"> (opens in a new tab)</span></a>{p.how.kuma[1]}</p>
     <p class="mt-6 text-[0.9375rem]"><a href={`/${lang}/advisory/`} class="link">{p.how.advisory}</a></p>
   </Chapter>
 

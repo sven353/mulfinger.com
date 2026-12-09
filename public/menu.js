@@ -18,3 +18,13 @@
     if (e.key === 'Escape' && !menu.classList.contains('hidden')) setOpen(false);
   });
 })();
+
+// Language chooser in the header (WP8): a native <details>; closes on Escape and on a click elsewhere.
+(function () {
+  var box = document.querySelector('[data-lang-menu]');
+  if (!box) return;
+  document.addEventListener('click', function (e) { if (box.open && !box.contains(e.target)) box.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box.open) { box.open = false; box.querySelector('summary').focus(); }
+  });
+})();

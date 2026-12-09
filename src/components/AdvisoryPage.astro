@@ -25,9 +25,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
     : <PhotoHero src={c.hero.src} alt={c.heroAlt} pos={c.hero.pos} headingId="advisory-heading" tag={c.tag} title={c.h1} body={c.lead} cta={c.cta} note={c.note} href="#contact" />}
 
   <nav aria-label={en ? 'On this page' : c.onPage.label} class="container-x mt-2 lg:mt-6 pb-2">
-    <div class="lg:grid lg:grid-cols-12 lg:gap-x-10">
-      <p class="label lg:col-span-3">{c.onPage.label}</p>
-      <div class="mt-2 lg:mt-0 lg:col-span-9 flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem]">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-x-8">
+      <p class="label lg:col-span-2">{c.onPage.label}</p>
+      <div class="mt-2 lg:mt-0 lg:col-span-10 flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem]">
         {c.onPage.items.map(([h, l]) => <a href={h} class="text-muted hover:text-ink">{l}</a>)}
       </div>
     </div>
@@ -35,19 +35,19 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
 
 
   <Chapter id="who" note={c.who.note} heading={c.who.heading} wide>
-    <p class="mt-6 reading max-w-[38rem]">{c.who.intro}</p>
-    <ul class="mt-8 max-w-[38rem] hair-t">
+    <p class="mt-6 reading max-w-[42rem]">{c.who.intro}</p>
+    <ul class="mt-8 max-w-[42rem] hair-t">
       {c.who.forWhom.map((f) => <li class="py-3 hair-b reading text-[1.0625rem]!">{f}</li>)}
     </ul>
     <div class="mt-12 grid sm:grid-cols-2 gap-10 sm:gap-12">
       <div>
-        <h3 class="text-[1.45rem] text-ink">{c.who.inH}</h3>
+        <h3 class="type-h3 text-ink">{c.who.inH}</h3>
         <ul class="mt-4 hair-t">
           {c.who.inScope.map((f) => <li class="py-3 hair-b reading text-[1.0625rem]! flex gap-3"><Icon name="check" size={20} class="mt-1 text-accent" /><span>{f}</span></li>)}
         </ul>
       </div>
       <div>
-        <h3 class="text-[1.45rem] text-ink">{c.who.outH}</h3>
+        <h3 class="type-h3 text-ink">{c.who.outH}</h3>
         <ul class="mt-4 hair-t">
           {c.who.outScope.map((f) => <li class="py-3 hair-b reading text-[1.0625rem]! text-muted! flex gap-3"><Icon name="cross" size={20} class="mt-1 text-muted" /><span>{f}</span></li>)}
         </ul>
@@ -56,16 +56,16 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
   </Chapter>
 
   <Chapter id="how" note={c.how.note} heading={c.how.heading} tone="sand" wide>
-    <dl class="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-0 sm:gap-3 lg:gap-4 max-sm:hair-t max-sm:hair-strong">
+    <dl class="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-0 sm:gap-x-8 sm:gap-y-10 max-sm:hair-t max-sm:hair-strong">
       {c.how.terms.map(([icon, k, v], i) => (
-        <div class:list={['settle surface hair-all p-6 max-sm:hair-t-0 max-sm:hair-l-0 max-sm:hair-r-0 max-sm:hair-strong max-sm:px-0 max-sm:py-4 max-sm:grid max-sm:grid-cols-[2.25rem_1fr]', `s${(i % 3) + 1}`]}>
+        <div class:list={['settle hair-t hair-strong pt-5 max-sm:hair-t-0 max-sm:hair-b max-sm:py-4 max-sm:grid max-sm:grid-cols-[2.25rem_1fr]', `s${(i % 3) + 1}`]}>
           <span class="max-sm:row-span-2 max-sm:pt-0.5"><Icon name={icon} size={24} /></span>
           <dt class="mt-4 max-sm:mt-0 label">{k}</dt>
           <dd class="mt-1 max-sm:col-start-2 font-serif text-[1.15rem] leading-snug text-ink">{v}</dd>
         </div>
       ))}
     </dl>
-    <h3 class="mt-14 text-[1.45rem] text-ink">{c.how.seqH}</h3>
+    <h3 class="mt-14 type-h3 text-ink">{c.how.seqH}</h3>
     <ol class="mt-4 hair-t ">
       {c.how.steps.map((s, i) => (
         <li class="py-5 grid grid-cols-[2rem_1fr] gap-x-3 hair-b ">
@@ -81,11 +81,11 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
   </Chapter>
 
   <Chapter id="expect" note={c.expect.note} heading={c.expect.heading} wide rule={false}>
-    <div class="mt-8 sm:mt-10 grid lg:grid-cols-3 gap-0 sm:gap-3 lg:gap-4 max-sm:hair-t max-sm:hair-strong">
+    <div class="mt-8 sm:mt-10 grid lg:grid-cols-3 gap-0 sm:gap-y-10 lg:gap-x-8 max-sm:hair-t max-sm:hair-strong">
       {c.expect.items.map((e, i) => (
-        <div class:list={['situation settle surface hair-all p-7 max-sm:hair-t-0 max-sm:hair-l-0 max-sm:hair-r-0 max-sm:hair-strong max-sm:px-0 max-sm:py-6', `s${i + 1}`]}>
+        <div class:list={['situation settle hair-t hair-strong pt-6 max-sm:hair-t-0 max-sm:hair-b max-sm:py-6', `s${i + 1}`]}>
           <Icon name={['candour', 'prepare', 'lock'][i]} size={30} />
-          <h3 class="mt-5 text-[1.45rem] leading-snug text-ink">{e.t}</h3>
+          <h3 class="mt-5 type-h3 text-ink">{e.t}</h3>
           <p class="mt-3 reading text-[1.0625rem]!">{e.b}</p>
         </div>
       ))}
@@ -95,7 +95,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
   <!-- A pattern I see often (moved from the homepage). DRAFT: Sven to confirm or replace. -->
   <Chapter id="thinking" note={c.memo.note} heading={c.memo.heading} tone="dark">
     <p slot="margin" class="label mt-3 hidden lg:block max-w-[14rem]">{c.memo.margin}</p>
-    <article class="mt-8 max-w-[40rem] bg-mist hair-all hair-strong px-6 py-8 sm:px-10 sm:py-10">
+    <article class="mt-8 max-w-[42rem] hair-t hair-strong pt-8 sm:pt-10">
       <p class="label">{c.memo.label}</p>
       <blockquote class="mt-4 wipe display text-[1.8rem] sm:text-[2.3rem] leading-[1.15] text-ink">{c.memo.quote}</blockquote>
       <p class="settle mt-6 reading">{c.memo.paras[0]}</p>
@@ -107,15 +107,15 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
   <!-- Quiet routing: the full three-way overview lives on the homepage -->
   <section id="the-round" aria-labelledby="paths-heading" class="scroll-mt-20">
     <div class="container-x">
-      <div class="relative py-10 lg:py-12 lg:grid lg:grid-cols-12 lg:gap-x-10">
+      <div class="relative py-10 lg:py-12 lg:grid lg:grid-cols-12 lg:gap-x-8">
         <span aria-hidden="true" class="draw absolute inset-x-0 top-0 h-px hair-t hair-strong"></span>
-        <p class="label lg:col-span-3 lg:pt-1">{c.other.label}</p>
-        <div class="mt-2 lg:mt-0 lg:col-span-8 xl:col-span-7 space-y-2">
+        <p class="label lg:col-span-2 lg:pt-1">{c.other.label}</p>
+        <div class="mt-2 lg:mt-0 lg:col-span-8 space-y-2">
           <h2 id="paths-heading" class="sr-only">{c.other.label}</h2>
           {c.other.paras.map((p) => <p class="reading">{segments(p).map((s) => s.href ? <a href={s.href} {...ext}>{s.text}<span class="sr-only">{c.newTab}</span></a> : s.text)}</p>)}
           {c.diversity && (
             <div class="pt-8">
-              <h3 class="text-[1.45rem] text-ink">{c.diversity.heading}</h3>
+              <h3 class="type-h3 text-ink">{c.diversity.heading}</h3>
               <p class="mt-3 reading">{c.diversity.body}</p>
               <p class="mt-4 text-[0.9375rem] flex flex-wrap gap-x-6 gap-y-2">
                 {c.diversity.links.map((l) => <span><a href={l.href} {...ext}>{l.label}<span class="sr-only">{c.newTab}</span></a>{l.en && <span class="text-muted"> {c.enOnly}</span>}</span>)}
@@ -130,7 +130,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
   <!-- Three client voices before the FAQ in every language (WP7, WP7B): one lead quote across the column, two below.
        Translated pages add a discreet note that the quotes are translated, before the LinkedIn link. -->
   <Chapter id="voices" note={c.voices.label} heading={c.voices.heading} tone="sand">
-    <div class="mt-8 max-w-[40rem]"><Voice t={c.voices.items[0]} large alt={c.voices.portrait?.(c.voices.items[0].name)} marks={c.voices.marks} /></div>
+    <div class="mt-8 max-w-[42rem]"><Voice t={c.voices.items[0]} large alt={c.voices.portrait?.(c.voices.items[0].name)} marks={c.voices.marks} /></div>
     <div class="mt-10 pt-10 hair-t grid gap-10 md:grid-cols-2 md:gap-12">
       {c.voices.items.slice(1).map((t) => <Voice t={t} alt={c.voices.portrait?.(t.name)} marks={c.voices.marks} />)}
     </div>

@@ -23,7 +23,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
     tag: 'Dr. Sven Mulfinger · Asesoramiento independiente para fundadores y CEOs',
     h1: 'Un criterio independiente para las decisiones que no puede delegar.',
     lead: 'Cuando la empresa llega a un punto de inflexión, el equipo directivo no consigue ponerse de acuerdo o hay una decisión importante que nadie puede tomar por usted.',
-    cta: 'Hablemos de su situación',
+    cta: 'Iniciar una conversación confidencial',
     note: 'Leo personalmente cada mensaje. Confidencial y sin compromiso.',
     alt: 'Dr. Sven Mulfinger en una conversación de asesoramiento 1:1 junto a la ventana, en una oficina con vistas a la ciudad',
     who: {
@@ -75,7 +75,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
     tag: 'Dr. Sven Mulfinger · Unabhängiger Sparringspartner für Gründer und CEOs',
     h1: 'Ein Sparringspartner für Entscheidungen, die nur Sie treffen können.',
     lead: 'Wenn Ihr Unternehmen vor einem Wendepunkt steht, sich Ihr Führungsteam nicht einig wird oder eine Entscheidung ansteht, bei der Sie eine unabhängige Perspektive brauchen.',
-    cta: 'Ein vertrauliches Gespräch vereinbaren',
+    cta: 'Ein vertrauliches Gespräch beginnen',
     note: 'Ich lese jede Anfrage persönlich. Unverbindlich und vertraulich.',
     alt: 'Dr. Sven Mulfinger in einem vertraulichen 1:1-Beratungsgespräch am Fenster, in einem Büro mit Blick auf die Stadt',
     who: {
@@ -128,7 +128,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
     tag: 'Dr. Sven Mulfinger · Conseil indépendant pour fondateurs et dirigeants',
     h1: 'Un regard indépendant sur les décisions que vous seul pouvez prendre.',
     lead: 'Quand votre entreprise aborde une nouvelle étape, que votre équipe de direction peine à s’accorder ou qu’une décision importante exige un regard extérieur.',
-    cta: 'Échanger en toute confidentialité',
+    cta: 'Engager un échange confidentiel',
     note: 'Je lis personnellement chaque message. Sans engagement.',
     alt: 'Dr. Sven Mulfinger lors d’une conversation de conseil 1:1 près de la fenêtre, dans un bureau qui donne sur la ville',
     who: {
