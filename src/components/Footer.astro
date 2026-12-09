@@ -31,9 +31,8 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
           {c.cred[0]}<span class="text-line-strong" aria-hidden="true"> · </span>{c.cred[1]}<span class="text-line-strong" aria-hidden="true"> · </span>{c.cred[2]}
         </p>
         <p class="mt-2 label">{c.loc}</p>
-        {c.enNote && <p class="mt-2 label">{c.enNote}</p>}
       </div>
-      <nav aria-label="Footer" class="mt-8 lg:mt-0 lg:col-span-2 text-[0.875rem] max-lg:inline-block max-lg:w-[48%] max-lg:align-top">
+      <nav aria-label={c.aria.footer} class="mt-8 lg:mt-0 lg:col-span-2 text-[0.875rem] max-lg:inline-block max-lg:w-[48%] max-lg:align-top">
         <ul class="space-y-2">
           <li><a class="text-steel hover:text-ink" href={aboutPaths[lang]}>{c.nav['/about']}</a></li>
           <li><a class="text-steel hover:text-ink" href={advHref}>{c.nav['/advisory']}</a></li>
@@ -59,9 +58,9 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
           <a href={switcher ? switcher[l] : langs[l].path} hreflang={langs[l].tag} lang={langs[l].tag} aria-current={here === (switcher ? switcher[l] : langs[l].path) ? 'page' : undefined} class:list={['hover:text-ink hover:hair-u', here === (switcher ? switcher[l] : langs[l].path) && (lang !== 'en' || !switcher) && 'text-ink']}>{langs[l].name}</a>
         ))}
       </nav>
-      <nav aria-label="Legal" class="flex flex-wrap gap-x-6 gap-y-2 sm:order-3">
-        <a class="hover:text-ink hover:hair-u" href="/privacy" {...en}>{c.privacy}</a>
-        <a class="hover:text-ink hover:hair-u" href="/legal" {...en}>{c.legal}</a>
+      <nav aria-label={c.aria.legal} class="flex flex-wrap gap-x-6 gap-y-2 sm:order-3">
+        <a class="hover:text-ink hover:hair-u" href={lang === 'es' ? '/privacy#es' : '/privacy'} {...(lang === 'es' ? {} : en)}>{c.privacy}</a>
+        <a class="hover:text-ink hover:hair-u" href={lang === 'es' ? '/legal#es' : '/legal'} {...(lang === 'es' ? {} : en)}>{c.legal}</a>
       </nav>
     </div>
   </div>

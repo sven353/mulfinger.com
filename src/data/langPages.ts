@@ -63,7 +63,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
     },
     voices: { note: 'Lo que dicen mis clientes', heading: 'Su experiencia, en sus propias palabras.', intro: 'Recomendaciones publicadas por mis clientes en LinkedIn. Se mantienen en su idioma original.', all: 'Todas las recomendaciones (en inglés)' },
     more: {
-      note: 'Más información', heading: 'El resto de la web está en inglés.',
+      note: 'Más información', heading: 'Explora la web.',
       links: [['/es/sobre-mi/', 'Trayectoria y perspectiva'], ['/es/investigacion/', 'Explora mi investigación'], ['/recommendations', 'Recomendaciones']],
     },
     invite: { heading: 'Cuéntame qué te preocupa.', body: 'Explícame brevemente qué está ocurriendo, qué has intentado hasta ahora y qué necesitas resolver. Te responderé personalmente y, si creo que puedo ayudarte, concertaremos una primera conversación confidencial.' },
@@ -116,7 +116,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
     },
     voices: { note: 'Was meine Kunden sagen', heading: 'In ihren eigenen Worten.', intro: 'Die Aussagen stammen aus Empfehlungen auf LinkedIn. Ich habe sie im englischen Original belassen.', all: 'Alle 14 Empfehlungen lesen (auf Englisch)' },
     more: {
-      note: 'Mehr über meine Arbeit', heading: 'Die weiteren Seiten sind auf Englisch.',
+      note: 'Mehr über meine Arbeit', heading: 'Weitere Informationen.',
       links: [['/de/ueber-mich/', 'Mein Werdegang'], ['/de/forschung/', 'Mehr über meine Forschung'], ['/recommendations', 'Empfehlungen meiner Kunden']],
     },
     invite: { heading: 'Was beschäftigt Sie gerade?', body: 'Vielleicht steht eine Entscheidung an, bei der Sie eine zweite Perspektive brauchen, oder Sie kommen mit Ihrem Führungsteam nicht weiter. Schreiben Sie mir kurz, worum es geht. Ich antworte Ihnen persönlich, und gemeinsam finden wir heraus, ob und wie ich Sie unterstützen kann.' },
@@ -169,7 +169,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
     },
     voices: { note: 'Témoignages', heading: 'Ce qu’en disent mes clients.', intro: 'Ces témoignages sont issus de recommandations publiées sur LinkedIn. Ils sont reproduits dans leur langue d’origine.', all: 'Lire les 14 recommandations (en anglais)' },
     more: {
-      note: 'Pour aller plus loin', heading: 'Les pages suivantes sont en anglais.',
+      note: 'Pour aller plus loin', heading: 'En savoir plus.',
       links: [['/fr/a-propos/', 'Mon parcours'], ['/fr/recherche/', 'Découvrir mes travaux'], ['/recommendations', 'Les recommandations de mes clients']],
     },
     invite: { heading: 'Parlons de ce qui vous préoccupe.', body: 'Vous avez peut-être une décision importante à prendre, ou vous cherchez à faire évoluer le fonctionnement de votre équipe de direction. Expliquez-moi brièvement votre situation. Je vous répondrai personnellement, et nous verrons ensemble si je peux vous être utile.' },

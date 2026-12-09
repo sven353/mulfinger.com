@@ -311,3 +311,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing:
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* WP13: long German, Spanish and French words on narrow phones. Headings break a word only when it cannot fit
+   (German compounds get a hyphen); nothing changes where the words fit. */
+@media (max-width: 639.98px) {
+  h1, h2, h3 { overflow-wrap: break-word; }
+  :lang(de) h1, :lang(de) h2, :lang(de) h3 { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+}

@@ -15,7 +15,11 @@ export type Chrome = {
   nav: Record<'/about' | '/advisory' | '/research' | '/speaking' | '/recommendations' | '/contact', string>;
   home: string; touch: string; menuCta: string; openMenu: string; closeMenu: string; menu: string;
   brand: string; cred: [string, string, string]; loc: string;
-  privacy: string; legal: string; enNote?: string;
+  privacy: string; legal: string;
+  /** WP13: accessible names of the navigation regions */
+  aria: { main: string; mobile: string; footer: string; legal: string };
+  /** WP13: marker for links whose destination exists only in English */
+  enOnly: string;
   /** WP8: label of the language chooser (header and footer) */
   chooseLang: string;
 };
@@ -27,7 +31,7 @@ export const chrome: Record<Lang, Chrome> = {
     brand: 'Executive advisory for founders and CEOs. Based in Barcelona.',
     cred: ['Serial entrepreneur and CEO', 'More than 100 founders, managing directors and C-suite leaders guided', 'Research collaborator with IESE and IE Business School'],
     loc: 'In person in Barcelona, Madrid, Munich and Brussels, online across the world, in English, Spanish, German and French.',
-    privacy: 'Privacy policy', legal: 'Legal Notice', chooseLang: 'Choose language',
+    privacy: 'Privacy policy', legal: 'Legal Notice', aria: { main: 'Main', mobile: 'Mobile', footer: 'Footer', legal: 'Legal' }, enOnly: '', chooseLang: 'Choose language',
   },
   es: {
     nav: { '/about': 'Sobre mí', '/advisory': 'Asesoramiento', '/research': 'Investigación', '/speaking': 'Conferencias', '/recommendations': 'Recomendaciones', '/contact': 'Contacto' },
@@ -35,7 +39,7 @@ export const chrome: Record<Lang, Chrome> = {
     brand: 'Asesoramiento independiente para fundadores y CEOs. Desde Barcelona.',
     cred: ['Emprendedor en serie y CEO', 'Más de 100 fundadores, directores generales y altos directivos acompañados', 'Colaborador de investigación de IESE e IE Business School'],
     loc: 'En persona en Barcelona, Madrid, Múnich y Bruselas y online en todo el mundo, en español, inglés, alemán y francés.',
-    privacy: 'Política de privacidad', legal: 'Aviso legal', enNote: 'Las demás páginas de la web están en inglés.', chooseLang: 'Elegir idioma',
+    privacy: 'Política de privacidad', legal: 'Aviso legal', aria: { main: 'Principal', mobile: 'Menú móvil', footer: 'Pie de página', legal: 'Información legal' }, enOnly: '(en inglés)', chooseLang: 'Elegir idioma',
   },
   de: {
     nav: { '/about': 'Über mich', '/advisory': 'Beratung', '/research': 'Forschung', '/speaking': 'Vorträge', '/recommendations': 'Empfehlungen', '/contact': 'Kontakt' },
@@ -43,7 +47,7 @@ export const chrome: Record<Lang, Chrome> = {
     brand: 'Unabhängiger Sparringspartner für Gründer, Geschäftsführer und CEOs.',
     cred: ['Seit zwanzig Jahren Unternehmer und CEO', 'Über 100 begleitete Gründer und Führungskräfte', 'Forschungspartner von IESE und IE Business School'],
     loc: 'Persönlich in Barcelona, Madrid, München und Brüssel, online weltweit. Beratung auf Deutsch, Englisch, Spanisch und Französisch.',
-    privacy: 'Datenschutzerklärung', legal: 'Impressum', enNote: 'Die übrigen Seiten der Website sind auf Englisch.', chooseLang: 'Sprache auswählen',
+    privacy: 'Datenschutzerklärung', legal: 'Impressum', aria: { main: 'Hauptnavigation', mobile: 'Mobile Navigation', footer: 'Fußzeile', legal: 'Rechtliches' }, enOnly: '(auf Englisch)', chooseLang: 'Sprache auswählen',
   },
   fr: {
     nav: { '/about': 'À propos', '/advisory': 'Conseil', '/research': 'Recherche', '/speaking': 'Conférences', '/recommendations': 'Recommandations', '/contact': 'Contact' },
@@ -51,6 +55,6 @@ export const chrome: Record<Lang, Chrome> = {
     brand: 'Conseil indépendant auprès des fondateurs et dirigeants d’entreprise. Basé à Barcelone.',
     cred: ['Entrepreneur et CEO depuis vingt ans', 'Plus de 100 fondateurs et dirigeants accompagnés', 'Collaborateur de recherche de l’IESE et de l’IE Business School'],
     loc: 'Rendez-vous à Barcelone, Madrid, Munich et Bruxelles, et à distance partout dans le monde, en français, anglais, espagnol et allemand.',
-    privacy: 'Politique de confidentialité', legal: 'Mentions légales', enNote: 'Les autres pages du site sont en anglais.', chooseLang: 'Choisir la langue',
+    privacy: 'Politique de confidentialité', legal: 'Mentions légales', aria: { main: 'Navigation principale', mobile: 'Navigation mobile', footer: 'Pied de page', legal: 'Informations légales' }, enOnly: '(en anglais)', chooseLang: 'Choisir la langue',
   },
 };

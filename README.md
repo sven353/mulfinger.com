@@ -2,7 +2,72 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (9 December 2026, WP11 professional journey, speaking photography and multilingual consistency, awaiting owner approval)
+## Final status (9 December 2026, WP13 final quality assurance, awaiting owner approval)
+
+The redesign and repositioning is complete. WP11 is live as 3f0f2b3 (production build.txt checked on 9 Dec 2026); no WP12 package exists in the repository, so WP11 is the latest integrated release. WP13 is a quality pass only: no new pages, dependencies or design changes. After WP13 is uploaded and verified, the project is closed; future changes are limited to business developments, publications, appointments, speaking engagements and maintenance.
+
+### Architecture
+
+Astro (static), Tailwind CSS v4, self-hosted fonts, Netlify (build `npm run build`, publish `dist`, settings in `netlify.toml`). Shared templates: `AboutPage`, `AdvisoryPage`, `ResearchPage`, `SpeakingPage`, `LangHome` (language homepages), `Paths` (four ways to work together). Words live in `src/data/` (one file per page group, four languages each); facts and external links in `src/data/site.ts`. The stylesheet is inlined into every page (WP13).
+
+### Public routes and language equivalents
+
+| Page | English | Spanish | German | French |
+|---|---|---|---|---|
+| Home | / | /es/ | /de/ | /fr/ |
+| About | /about/ | /es/sobre-mi/ | /de/ueber-mich/ | /fr/a-propos/ |
+| Advisory | /advisory/ | /es/advisory/ | /de/advisory/ | /fr/advisory/ |
+| Research | /research/ | /es/investigacion/ | /de/forschung/ | /fr/recherche/ |
+| Speaking | /speaking/ | /es/conferencias/ | /de/vortraege/ | /fr/conferences/ |
+
+English only: /recommendations/, /contact/ (full form). /privacy/ and /legal/ are English and Spanish on one page (noindex, follow). /thanks/ is noindex. 404 and 410 are templates. Each group of four is reciprocal in hreflang (x-default English) and in the sitemap.
+
+### Brand ecosystem
+
+- mulfinger.com: personal authority, 1:1 advisory, background, research and speaking.
+- www.kuma.partners: executive teams, leadership alignment, offsites (/offsite/) and The Round (/round/); linked from the ways to work together, About timeline, Advisory and Speaking.
+- neurodisruptors.com (language versions /es/, /de/, /fr/): cognitive diversity, neurodivergent leadership and The Non-Linear Operating System; linked from Research, About, Advisory and Speaking.
+- myspikyprofile.com (English only): self-reflection tool, never described as diagnostic.
+External links open in a new tab with rel="noopener noreferrer".
+
+### SEO and GEO configuration
+
+Self-referencing canonicals on the apex host, reciprocal hreflang, sitemap with alternates (`astro.config.mjs`), one Person entity `https://mulfinger.com/#sven-mulfinger` (sameAs LinkedIn only) with ProfilePage on the four About pages and WebPage elsewhere, Book and the Kuma and Neurodisruptors IDs those sites publish. No BreadcrumbList, because no visible breadcrumbs exist. `robots.txt` allows search and AI crawlers (owner decision of 7 Dec 2026, unchanged). `llms.txt` and `llms-full.txt` list all page groups in four languages.
+
+### Test commands
+
+`npm run check` builds and runs `scripts/verify.mjs` (266 checks). Responsive, accessibility and Lighthouse runs for WP13 used Playwright Chromium and Lighthouse 12 from a scratch folder; they are not part of the repository.
+
+### Deployment and rollback
+
+Upload the ZIP contents to the repository root on main with the GitHub web interface and commit. Netlify builds and publishes; the IndexNow workflow submits changed URLs after build.txt shows the new commit. Rollback: revert the commit, or redeploy the previous deploy in Netlify.
+
+### Outstanding owner confirmations
+
+- Vistage start year (shown as 2023 to 2026).
+- Founding dates of Neurodisruptors and My Spiky Profile (shown as "since 2023", the start of the direction, not a launch date).
+- "More than 50": field research participants (homepage, llms-full.txt, Book structured data), not leaders advised.
+- "More than 250 employees across five countries": not used; add it only with confirmed company and period.
+- Technology commercialisation: not stated anywhere on the site; add only if you want it claimed and can name where it applies.
+- Publication permission for recognisable people in the event photographs and for the published testimonials.
+- The Spanish, German and French About text and homepage offering texts drafted in WP11.
+
+### Maintenance schedule
+
+- Monthly: check Search Console and Bing Webmaster Tools for errors; run `npm run check` before any upload.
+- Quarterly: test the contact forms in each language; check external links (Kuma, Neurodisruptors, My Spiky Profile, Amazon) and the facts in `src/data/site.ts`.
+- When something changes (appointment, publication, speaking engagement): update the data file, `llms.txt` and `llms-full.txt` together.
+
+### WP13 changes
+
+- Language availability: the language homepages' "more" heading is now "Explora la web." / "Weitere Informationen." / "En savoir plus."; English-only destinations there are marked; the footer note claiming the rest of the site is English is removed; the Spanish privacy links go to the Spanish section of the policy; form success links point to the Research page in each language.
+- Accessibility: navigation regions are named in the page language; the Kuma link on the language homepages has a localized new-tab note.
+- Mobile: the three figures on the language homepages stack below 640 px (German labels overflowed at 320 to 600 px); headings break long words only when they cannot fit, with hyphens for German; the data protection summary under the short contact form stacks below 640 px (German compound words pushed it 10 px past a 320 px screen when opened).
+- Performance: stylesheet inlined, removing the render-blocking stylesheet request (lab figures vary by page within simulation noise; see the WP13 report); About photograph sizes corrected so desktop gets the sharper source.
+- Structured data: knowsAbout extended with topics stated on the Research and Speaking pages.
+- Redirect: /about-me goes straight to /about/ (one hop).
+
+## Earlier stage (9 December 2026, WP11 professional journey, speaking photography and multilingual consistency, live in 3f0f2b3)
 
 WP9 + WP10 is live as 6516547. WP11 follows the WP11 brief (9 Dec 2026). Baseline: main 6516547. No commit, push or deploy.
 
@@ -374,7 +439,7 @@ Status on 2026-10-24: build clean, 177/177 checks passed. No horizontal overflow
 
 ## Deployment pipeline
 
-GitHub repo `sven353/mulfinger-com`, branch `main`. Netlify builds every push to `main` (`npm run build`, publish `dist`, settings from `netlify.toml`).
+GitHub repo `sven353/mulfinger.com`, branch `main`. Netlify builds every push to `main` (`npm run build`, publish `dist`, settings from `netlify.toml`).
 
 Command line:
 
@@ -463,6 +528,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-09 (v87, WP13, pending approval): final quality assurance: language availability wording, localized navigation names, mobile figures, inlined stylesheet, About image sizes, knowsAbout, /about-me redirect.
 - 2026-12-09 (v86, WP11, pending approval): About in four languages with the extended timeline (Vistage, Kuma Partners, Neurodisruptors and My Spiky Profile, EIC) and the leadership offsite photograph; four ways to work together with photographs on all homepages; Speaking photographs (Keynote 2026, Vistage session, IESE classroom); Spanish Research title.
 - 2026-12-09 (v85, WP9 + WP10, pending approval): Research section 06 on practical AI and human judgement, new hero and metadata; Speaking page in four languages; Speaking in all navigation; fourth offering on the homepages and Advisory pages; desktop navigation from 1024 px.
 - 2026-12-09 (v84, WP9, pending approval): Research page in English, Spanish, German and French (/research/, /es/investigacion/, /de/forschung/, /fr/recherche/); navigation Research links to it; one contextual homepage link per language; sitemap alternates and llms files updated.

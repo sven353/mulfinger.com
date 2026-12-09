@@ -19,6 +19,9 @@ function researchAlternates(item) {
 export default defineConfig({
   site: 'https://mulfinger.com',
   output: 'static',
+  // WP13: the stylesheet (about 10 kB compressed) is inlined into each page, so the first paint does not wait for
+  // a separate render-blocking request on mobile networks.
+  build: { inlineStylesheets: 'always' },
   trailingSlash: 'ignore',
   // No lastmod: a build-time date on every URL is not a real modification date (WP1B). Add per-URL dates only
   // when a reliable substantive change date exists.

@@ -17,6 +17,8 @@ const { compact = false, lang = 'en', text } = Astro.props;
 const t: FormText = { ...formText[compact ? lang : 'en'], ...(compact ? text : undefined) };
 const fill = (x: string) => x.replace('{owner}', L.owner).replace('{email}', L.email);
 const formName = compact ? 'first-conversation' : 'executive-diagnostic';
+// WP13: the privacy policy has a Spanish section; the Spanish forms link to it directly.
+const privacyHref = compact && lang === 'es' ? '/privacy#es' : '/privacy';
 const id = (k: string) => (compact ? `fc-${k}` : k);
 const field = compact
   ? 'peer w-full bg-white text-[#23262a] px-4 py-3.5 text-base outline-none placeholder:text-[#5e6266] focus:outline-2 focus:outline-offset-2 focus:outline-white aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-[#ffb4a6]'
@@ -76,16 +78,16 @@ const btn = compact ? 'bg-white text-[#24282b] hover:bg-[#eae5dc] font-medium' :
     <!-- First-layer data protection information (GDPR Art. 13, AEPD layered model) -->
     <details class="hair-all bg-mist text-[0.8125rem] lg:text-xs text-steel">
       <summary class="cursor-pointer px-4 py-3 text-[0.8125rem] lg:text-xs font-medium text-steel">{t.dp}</summary>
-      <dl class="grid grid-cols-[7rem_1fr] gap-x-4 gap-y-2 px-4 pb-4 leading-relaxed">
-        {t.dpRows.map(([k, v]) => <><dt class="font-medium text-ink">{k}</dt><dd>{fill(v)}</dd></>)}
-        <dt class="font-medium text-ink">{t.dpMoreLabel}</dt><dd>{t.dpMorePre}<a href="/privacy" class="link-u hover:text-ink">{t.dpMoreLink}</a>{t.dpMorePost}</dd>
+      <dl class="grid grid-cols-1 sm:grid-cols-[7rem_minmax(0,1fr)] gap-x-4 gap-y-2 max-sm:gap-y-0 px-4 pb-4 leading-relaxed">
+        {t.dpRows.map(([k, v]) => <><dt class="font-medium text-ink">{k}</dt><dd class="break-words max-sm:mb-3">{fill(v)}</dd></>)}
+        <dt class="font-medium text-ink">{t.dpMoreLabel}</dt><dd class="break-words">{t.dpMorePre}<a href={privacyHref} class="link-u hover:text-ink">{t.dpMoreLink}</a>{t.dpMorePost}</dd>
       </dl>
     </details>
 
     <div>
       <label class="flex items-start gap-3 text-sm text-steel leading-relaxed cursor-pointer">
         <input id={id("privacy_consent")} name="privacy_consent" type="checkbox" value="accepted" required aria-describedby={id("privacy_consent-error")} class="mt-0.5 size-4 shrink-0 accent-[var(--color-ink)] aria-[invalid=true]:outline aria-[invalid=true]:outline-red-700" />
-        <span>{t.consentPre}<a href="/privacy" class="link-u text-ink">{t.consentLink}</a>{t.consentPost} <span aria-hidden="true">*</span><span class="sr-only"> {t.req}</span></span>
+        <span>{t.consentPre}<a href={privacyHref} class="link-u text-ink">{t.consentLink}</a>{t.consentPost} <span aria-hidden="true">*</span><span class="sr-only"> {t.req}</span></span>
       </label>
       <p id={id("privacy_consent-error")} class={err} data-error>{t.consentErr}</p>
     </div>

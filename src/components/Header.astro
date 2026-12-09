@@ -30,7 +30,7 @@ const isActive = (href: string) => path === hrefOf(href).replace(/\/$/, '');
     <div class="flex h-[4.25rem] items-center justify-between gap-6 hair-b ">
       <a href={homeHref} class="font-display font-semibold text-[1.125rem] tracking-[-0.01em] text-ink" aria-label={`Sven Mulfinger, ${c.home}`}>Sven Mulfinger</a>
 
-      <nav aria-label="Main" class="hidden min-[1024px]:flex items-center gap-7 text-[0.875rem] ml-auto">
+      <nav aria-label={c.aria.main} class="hidden min-[1024px]:flex items-center gap-7 text-[0.875rem] ml-auto">
         {nav.filter((i) => i.href !== '/contact').map((item) => (
           <a
             href={hrefOf(item.href)}
@@ -74,7 +74,7 @@ const isActive = (href: string) => path === hrefOf(href).replace(/\/$/, '');
         </button>
       </div>
     </div>
-    <nav aria-label="Mobile" class="container-x flex flex-col">
+    <nav aria-label={c.aria.mobile} class="container-x flex flex-col">
       <a href={homeHref} data-close class="py-4 hair-b font-display font-medium tracking-[-0.02em] text-[2rem]">{c.home}</a>
       {nav.map((item) => (
         <a href={item.href === '/contact' ? contactHref : hrefOf(item.href)} {...(item.href === '/contact' ? {} : attrs(item.href))} data-close class="py-4 hair-b font-display font-medium tracking-[-0.02em] text-[2rem]">{c.nav[item.href as keyof typeof c.nav]}</a>

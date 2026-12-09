@@ -90,7 +90,7 @@
 # before switching DNS (check HubSpot's sitemap and Search Console).
 [[redirects]]
   from = "/about-me"
-  to = "/about"
+  to = "/about/"
   status = 301
 
 [[redirects]]
