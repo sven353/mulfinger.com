@@ -12,7 +12,7 @@ export const langs: Record<Lang, { tag: string; og: string; path: string; name: 
 // Header and footer text per language (v67). On the language pages, the menu links still lead to the
 // English pages; the footer says so plainly, and the logo and contact links stay on the language page.
 export type Chrome = {
-  nav: Record<'/about' | '/advisory' | '/research' | '/recommendations' | '/contact', string>;
+  nav: Record<'/about' | '/advisory' | '/research' | '/speaking' | '/recommendations' | '/contact', string>;
   home: string; touch: string; menuCta: string; openMenu: string; closeMenu: string; menu: string;
   brand: string; cred: [string, string, string]; loc: string;
   privacy: string; legal: string; enNote?: string;
@@ -22,7 +22,7 @@ export type Chrome = {
 
 export const chrome: Record<Lang, Chrome> = {
   en: {
-    nav: { '/about': 'About', '/advisory': 'Advisory', '/research': 'Research', '/recommendations': 'Recommendations', '/contact': 'Contact' },
+    nav: { '/about': 'About', '/advisory': 'Advisory', '/research': 'Research', '/speaking': 'Speaking', '/recommendations': 'Recommendations', '/contact': 'Contact' },
     home: 'Home', touch: 'Get in touch', menuCta: 'Start a confidential conversation', openMenu: 'Open menu', closeMenu: 'Close menu', menu: 'Menu',
     brand: 'Executive advisory for founders and CEOs. Based in Barcelona.',
     cred: ['Serial entrepreneur and CEO', 'More than 100 founders, managing directors and C-suite leaders guided', 'Research collaborator with IESE and IE Business School'],
@@ -30,7 +30,7 @@ export const chrome: Record<Lang, Chrome> = {
     privacy: 'Privacy policy', legal: 'Legal Notice', chooseLang: 'Choose language',
   },
   es: {
-    nav: { '/about': 'Sobre mí', '/advisory': 'Asesoramiento', '/research': 'Investigación', '/recommendations': 'Recomendaciones', '/contact': 'Contacto' },
+    nav: { '/about': 'Sobre mí', '/advisory': 'Asesoramiento', '/research': 'Investigación', '/speaking': 'Conferencias', '/recommendations': 'Recomendaciones', '/contact': 'Contacto' },
     home: 'Inicio', touch: 'Contacto', menuCta: 'Hablemos en confianza', openMenu: 'Abrir el menú', closeMenu: 'Cerrar menú', menu: 'Menú',
     brand: 'Asesoramiento independiente para fundadores y CEOs. Desde Barcelona.',
     cred: ['Emprendedor en serie y CEO', 'Más de 100 fundadores, directores generales y altos directivos acompañados', 'Colaborador de investigación de IESE e IE Business School'],
@@ -38,7 +38,7 @@ export const chrome: Record<Lang, Chrome> = {
     privacy: 'Política de privacidad', legal: 'Aviso legal', enNote: 'Las demás páginas de la web están en inglés.', chooseLang: 'Elegir idioma',
   },
   de: {
-    nav: { '/about': 'Über mich', '/advisory': 'Beratung', '/research': 'Forschung', '/recommendations': 'Empfehlungen', '/contact': 'Kontakt' },
+    nav: { '/about': 'Über mich', '/advisory': 'Beratung', '/research': 'Forschung', '/speaking': 'Vorträge', '/recommendations': 'Empfehlungen', '/contact': 'Kontakt' },
     home: 'Startseite', touch: 'Kontakt', menuCta: 'Ein vertrauliches Gespräch beginnen', openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', menu: 'Menü',
     brand: 'Unabhängiger Sparringspartner für Gründer, Geschäftsführer und CEOs.',
     cred: ['Seit zwanzig Jahren Unternehmer und CEO', 'Über 100 begleitete Gründer und Führungskräfte', 'Forschungspartner von IESE und IE Business School'],
@@ -46,7 +46,7 @@ export const chrome: Record<Lang, Chrome> = {
     privacy: 'Datenschutzerklärung', legal: 'Impressum', enNote: 'Die übrigen Seiten der Website sind auf Englisch.', chooseLang: 'Sprache auswählen',
   },
   fr: {
-    nav: { '/about': 'À propos', '/advisory': 'Conseil', '/research': 'Recherche', '/recommendations': 'Recommandations', '/contact': 'Contact' },
+    nav: { '/about': 'À propos', '/advisory': 'Conseil', '/research': 'Recherche', '/speaking': 'Conférences', '/recommendations': 'Recommandations', '/contact': 'Contact' },
     home: 'Accueil', touch: 'Contact', menuCta: 'Engager un échange confidentiel', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', menu: 'Menu',
     brand: 'Conseil indépendant auprès des fondateurs et dirigeants d’entreprise. Basé à Barcelone.',
     cred: ['Entrepreneur et CEO depuis vingt ans', 'Plus de 100 fondateurs et dirigeants accompagnés', 'Collaborateur de recherche de l’IESE et de l’IE Business School'],

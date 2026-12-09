@@ -62,8 +62,8 @@ export const badges = [
 // site's own canonical tag and redirect files were read; "live" means the URL was requested over HTTP.
 // Update the date and method whenever a link is checked again (see DISCOVERABILITY.md, External links).
 export const linkChecks: Record<keyof typeof site.links, { checked: string; method: 'repository' | 'live' | 'owner'; note: string }> = {
-  kuma: { checked: '2026-12-07', method: 'repository', note: 'Netlify primary domain www.kuma.partners (sven353/kumapartners); apex redirects to www. Live check pending.' },
-  round: { checked: '2026-12-07', method: 'repository', note: 'Canonical tag of round/index.html in sven353/kumapartners. theround.kuma.partners 301s here (sven353/theround _redirects). Live check pending.' },
+  kuma: { checked: '2026-12-09', method: 'live', note: 'Loaded in a browser: 200. Netlify primary domain www.kuma.partners (sven353/kumapartners); apex redirects to www.' },
+  round: { checked: '2026-12-09', method: 'live', note: 'Loaded in a browser: 200, self-referencing canonical https://www.kuma.partners/round/. theround.kuma.partners 301s here (sven353/theround _redirects).' },
   offsite: { checked: '2026-12-08', method: 'live', note: 'Loaded in a browser: 200, self-referencing canonical https://www.kuma.partners/offsite/. Source: offsite-v2.html served at /offsite/ (sven353/kumapartners); offsite.kuma.partners 301s here.' },
   neurodisruptors: { checked: '2026-12-08', method: 'live', note: 'Loaded in a browser: 200, self-referencing canonical https://neurodisruptors.com/.' },
   myspikyprofile: { checked: '2026-12-08', method: 'live', note: 'Loaded in a browser: 200, self-referencing canonical https://myspikyprofile.com/, robots index, follow.' },
@@ -74,5 +74,6 @@ export const nav = [
   { href: '/about', label: 'About' },
   { href: '/advisory', label: 'Advisory' },
   { href: '/research', label: 'Research' },
+  { href: '/speaking', label: 'Speaking' },
   { href: '/contact', label: 'Contact' },
 ];

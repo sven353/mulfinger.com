@@ -129,6 +129,10 @@ The book, written in research collaboration with Prof. Dr. Thomas Klueter (IESE 
 
 Sven's recent research focuses on cognitive preferences, within and beyond the neurodivergent spectrum, and how they shape the way people lead.
 
+Speaking: keynotes, interactive workshops and executive education on AI and human judgement, culture and organisational behaviour, negotiation tactics, leadership development, and neurodivergence and cognitive diversity, in English, Spanish, German and French: https://mulfinger.com/speaking/ (Spanish https://mulfinger.com/es/conferencias/, German https://mulfinger.com/de/vortraege/, French https://mulfinger.com/fr/conferences/). The topics are descriptive, not branded programmes.
+
+Practical AI use: AI is part of his professional practice with CEOs (exploring strategic alternatives, challenging assumptions, strategy to execution) and in research and digital product development, including Neurodisruptors and My Spiky Profile. His questions about AI's effects on individuals, teams and organisations are open research questions, not results of a completed study.
+
 Research page: https://mulfinger.com/research/ (Spanish https://mulfinger.com/es/investigacion/, German https://mulfinger.com/de/forschung/, French https://mulfinger.com/fr/recherche/).
 
 From research to practice:

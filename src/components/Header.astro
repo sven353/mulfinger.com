@@ -2,7 +2,8 @@
 import { nav, site } from '../data/site';
 import { chrome, langs, type Lang } from '../data/i18n';
 import { researchPaths } from '../data/researchPages';
-// WP8: 68px bar, desktop navigation from 900px (translated labels need the room), and a language chooser in the
+import { speakingPaths } from '../data/speakingPages';
+// WP8: 68px bar; desktop navigation from 1024px since WP10 added Speaking (900px before; translated labels need the room), and a language chooser in the
 // bar on every width. switcher: the equivalent page per language; otherwise the language homepages.
 interface Props { lang?: Lang; switcher?: Record<Lang, string> }
 const { lang = 'en', switcher } = Astro.props;
@@ -10,13 +11,14 @@ const langHref = (l: Lang) => (switcher ? switcher[l] : langs[l].path);
 const c = chrome[lang];
 // On a language page the logo and the contact links stay on that page; the other links lead to English pages.
 const homeHref = langs[lang].path;
-// WP9: the Research pages carry no form, so their contact links lead to the form on the language homepage.
-const onResearch = Object.values(researchPaths).includes(Astro.url.pathname.replace(/\/?$/, '/'));
+// WP9, WP10: the Research and Speaking pages carry no form, so their contact links lead to the form on the language homepage.
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const onResearch = [...Object.values(researchPaths), ...Object.values(speakingPaths)].includes(here);
 const contactHref = lang === 'en' ? '/contact' : onResearch ? `${langs[lang].path}#contact` : '#contact';
 const en = lang === 'en' ? {} : { hreflang: 'en' };
 // On a language page the Advisory link leads to that language's Advisory page (WP6); the other links stay English.
 // WP9: Research leads to the Research page in the page language (/research/ in English).
-const local = (href: string) => (href === '/research' ? researchPaths[lang] : lang !== 'en' && href === '/advisory' ? `${langs[lang].path}advisory/` : null);
+const local = (href: string) => (href === '/research' ? researchPaths[lang] : href === '/speaking' ? speakingPaths[lang] : lang !== 'en' && href === '/advisory' ? `${langs[lang].path}advisory/` : null);
 const hrefOf = (href: string) => local(href) ?? href;
 const attrs = (href: string) => (local(href) ? {} : en);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -27,7 +29,7 @@ const isActive = (href: string) => path === hrefOf(href).replace(/\/$/, '');
     <div class="flex h-[4.25rem] items-center justify-between gap-6 hair-b ">
       <a href={homeHref} class="font-display font-semibold text-[1.125rem] tracking-[-0.01em] text-ink" aria-label={`Sven Mulfinger, ${c.home}`}>Sven Mulfinger</a>
 
-      <nav aria-label="Main" class="hidden min-[900px]:flex items-center gap-7 text-[0.875rem] ml-auto">
+      <nav aria-label="Main" class="hidden min-[1024px]:flex items-center gap-7 text-[0.875rem] ml-auto">
         {nav.filter((i) => i.href !== '/contact').map((item) => (
           <a
             href={hrefOf(item.href)}
@@ -41,7 +43,7 @@ const isActive = (href: string) => path === hrefOf(href).replace(/\/$/, '');
       </nav>
 
       <!-- Language chooser: the four languages, leading to the equivalent page where one exists -->
-      <details class="lang-menu relative text-[0.875rem] max-[899.98px]:ml-auto" data-lang-menu>
+      <details class="lang-menu relative text-[0.875rem] max-[1023.98px]:ml-auto" data-lang-menu>
         <summary class="list-none cursor-pointer flex items-center gap-1.5 min-h-11 px-2 -mx-2 text-muted hover:text-ink">
           <span class="sr-only">{c.chooseLang}: </span><span>{lang.toUpperCase()}</span>
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>
@@ -53,7 +55,7 @@ const isActive = (href: string) => path === hrefOf(href).replace(/\/$/, '');
         </ul>
       </details>
 
-      <button id="menu-open" type="button" class="min-[900px]:hidden -mr-3 p-3" aria-controls="mobile-menu" aria-expanded="false" aria-label={c.menu}>
+      <button id="menu-open" type="button" class="min-[1024px]:hidden -mr-3 p-3" aria-controls="mobile-menu" aria-expanded="false" aria-label={c.menu}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
       </button>
     </div>
@@ -61,7 +63,7 @@ const isActive = (href: string) => path === hrefOf(href).replace(/\/$/, '');
 </header>
 
 <!-- Mobile menu: a paper page of its own, set like a contents list -->
-<div id="mobile-menu" class="min-[900px]:hidden fixed inset-0 z-50 hidden overflow-x-hidden overscroll-contain" role="dialog" aria-modal="true" aria-label={c.menu}>
+<div id="mobile-menu" class="min-[1024px]:hidden fixed inset-0 z-50 hidden overflow-x-hidden overscroll-contain" role="dialog" aria-modal="true" aria-label={c.menu}>
   <div class="absolute inset-0 bg-paper text-ink flex flex-col overflow-y-auto overflow-x-hidden overscroll-contain">
     <div class="container-x">
       <div class="flex h-[4.25rem] items-center justify-between hair-b ">

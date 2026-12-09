@@ -1,0 +1,57 @@
+---
+// The Speaking page in every language (WP10): /speaking/, /es/conferencias/, /de/vortraege/, /fr/conferences/.
+// Words: src/data/speakingPages.ts. Text-led hero (no event photograph), five topics, three formats, the enquiry.
+// The four pages are equivalents: self-referencing canonicals, reciprocal hreflang, x-default English.
+import Layout from '../layouts/Layout.astro';
+import Chapter from './Chapter.astro';
+import { site } from '../data/site';
+import { speaking, speakingPaths } from '../data/speakingPages';
+import { researchPaths } from '../data/researchPages';
+import { chrome, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = speaking[lang];
+---
+<Layout lang={lang} alternates={speakingPaths} title={c.title} description={c.description} imageAlt={c.ogAlt}>
+  <section aria-labelledby="speaking-heading">
+    <div class="container-x pt-12 lg:pt-24 pb-10 lg:pb-16 lg:grid lg:grid-cols-12 lg:gap-x-8">
+      <div class="lg:col-span-2 lg:pt-4"><p class="secnum">{c.kicker}</p></div>
+      <div class="mt-6 lg:mt-0 lg:col-span-8">
+        <h1 id="speaking-heading" class="rise rise-2 display type-h1 text-ink max-w-[18ch]">{c.h1}</h1>
+        <p class="rise rise-3 mt-7 reading text-ink! max-w-[42rem]">{c.lead}</p>
+        <p class="rise rise-3 mt-5 label">{c.languages}</p>
+      </div>
+    </div>
+  </section>
+
+  <Chapter id="topics" num="01" note={c.topicsLabel}>
+    <h2 id="topics-heading" class="sr-only">{c.topicsLabel}</h2>
+    <ol class="hair-t max-w-[42rem]">
+      {c.topics.map((t, i) => (
+        <li class="settle py-6 hair-b">
+          <h3 class="type-h3 text-ink">{t.t}</h3>
+          <p class="mt-2 reading">{t.b}</p>
+          {i === 0 && <p class="mt-3 text-[0.9375rem]"><a href={researchPaths[lang]} class="link">{chrome[lang].nav['/research']} <span aria-hidden="true">→</span></a></p>}
+        </li>
+      ))}
+    </ol>
+  </Chapter>
+
+  <Chapter id="formats" num="02" tone="sand" note={c.formatsLabel} wide>
+    <h2 id="formats-heading" class="sr-only">{c.formatsLabel}</h2>
+    <div class="grid lg:grid-cols-3 gap-y-8 lg:gap-x-8">
+      {c.formats.map((f) => (
+        <article class="settle pt-5 hair-t hair-strong">
+          <h3 class="type-h3 text-ink">{f.t}</h3>
+          <p class="mt-3 reading">{f.b}</p>
+        </article>
+      ))}
+    </div>
+  </Chapter>
+
+  <Chapter id="enquiries" num="03" note={c.nextLabel} rule={false}>
+    <h2 id="enquiries-heading" class="sr-only">{c.nextLabel}</h2>
+    <p><a href={c.contactHref} class="btn">{c.cta} <span aria-hidden="true">→</span></a></p>
+    <p class="mt-8 reading max-w-[42rem]">{c.kuma[0]}<a href={site.links.kuma} target="_blank" rel="noopener noreferrer" class="link">Kuma Partners<span class="sr-only">{c.newTab}</span></a>{c.kuma[1]}</p>
+  </Chapter>
+</Layout>

@@ -2,7 +2,36 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (9 December 2026, WP9 Research page in four languages, awaiting owner approval)
+## Project stage (9 December 2026, WP9 + WP10 Research AI section and Speaking in four languages, awaiting owner approval)
+
+WP9 is live as 55448d8 (production build.txt checked on 9 Dec 2026). This release applies the consolidated WP9 + WP10 brief (WP9-WP10-complete-Claude-implementation.pdf): practical AI on the Research page, a new Speaking page and a fourth way to work together. Baseline: main 55448d8.
+
+### WP9 + WP10 what changed
+
+- Research (four languages): new hero introduction, titles and descriptions; section 06 rebuilt as "Artificial intelligence / Human judgement": practical use from strategy to execution, three ruled columns (individual, team, organisation; stacked on phones), the open-question statement ("questions I explore, not conclusions from a completed study") and a link to Speaking. Sections 01 to 05 and 07 unchanged.
+- Speaking (new): /speaking/, /es/conferencias/, /de/vortraege/, /fr/conferences/. One template (src/components/SpeakingPage.astro) and one words file (src/data/speakingPages.ts). Text-led hero with the language line (English, Spanish, German and French, confirmed by Sven on 9 Dec 2026), five topics (the AI topic links to Research), three formats, the enquiry button to the contact route (/contact/ in English, the form on /es/, /de/ and /fr/) and the Kuma Partners line. No photographs: the supplied references show a Round session and an offsite, so they are not used as speaking evidence.
+- Navigation: About, Advisory, Research, Speaking, Kuma Partners and the contact link, in header, mobile menu and footer in every language, each leading to the page in that language. The desktop navigation now starts at 1024 px (was 900 px), because the Spanish labels wrapped at 900 px; below that the existing menu is used.
+- Homepage: the three approved offerings keep their texts, photographs and the heading; they now sit in a 2 x 2 grid from 640 px with the fourth, "Keynotes & workshops". The fourth has no photograph (none approved); on tablet and desktop a stone panel lists the five topics, on phones it is text only. The language homepages get the same fourth offering as a block at the end of their "how I work" chapter.
+- Advisory (four languages): "Keynotes & workshops" added inside the existing "other ways to work together" block, before the research block.
+- SEO: localized titles, descriptions, og tags, self-canonicals, reciprocal hreflang with x-default English and sitemap alternates for the Speaking group; WebPage about the existing Person; no Event or rating markup. llms.txt and llms-full.txt list Speaking and describe practical AI use as practice, not as research results. Live checks of www.kuma.partners and www.kuma.partners/round/ recorded in site.ts.
+
+### WP9 + WP10 open points
+
+- The homepage heading and intro still say "Three ways to work together" and "The other two", as the brief asks to keep them, now above four blocks. Suggest "Ways to work together." or similar if Sven agrees.
+- The Spanish Research title is 61 characters as supplied; the snippet check allows it as an exception.
+- Section 06 is split into label "Artificial intelligence" and heading "Human judgement." (localized), following the "06 / Label, Heading" pattern of the other sections.
+- From WP9 still open: the "more than 50" fieldwork figure on the homepage, in llms-full.txt and in the Book structured data.
+
+### WP9 + WP10 change register
+
+New: src/components/SpeakingPage.astro, src/data/speakingPages.ts, src/pages/speaking.astro, src/pages/es/conferencias.astro, src/pages/de/vortraege.astro, src/pages/fr/conferences.astro.
+Changed: src/data/researchPages.ts and src/components/ResearchPage.astro (hero, section 06, metadata), src/components/Paths.astro (2 x 2 grid and fourth offering), src/components/LangHome.astro and src/components/AdvisoryPage.astro (fourth offering), src/components/Header.astro and Footer.astro (Speaking, 1024 px breakpoint, contact links on Speaking pages), src/data/i18n.ts and src/data/site.ts (navigation, live link checks), astro.config.mjs (sitemap alternates for both groups), public/llms.txt, src/pages/llms-full.txt.ts, scripts/verify.mjs (five WP10 checks, three widened), README.md.
+
+Results: 258/258 checks. Compared with a build of 55448d8, the other pages differ only in the shared header, menu and footer. 18 affected routes tested at 320, 390, 768, 1024 and 1440 px (90 runs): no horizontal scroll, no console errors, no broken images, zero axe findings (WCAG 2.2 AA); layout shift under 0.03; keyboard reaches every control; language switching keeps the reader on the same page; contact buttons land on an existing form.
+
+Rollback: revert the WP9-WP10 commit to return to 55448d8.
+
+## Earlier stage (9 December 2026, WP9 Research page in four languages, live in 55448d8)
 
 WP8 is complete and live: the first package as 34a7d17 and the final corrections as 9f7b374 (production build.txt checked on 9 Dec 2026). WP9 adds a dedicated Research page from WP9-research-mulfinger-implementation.pdf. Baseline: main 9f7b374.
 
@@ -401,6 +430,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-09 (v85, WP9 + WP10, pending approval): Research section 06 on practical AI and human judgement, new hero and metadata; Speaking page in four languages; Speaking in all navigation; fourth offering on the homepages and Advisory pages; desktop navigation from 1024 px.
 - 2026-12-09 (v84, WP9, pending approval): Research page in English, Spanish, German and French (/research/, /es/investigacion/, /de/forschung/, /fr/recherche/); navigation Research links to it; one contextual homepage link per language; sitemap alternates and llms files updated.
 - 2026-12-09 (v83, WP8, approved with final corrections): Multilingual editorial design system: tokens, type scale, 12-column grid, header language chooser, form and FAQ targets, interface strings in four languages; Spanish in tú throughout, "Hablemos en confianza" as the Spanish CTA; zero axe findings (real underlines, valid definition list, no fading scroll motion). SEO metadata unchanged.
 - 2026-12-08 (v82, WP7B, pending approval): French, German and Spanish Advisory pages aligned with WP7: the Barcelona sunset hero (localised alt text) and the three client voices before the FAQ in the owner’s translations, with a translation note and the LinkedIn recommendations link; Wilhelm Taht removed from the translated Advisory pages and kept on the homepage. 240 checks.

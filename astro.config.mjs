@@ -2,13 +2,16 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// WP9: the Research pages have translated paths, so the i18n option cannot pair them; list the four as alternates.
-const RESEARCH = { 'en-GB': '/research/', 'es-ES': '/es/investigacion/', 'de-DE': '/de/forschung/', 'fr-FR': '/fr/recherche/' };
+// WP9, WP10: the Research and Speaking pages have translated paths, so the i18n option cannot pair them;
+// list each group of four as alternates.
+const GROUPS = [
+  { 'en-GB': '/research/', 'es-ES': '/es/investigacion/', 'de-DE': '/de/forschung/', 'fr-FR': '/fr/recherche/' },
+  { 'en-GB': '/speaking/', 'es-ES': '/es/conferencias/', 'de-DE': '/de/vortraege/', 'fr-FR': '/fr/conferences/' },
+];
 function researchAlternates(item) {
   const path = new URL(item.url).pathname;
-  if (Object.values(RESEARCH).includes(path)) {
-    item.links = Object.entries(RESEARCH).map(([lang, p]) => ({ lang, url: `https://mulfinger.com${p}` }));
-  }
+  const group = GROUPS.find((g) => Object.values(g).includes(path));
+  if (group) item.links = Object.entries(group).map(([lang, p]) => ({ lang, url: `https://mulfinger.com${p}` }));
   return item;
 }
 

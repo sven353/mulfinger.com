@@ -11,10 +11,12 @@ import Voice from './Voice.astro';
 import PhotoHero from './PhotoHero.astro';
 import { segments } from '../data/faq';
 import { advisory, advisoryPaths } from '../data/advisoryPages';
+import { speaking, speakingPaths } from '../data/speakingPages';
 import type { Lang } from '../data/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = advisory[lang];
+const sp = speaking[lang];
 const en = lang === 'en';
 const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
 ---
@@ -112,6 +114,12 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
         <div class="mt-2 lg:mt-0 lg:col-span-8 space-y-2">
           <h2 id="paths-heading" class="sr-only">{c.other.label}</h2>
           {c.other.paras.map((p) => <p class="reading">{segments(p).map((s) => s.href ? <a href={s.href} {...ext}>{s.text}<span class="sr-only">{c.newTab}</span></a> : s.text)}</p>)}
+          <!-- WP10: keynotes and workshops among the alternative engagements -->
+          <div class="pt-8">
+            <h3 class="type-h3 text-ink">{sp.offer.t}</h3>
+            <p class="mt-3 reading">{sp.offer.b}</p>
+            <p class="mt-4 text-[0.9375rem]"><a href={speakingPaths[lang]} class="link">{sp.offer.link}</a></p>
+          </div>
           {c.diversity && (
             <div class="pt-8">
               <h3 class="type-h3 text-ink">{c.diversity.heading}</h3>

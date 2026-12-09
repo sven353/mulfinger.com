@@ -8,12 +8,14 @@ import Voice from './Voice.astro';
 import Invite from './Invite.astro';
 import heroImg from '../assets/images/hero-office.jpg';
 import { langPages } from '../data/langPages';
+import { speaking, speakingPaths } from '../data/speakingPages';
 import { testimonials } from '../data/testimonials';
 import { site } from '../data/site';
 import type { Lang } from '../data/i18n';
 interface Props { lang: Exclude<Lang, 'en'> }
 const { lang } = Astro.props;
 const p = langPages[lang];
+const sp = speaking[lang];
 ---
 <Layout lang={lang} alternates title={p.title} description={p.description} imageAlt={p.ogAlt}>
   <PhotoHero src={heroImg} alt={p.alt} headingId="hero-heading" title={p.h1} body={p.lead} tag={p.tag} pos="object-[72%_center] lg:object-[62%_center]" cta={p.cta} note={p.note} href="#contact" />
@@ -59,6 +61,12 @@ const p = langPages[lang];
     <p class="mt-8 reading max-w-[42rem]">{p.how.sequence}</p>
     <p class="mt-5 reading max-w-[42rem]">{p.how.kuma[0]}<a href={site.links.kuma} target="_blank" rel="noopener noreferrer" class="link">Kuma Partners<span class="sr-only"> (opens in a new tab)</span></a>{p.how.kuma[1]}</p>
     <p class="mt-6 text-[0.9375rem]"><a href={`/${lang}/advisory/`} class="link">{p.how.advisory}</a></p>
+    <!-- WP10: keynotes and workshops, the fourth way to work together -->
+    <div class="mt-10 pt-6 hair-t hair-strong max-w-[42rem]">
+      <h3 class="type-h3 text-ink">{sp.offer.t}</h3>
+      <p class="mt-3 reading">{sp.offer.b}</p>
+      <p class="mt-3 text-[0.9375rem]"><a href={speakingPaths[lang]} class="link">{sp.offer.link}</a></p>
+    </div>
   </Chapter>
 
   <Chapter id="voices" num="04" note={p.voices.note} heading={p.voices.heading} wide>
