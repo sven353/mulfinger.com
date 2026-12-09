@@ -25,7 +25,7 @@ export const formText: Record<Lang, FormText> = {
     req: 'Required field',
     name: 'Name', nameErr: 'Please enter your full name.',
     email: 'Email address', emailErr: 'Please enter a valid email address.',
-    msg: 'What is happening', msgPh: 'What you have tried and what is at stake. A few sentences is enough.', msgErr: 'Please describe it in a sentence or two.',
+    msg: 'What is happening', msgPh: 'What you have tried and what is at stake. A few sentences is enough.', msgErr: 'Please enter a message.',
     dp: 'Basic data protection information',
     dpRows: [
       ['Controller', '{owner}'],
@@ -48,7 +48,7 @@ export const formText: Record<Lang, FormText> = {
     req: 'Campo obligatorio',
     name: 'Nombre', nameErr: 'Indica tu nombre completo.',
     email: 'Correo electrónico', emailErr: 'Introduce una dirección de correo electrónico válida.',
-    msg: 'Qué está pasando', msgPh: 'Qué has intentado y qué está en juego. Bastan unas frases.', msgErr: 'Descríbelo en una o dos frases.',
+    msg: 'Qué está pasando', msgPh: 'Qué has intentado y qué está en juego. Bastan unas frases.', msgErr: 'Escribe un mensaje.',
     dp: 'Información básica sobre protección de datos',
     dpRows: [
       ['Responsable', '{owner}'],
@@ -71,7 +71,7 @@ export const formText: Record<Lang, FormText> = {
     req: 'Pflichtfeld',
     name: 'Name', nameErr: 'Bitte geben Sie Ihren vollständigen Namen ein.',
     email: 'E-Mail-Adresse', emailErr: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-    msg: 'Worum es geht', msgPh: 'Ihre Situation und was Sie bisher versucht haben. Ein paar Sätze genügen.', msgErr: 'Bitte beschreiben Sie es in ein oder zwei Sätzen.',
+    msg: 'Worum es geht', msgPh: 'Ihre Situation und was Sie bisher versucht haben. Ein paar Sätze genügen.', msgErr: 'Bitte geben Sie eine Nachricht ein.',
     dp: 'Grundlegende Informationen zum Datenschutz',
     dpRows: [
       ['Verantwortlicher', '{owner}'],
@@ -94,7 +94,7 @@ export const formText: Record<Lang, FormText> = {
     req: 'Champ obligatoire',
     name: 'Nom', nameErr: 'Veuillez indiquer votre nom complet.',
     email: 'Adresse e-mail', emailErr: 'Veuillez saisir une adresse e-mail valide.',
-    msg: 'Votre situation, en quelques mots', msgPh: 'Ce qui se passe et ce que vous avez déjà essayé. Quelques phrases suffisent.', msgErr: 'Décrivez-le en une ou deux phrases.',
+    msg: 'Votre situation, en quelques mots', msgPh: 'Ce qui se passe et ce que vous avez déjà essayé. Quelques phrases suffisent.', msgErr: 'Veuillez saisir un message.',
     dp: 'Informations de base sur la protection des données',
     dpRows: [
       ['Responsable', '{owner}'],

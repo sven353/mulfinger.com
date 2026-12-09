@@ -2,7 +2,15 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Final status (9 December 2026, WP13 final quality assurance, awaiting owner approval)
+## Hotfix (9 December 2026, contact form submissions, awaiting owner upload)
+
+Root cause: the message field of every contact form (shared `ContactForm.astro`) carried `minlength="20"`. Once a visitor typed a short message such as "Can we talk?" (12 characters) or "¿Podemos hablar?" (16), the browser marked the field too short, `form.js` stopped the submission and showed "Please describe it in a sentence or two." No request was sent, so nothing reached Netlify. The rule dates from the first form (9cd8e52, 15 October 2026) and was carried into the short multilingual form (db8e438, 8 November 2026); it was not introduced by WP8 to WP13. Netlify form detection, the hidden form-name fields, the honeypot and the POST handler were all working.
+
+Fix: the message stays required (whitespace alone is rejected) with no minimum length; empty-message errors are "Please enter a message." / "Escribe un mensaje." / "Bitte geben Sie eine Nachricht ein." / "Veuillez saisir un message."; the no-JavaScript fallback posts to `/thanks/` instead of `/thanks` (avoids a redirect after posting). Name, email, consent, honeypot and the human check are unchanged. `scripts/verify.mjs` gains one check for this.
+
+Forms on the site: `first-conversation` on the four homepages, four About pages and four Advisory pages; `executive-diagnostic` on /contact/. Speaking pages link to these forms.
+
+## Final status (9 December 2026, WP13 final quality assurance, live in ec9e9d1)
 
 The redesign and repositioning is complete. WP11 is live as 3f0f2b3 (production build.txt checked on 9 Dec 2026); no WP12 package exists in the repository, so WP11 is the latest integrated release. WP13 is a quality pass only: no new pages, dependencies or design changes. After WP13 is uploaded and verified, the project is closed; future changes are limited to business developments, publications, appointments, speaking engagements and maintenance.
 
@@ -528,6 +536,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-09 (hotfix, pending upload): contact forms accept short messages in all four languages; localized empty-message errors; no-JS fallback to /thanks/.
 - 2026-12-09 (v87, WP13, pending approval): final quality assurance: language availability wording, localized navigation names, mobile figures, inlined stylesheet, About image sizes, knowsAbout, /about-me redirect.
 - 2026-12-09 (v86, WP11, pending approval): About in four languages with the extended timeline (Vistage, Kuma Partners, Neurodisruptors and My Spiky Profile, EIC) and the leadership offsite photograph; four ways to work together with photographs on all homepages; Speaking photographs (Keynote 2026, Vistage session, IESE classroom); Spanish Research title.
 - 2026-12-09 (v85, WP9 + WP10, pending approval): Research section 06 on practical AI and human judgement, new hero and metadata; Speaking page in four languages; Speaking in all navigation; fourth offering on the homepages and Advisory pages; desktop navigation from 1024 px.

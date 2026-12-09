@@ -523,6 +523,14 @@ check('old 20+ case-study figure retired', !visible.some((f) => /more than 20 ca
   check('internal page links carry the trailing slash of their canonical URL (no redirect hop)', slashless.length === 0, [...new Set(slashless)].join(','));
 }
 
+// HOTFIX (9 Dec 2026): short messages such as "Can we talk?" must be accepted in every form
+{
+  const formPages = htmlFiles.filter((f) => readFileSync(f, 'utf8').includes('data-netlify="true"'));
+  const MSG = { 'en-GB': 'Please enter a message.', 'es-ES': 'Escribe un mensaje.', 'de-DE': 'Bitte geben Sie eine Nachricht ein.', 'fr-FR': 'Veuillez saisir un message.' };
+  const bad = formPages.filter((f) => { const h = readFileSync(f, 'utf8'); const ta = h.match(/<textarea[^>]*name="decision_challenge"[^>]*>/)?.[0] ?? ''; const lang = h.match(/<html lang="([^"]+)"/)?.[1]; return !ta.includes('required') || /minlength|pattern=/.test(ta) || !h.includes(MSG[lang]) || !h.includes('action="/thanks/"'); });
+  check('hotfix forms: message required without minimum length, localized empty-message error, no-JS fallback to /thanks/', formPages.length >= 13 && bad.length === 0, bad.map((f) => f.replace(DIST, '')).join(','));
+}
+
 const failed = results.filter((r) => !r.ok);
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? `  ${r.detail}` : ''}`);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);

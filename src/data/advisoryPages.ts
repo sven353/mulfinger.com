@@ -255,7 +255,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     form: {
       name: 'Nombre', nameErr: 'Indica tu nombre completo.',
       emailErr: 'Introduce una dirección de correo electrónico válida.',
-      msg: '¿Qué está ocurriendo?', msgPh: 'Qué has intentado y qué está en juego. Bastan unas frases.', msgErr: 'Descríbelo en una o dos frases.',
+      msg: '¿Qué está ocurriendo?', msgPh: 'Qué has intentado y qué está en juego. Bastan unas frases.', msgErr: 'Escribe un mensaje.',
       dpRows: [
         ['Responsable', '{owner}'],
         ['Finalidad', 'Responder a tu mensaje y ver si puedo ayudarte.'],
