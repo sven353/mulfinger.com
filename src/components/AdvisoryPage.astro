@@ -58,10 +58,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
   <Chapter id="how" note={c.how.note} heading={c.how.heading} tone="sand" wide>
     <dl class="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-0 sm:gap-x-8 sm:gap-y-10 max-sm:hair-t max-sm:hair-strong">
       {c.how.terms.map(([icon, k, v], i) => (
-        <div class:list={['settle hair-t hair-strong pt-5 max-sm:hair-t-0 max-sm:hair-b max-sm:py-4 max-sm:grid max-sm:grid-cols-[2.25rem_1fr]', `s${(i % 3) + 1}`]}>
-          <span class="max-sm:row-span-2 max-sm:pt-0.5"><Icon name={icon} size={24} /></span>
-          <dt class="mt-4 max-sm:mt-0 label">{k}</dt>
-          <dd class="mt-1 max-sm:col-start-2 font-serif text-[1.15rem] leading-snug text-ink">{v}</dd>
+        <div class:list={['settle relative hair-t hair-strong pt-5 max-sm:hair-t-0 max-sm:hair-b max-sm:py-4 max-sm:pl-[2.25rem]', `s${(i % 3) + 1}`]}>
+          <dt class="label"><span class="block mb-4 max-sm:absolute max-sm:left-0 max-sm:top-4 max-sm:mb-0 max-sm:pt-0.5"><Icon name={icon} size={24} /></span>{k}</dt>
+          <dd class="mt-1 font-serif text-[1.15rem] leading-snug text-ink">{v}</dd>
         </div>
       ))}
     </dl>

@@ -2,9 +2,9 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (9 December 2026, WP8 multilingual editorial design system, awaiting owner approval)
+## Project stage (9 December 2026, WP8 multilingual editorial design system, approved with final corrections, ready for upload)
 
-WP7B was uploaded as 6f17e7f and is live (Netlify deploy 6b187c58). WP8 applies the global design specification of 9 Dec 2026 (WP8_Mulfinger_Global_Design_Specification.pdf) to every route in English, Spanish, German and French as one change. Baseline: main 6f17e7f. No new framework, dependency, remote font or image.
+WP7B was uploaded as 6f17e7f (Netlify deploy 6b187c58). The first WP8 package was uploaded as 34a7d17 and is live; the final corrections below complete WP8 on top of it. WP8 applies the global design specification of 9 Dec 2026 (WP8_Mulfinger_Global_Design_Specification.pdf) to every route in English, Spanish, German and French as one change. Baseline: main 6f17e7f. No new framework, dependency, remote font or image.
 
 ### WP8 decisions
 
@@ -16,7 +16,7 @@ WP7B was uploaded as 6f17e7f and is live (Netlify deploy 6b187c58). WP8 applies 
 - Cards on the Advisory page (terms, expectations, the memo) became hairline-ruled columns; the shadow on the book cover is gone. The data protection disclosure in the forms keeps its frame because it is a control, not decoration.
 - Forms: visible asterisk with the localised "Required field" legend; screen readers hear the full word. Fields, validation, privacy links, consent text, endpoints and Netlify form names are unchanged. The success message still appears only after a confirmed submission.
 - FAQ: rows of at least 48 px, native details and summary (the browser exposes the expanded state), keyboard operable; all questions and answers unchanged.
-- Interface strings from the specification are applied where the role already exists. Register: the Spanish homepage keeps usted, so its error and success messages keep their approved usted wording; the Spanish Advisory page uses tú and takes the specification's tú strings. The full English contact form keeps its approved label "Professional or direct email" and its additional field. Message-field prompts stay as approved.
+- Interface strings from the specification are applied where the role already exists. Register (owner decision, 9 Dec 2026): English direct, professional and personal; Spanish tú everywhere, including the form, the privacy policy and the legal notice; German Sie; French vous. The full English contact form keeps its approved label "Professional or direct email" and its additional field. Message-field prompts stay as approved.
 
 ### WP8 change register
 
@@ -32,11 +32,26 @@ WP7B was uploaded as 6f17e7f and is live (Netlify deploy 6b187c58). WP8 applies 
 | scripts/verify.mjs | Checks updated for the new grid, tokens and strings; four new WP8 checks (244 in total) |
 | README.md | This section and the design system notes |
 
-Results: 244/244 checks. Titles, descriptions, canonicals, hreflang, structured data, headings, sitemap, robots.txt and llms.txt are identical to 6f17e7f. All 16 routes tested at 320, 390, 768, 1024 and 1440 px: no horizontal scroll, no console errors, no broken images; reflow at 320 and 720 px (200% zoom). Axe (WCAG 2.2 AA) reports only the two findings that predate WP8 (definition-list on Advisory, link-in-text-block where underlines are drawn as box-shadows); colour-contrast hits appear only mid-animation and disappear with reduced motion. No IndexNow until deployment.
+### WP8 final corrections (owner approval of 9 Dec 2026)
 
-Outstanding for WP9 and WP10: the research anchor (#research) stays as it is until WP9; the full contact form and the legal pages remain English only; the Spanish homepage register (usted) against the specification (tú) is for the owner to decide.
+- Spanish register unified to tú: homepage copy (hero, about, how I work, invitation), the shared form (labels, placeholder, validation, failure and success messages, data protection summary), the Spanish privacy policy and legal notice. The consent sentence is first person and unchanged; legal meaning is preserved. The Spanish h1 now ends "que no puedes delegar" and the privacy heading reads "7. Tus derechos".
+- Primary contact CTA: EN Start a confidential conversation, ES Hablemos en confianza, DE Ein vertrauliches Gespräch beginnen, FR Engager un échange confidentiel, in hero, mobile menu, Advisory hero and form buttons. The Spanish button now fits one line at 320 and 390 px.
+- Accessibility: link underlines are real text underlines (`link`, new `link-u`, legal pages) instead of box-shadows; the Advisory terms list puts its icon inside the `dt`, so the definition list is valid (pixel-identical result); the scroll-linked `settle` animation moves without fading, so text never shows below full contrast. Axe (WCAG 2.2 AA) now reports zero findings on all 16 routes at 390 and 1440 px, with and without reduced motion.
+- No changes to photography, testimonials, content, palette, body size, header language chooser or form fields.
 
-Rollback: `git revert` the WP8 commit, or redeploy Netlify deploy 6b187c58 (6f17e7f).
+Results: 248/248 checks. Titles, descriptions, canonicals, hreflang, structured data, sitemap, robots.txt and llms.txt are identical to 6f17e7f; heading text differs only where the Spanish register changed (/es/ h1 and invitation heading, the Spanish privacy heading 7). All 16 routes at 320, 390, 768, 1024 and 1440 px: no horizontal scroll, no console errors, no broken images. No IndexNow until deployment.
+
+### WP8 post-deployment checklist
+
+1. The Netlify deploy of the WP8 commit is published and https://mulfinger.com/build.txt shows the new commit.
+2. Netlify Forms: send one real test message from /es/ (first-conversation, page_language es) and one from /contact/ (executive-diagnostic); confirm both arrive in Netlify and by notification email, human_check reads "passed", and the in-page success message appears only after sending. Delete the test entries afterwards.
+3. Language switching: on /, /advisory/ and /es/advisory/ open the header chooser (desktop and phone) and the footer switcher; each language opens the equivalent page with no redirect hop.
+4. SEO: spot-check title, canonical and hreflang on /, /es/, /de/advisory/ and /fr/advisory/; sitemap-index.xml and robots.txt return 200; Google Search Console URL inspection for /es/ (its h1 changed).
+5. IndexNow: the IndexNow workflow (.github/workflows/indexnow.yml) runs on the push, waits until https://mulfinger.com/build.txt shows the new commit and submits only the changed URLs. Check that the run in GitHub Actions is green; expect most HTML pages, since shared markup changed. No manual submission unless the run fails (then use the workflow's manual run).
+
+Outstanding for WP9 and WP10: the research anchor (#research) stays as it is until WP9; the full contact form on /contact/ stays English only; the privacy policy and legal notice stay English and Spanish.
+
+Rollback: revert the final-corrections commit to return to 34a7d17 (WP8 as first uploaded), or revert both WP8 commits, or redeploy Netlify deploy 6b187c58 (6f17e7f, before WP8).
 
 ## Earlier stage (8 December 2026, WP7B Advisory alignment in French, German and Spanish, live in 6f17e7f)
 
@@ -354,7 +369,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
-- 2026-12-09 (v83, WP8, pending approval): Multilingual editorial design system: tokens, type scale, 12-column grid, header language chooser, form and FAQ targets, interface strings in four languages. SEO metadata unchanged.
+- 2026-12-09 (v83, WP8, approved with final corrections): Multilingual editorial design system: tokens, type scale, 12-column grid, header language chooser, form and FAQ targets, interface strings in four languages; Spanish in tú throughout, "Hablemos en confianza" as the Spanish CTA; zero axe findings (real underlines, valid definition list, no fading scroll motion). SEO metadata unchanged.
 - 2026-12-08 (v82, WP7B, pending approval): French, German and Spanish Advisory pages aligned with WP7: the Barcelona sunset hero (localised alt text) and the three client voices before the FAQ in the owner’s translations, with a translation note and the LinkedIn recommendations link; Wilhelm Taht removed from the translated Advisory pages and kept on the homepage. 240 checks.
 - 2026-12-08 (v81, WP7, pending approval): English /advisory/ gets the Barcelona sunset hero strip (advisory-barcelona-executive-sunset.webp) and three client voices before the FAQ (Silvia Gonzalez Ehlers, Astrid Camprubi, Lorenzo Fiorani) with a link to the LinkedIn recommendations; Wilhelm Taht leaves the English Advisory page and stays on the homepage. Copy, FAQ, metadata and structured data unchanged. 239 checks.
 - 2026-12-08 (v80, WP6, pending approval): Advisory in Spanish, French and German at /es/advisory/, /fr/advisory/ and /de/advisory/, rendered with the English page from one template (AdvisoryPage.astro, advisoryPages.ts). Reciprocal hreflang with x-default English, self canonicals, sitemap alternates, FAQPage per language, localised form wording on the existing first-conversation form, Neurodisruptors links to its language homepages. Language homepages link to their Advisory page. English Advisory visibly unchanged. 236 checks.

@@ -1,6 +1,6 @@
 // Content of the Spanish, German and French landing pages (v66). Written from the confirmed facts on the
 // English site only: who-is answer, career, doctorate, IESE, the 1:1 Advisory terms and the figures.
-// Register: usted, Sie, vous. The how section links to the page's own Advisory page (/es/advisory/ and so on, WP6).
+// Register (WP8): tú, Sie, vous. The how section links to the page's own Advisory page (/es/advisory/ and so on, WP6).
 // Client quotes stay in English, verbatim. Sven reviews every line before launch.
 import type { Lang } from './i18n';
 
@@ -21,9 +21,9 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
     description: 'Asesoramiento individual y confidencial para fundadores y CEOs: un criterio independiente para las decisiones que no se delegan. Barcelona y Madrid.',
     ogAlt: 'Dr. Sven Mulfinger, asesor independiente para fundadores y CEOs',
     tag: 'Dr. Sven Mulfinger · Asesoramiento independiente para fundadores y CEOs',
-    h1: 'Un criterio independiente para las decisiones que no puede delegar.',
-    lead: 'Cuando la empresa llega a un punto de inflexión, el equipo directivo no consigue ponerse de acuerdo o hay una decisión importante que nadie puede tomar por usted.',
-    cta: 'Iniciar una conversación confidencial',
+    h1: 'Un criterio independiente para las decisiones que no puedes delegar.',
+    lead: 'Cuando la empresa llega a un punto de inflexión, el equipo directivo no consigue ponerse de acuerdo o hay una decisión importante que nadie puede tomar por ti.',
+    cta: 'Hablemos en confianza',
     note: 'Leo personalmente cada mensaje. Confidencial y sin compromiso.',
     alt: 'Dr. Sven Mulfinger en una conversación de asesoramiento 1:1 junto a la ventana, en una oficina con vistas a la ciudad',
     who: {
@@ -33,7 +33,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
         'Soy asesor independiente de fundadores y CEOs, con base en Barcelona, y socio fundador de Kuma Partners. Llevo veinte años creando y dirigiendo empresas, como emprendedor y como CEO dentro de un gran grupo, y sé lo que supone decidir cuando la responsabilidad final recae sobre uno mismo.',
         'Cofundé trnd en el sur de Europa y, tras la entrada de Gruner + Jahr (Bertelsmann) en su capital, dirigí TERRITORY Influence en Europa occidental y meridional. También cofundé Dana, una plataforma digital de salud mental para mujeres.',
         'Soy doctor ingeniero (Dr.-Ing.) por la Universidad Técnica de Múnich (TUM) y ponente invitado en IESE Business School desde 2014. Trabajo en persona en Barcelona, Madrid, Múnich y Bruselas, y online con clientes de otros países.',
-        'No llego con una respuesta preparada. Le ayudo a cuestionar las opciones, entender qué está bloqueando la decisión y encontrar una salida que pueda llevar a la práctica.',
+        'No llego con una respuesta preparada. Te ayudo a cuestionar las opciones, entender qué está bloqueando la decisión y encontrar una salida que puedas llevar a la práctica.',
       ],
       figures: [['20', 'años creando y dirigiendo empresas'], ['100+', 'fundadores, directores generales y altos directivos acompañados'], ['4', 'idiomas de trabajo']],
     },
@@ -43,7 +43,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
       intro: 'No siempre hace falta una gran crisis para buscar una mirada externa. A veces el problema lleva meses sobre la mesa y nadie consigue resolverlo.',
       items: [
         { t: 'Una decisión que nunca acaba de tomarse', b: 'El problema está claro y se ha discutido varias veces, pero la decisión se pospone. O se toma y, poco después, vuelve a ponerse en cuestión.' },
-        { t: 'Un equipo directivo que no consigue avanzar', b: 'Hay buenos profesionales, pero las responsabilidades se solapan y demasiadas decisiones acaban otra vez en su mesa.' },
+        { t: 'Un equipo directivo que no consigue avanzar', b: 'Hay buenos profesionales, pero las responsabilidades se solapan y demasiadas decisiones acaban otra vez en tu mesa.' },
         { t: 'Una empresa que ha crecido más rápido que su forma de organizarse', b: 'La empresa ya no es la de hace tres años, pero muchas decisiones se siguen tomando como entonces.' },
       ],
     },
@@ -55,9 +55,9 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
         ['Sesiones', 'Dos sesiones al mes, de 60 a 90 minutos'],
         ['Dónde', 'Online, o en persona en Barcelona, Madrid, Múnich o Bruselas'],
         ['Entre sesiones', 'Contacto directo conmigo cuando surge una decisión que no puede esperar'],
-        ['Honorarios', 'Se concretan tras la primera conversación, cuando sepamos qué necesita'],
+        ['Honorarios', 'Se concretan tras la primera conversación, cuando sepamos qué necesitas'],
       ],
-      sequence: 'Empezamos con una conversación para entender qué está ocurriendo. Si veo que puedo ayudarle, analizamos dónde se están atascando las decisiones y acordamos qué queremos conseguir; al final del periodo revisamos juntos los resultados.',
+      sequence: 'Empezamos con una conversación para entender qué está ocurriendo. Si veo que puedo ayudarte, analizamos dónde se están atascando las decisiones y acordamos qué queremos conseguir; al final del periodo revisamos juntos los resultados.',
       kuma: ['Trabajo personalmente con fundadores y CEOs. Cuando el reto requiere intervenir con todo el equipo directivo, lo abordamos desde ', '.'],
       advisory: 'Cómo funciona el asesoramiento individual',
     },
@@ -66,7 +66,7 @@ export const langPages: Record<Exclude<Lang, 'en'>, Page> = {
       note: 'Más información', heading: 'El resto de la web está en inglés.',
       links: [['/about', 'Trayectoria y perspectiva'], ['/#research', 'Investigación y libro'], ['/recommendations', 'Recomendaciones']],
     },
-    invite: { heading: 'Cuénteme qué le preocupa.', body: 'Explíqueme brevemente qué está ocurriendo, qué ha intentado hasta ahora y qué necesita resolver. Le responderé personalmente y, si creo que puedo ayudarle, concertaremos una primera conversación confidencial.' },
+    invite: { heading: 'Cuéntame qué te preocupa.', body: 'Explícame brevemente qué está ocurriendo, qué has intentado hasta ahora y qué necesitas resolver. Te responderé personalmente y, si creo que puedo ayudarte, concertaremos una primera conversación confidencial.' },
   },
   de: {
     title: 'Dr. Sven Mulfinger | Sparringspartner für Gründer und CEOs',

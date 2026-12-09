@@ -31,7 +31,7 @@ export const chrome: Record<Lang, Chrome> = {
   },
   es: {
     nav: { '/about': 'Sobre mí', '/advisory': 'Asesoramiento', '/#research': 'Investigación', '/recommendations': 'Recomendaciones', '/contact': 'Contacto' },
-    home: 'Inicio', touch: 'Contacto', menuCta: 'Iniciar una conversación confidencial', openMenu: 'Abrir el menú', closeMenu: 'Cerrar menú', menu: 'Menú',
+    home: 'Inicio', touch: 'Contacto', menuCta: 'Hablemos en confianza', openMenu: 'Abrir el menú', closeMenu: 'Cerrar menú', menu: 'Menú',
     brand: 'Asesoramiento independiente para fundadores y CEOs. Desde Barcelona.',
     cred: ['Emprendedor en serie y CEO', 'Más de 100 fundadores, directores generales y altos directivos acompañados', 'Colaborador de investigación de IESE e IE Business School'],
     loc: 'En persona en Barcelona, Madrid, Múnich y Bruselas y online en todo el mundo, en español, inglés, alemán y francés.',

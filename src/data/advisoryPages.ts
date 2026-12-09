@@ -154,7 +154,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     tag: 'Dr. Sven Mulfinger · Asesoramiento estratégico individual',
     h1: 'Un interlocutor de confianza para las decisiones que tienen consecuencias.',
     lead: 'Trabajamos juntos durante seis o doce meses. Dos veces al mes dedicamos entre 60 y 90 minutos a las decisiones que tienes sobre la mesa, en Barcelona, Madrid, Múnich, Bruselas o por videollamada. Entre sesiones tienes acceso directo a mí.',
-    cta: 'Iniciar una conversación confidencial', note: 'Leo personalmente cada mensaje. Sin compromiso de continuar.',
+    cta: 'Hablemos en confianza', note: 'Leo personalmente cada mensaje. Sin compromiso de continuar.',
     onPage: { label: 'En esta página', items: [['#who', 'A quién va dirigido'], ['#how', 'Cómo trabajamos'], ['#expect', 'Qué puedes esperar'], ['#the-round', 'Otras formas de colaborar'], ['#faq', 'Preguntas frecuentes']] },
     who: {
       note: 'Perfil', heading: 'A quién va dirigido y dónde están los límites.',
@@ -251,7 +251,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
     voices: { label: 'En sus propias palabras', heading: 'Lo que cambia cuando trabajamos juntos.', items: advisoryVoicesIn('es'), note: 'Testimonios traducidos del inglés.', link: 'Leer todas las recomendaciones en LinkedIn', href: linkedinRecommendations, portrait: (n) => `Retrato de ${n}`, marks: ['«', '»'] },
     invite: { heading: 'Empecemos con una conversación.', body: 'Confidencial y exploratoria. Si encajamos, analizamos la situación mediante un breve diagnóstico de fricciones estratégicas antes de firmar nada. Si no soy la persona adecuada, te lo diré.' },
     newTab: ' (se abre en una pestaña nueva)', enOnly: '(en inglés)',
-    // The Spanish landing page uses usted; this page uses tú, as the brief asks, so its form does too.
+    // Spanish uses tú site-wide (WP8); these overrides match the shared form text.
     form: {
       name: 'Nombre', nameErr: 'Indica tu nombre completo.',
       emailErr: 'Introduce una dirección de correo electrónico válida.',
@@ -266,7 +266,7 @@ export const advisory: Record<Lang, AdvisoryContent> = {
       dpMorePre: 'Consulta la ',
       consentErr: 'Acepta la Política de privacidad para enviar tu mensaje.',
       note: 'Leo personalmente cada mensaje. Sin compromiso de continuar.',
-      submit: 'Iniciar una conversación confidencial',
+      submit: 'Hablemos en confianza',
       failure: 'No se ha podido enviar tu mensaje. Inténtalo de nuevo.', okLabel: 'Tu mensaje se ha enviado.',
       okBody: 'Recibirás mi respuesta en un plazo de 24 a 48 horas. Si tiene sentido, concertaremos una primera conversación confidencial.',
       okLinks: [['/es/', 'Volver al inicio'], ['/#research', 'Sobre la investigación (en inglés)']],
