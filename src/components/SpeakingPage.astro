@@ -1,16 +1,23 @@
 ---
 // The Speaking page in every language (WP10): /speaking/, /es/conferencias/, /de/vortraege/, /fr/conferences/.
-// Words: src/data/speakingPages.ts. Text-led hero (no event photograph), five topics, three formats, the enquiry.
+// Words: src/data/speakingPages.ts. Text-led hero, then the Keynote 2026 photograph at its natural 16:9 (WP11),
+// five topics, three formats with two supporting photographs, the enquiry.
 // The four pages are equivalents: self-referencing canonicals, reciprocal hreflang, x-default English.
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Chapter from './Chapter.astro';
 import { site } from '../data/site';
 import { speaking, speakingPaths } from '../data/speakingPages';
 import { researchPaths } from '../data/researchPages';
+import { ND } from '../data/advisoryPages';
+import keynote from '../assets/images/keynote-leadership-uncertainty-2026.jpg';
+import iese from '../assets/images/iese-classroom-discussion.jpg';
+import session from '../assets/images/vistage-executive-session.jpg';
 import { chrome, type Lang } from '../data/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = speaking[lang];
+const ext = { target: '_blank', rel: 'noopener noreferrer', class: 'link' };
 ---
 <Layout lang={lang} alternates={speakingPaths} title={c.title} description={c.description} imageAlt={c.ogAlt}>
   <section aria-labelledby="speaking-heading">
@@ -22,6 +29,13 @@ const c = speaking[lang];
         <p class="rise rise-3 mt-5 label">{c.languages}</p>
       </div>
     </div>
+    <!-- WP11: main photograph at its natural 16:9, no text over it; caption below -->
+    <figure class="container-x pb-10 lg:pb-16 lg:grid lg:grid-cols-12 lg:gap-x-8">
+      <div class="lg:col-start-3 lg:col-span-10">
+        <Image src={keynote} alt={c.hero.alt} widths={[480, 768, 1024, 1440, 1676]} sizes="(min-width: 1280px) 1000px, (min-width: 1024px) 80vw, 100vw" format="webp" quality={80} loading="eager" decoding="async" class="block w-full h-auto rounded-[2px]" />
+        <figcaption class="mt-3 text-[0.8125rem] text-muted">{c.hero.caption}</figcaption>
+      </div>
+    </figure>
   </section>
 
   <Chapter id="topics" num="01" note={c.topicsLabel}>
@@ -32,6 +46,7 @@ const c = speaking[lang];
           <h3 class="type-h3 text-ink">{t.t}</h3>
           <p class="mt-2 reading">{t.b}</p>
           {i === 0 && <p class="mt-3 text-[0.9375rem]"><a href={researchPaths[lang]} class="link">{chrome[lang].nav['/research']} <span aria-hidden="true">→</span></a></p>}
+          {i === 4 && <p class="mt-3 text-[0.9375rem] flex flex-wrap gap-x-6 gap-y-2"><a href={ND[lang]} {...ext}>{c.nd}<span class="sr-only">{c.newTab}</span></a><span><a href="https://myspikyprofile.com/" {...ext}>{c.msp}<span class="sr-only">{c.newTab}</span></a>{c.enOnly && <span class="text-muted"> {c.enOnly}</span>}</span></p>}
         </li>
       ))}
     </ol>
@@ -47,11 +62,22 @@ const c = speaking[lang];
         </article>
       ))}
     </div>
+    <!-- WP11: two supporting photographs, workshops and executive education, side by side on desktop -->
+    <div class="mt-12 grid sm:grid-cols-2 gap-y-8 sm:gap-x-8">
+      <figure>
+        <div class="aspect-[4/3] overflow-hidden rounded-[2px] bg-mist"><Image src={session} alt={c.support.workshops.alt} widths={[400, 600, 800, 1200]} sizes="(min-width: 1024px) 480px, (min-width: 640px) 45vw, 100vw" format="webp" quality={82} loading="lazy" decoding="async" class="block size-full object-cover object-[58%_center]" /></div>
+        <figcaption class="mt-3 text-[0.8125rem] text-muted">{c.support.workshops.caption}</figcaption>
+      </figure>
+      <figure>
+        <div class="aspect-[4/3] overflow-hidden rounded-[2px] bg-mist"><Image src={iese} alt={c.support.education.alt} widths={[400, 600]} sizes="(min-width: 1024px) 480px, (min-width: 640px) 45vw, 100vw" format="webp" quality={82} loading="lazy" decoding="async" class="block size-full object-cover" /></div>
+        <figcaption class="mt-3 text-[0.8125rem] text-muted">{c.support.education.caption}</figcaption>
+      </figure>
+    </div>
   </Chapter>
 
   <Chapter id="enquiries" num="03" note={c.nextLabel} rule={false}>
     <h2 id="enquiries-heading" class="sr-only">{c.nextLabel}</h2>
     <p><a href={c.contactHref} class="btn">{c.cta} <span aria-hidden="true">→</span></a></p>
-    <p class="mt-8 reading max-w-[42rem]">{c.kuma[0]}<a href={site.links.kuma} target="_blank" rel="noopener noreferrer" class="link">Kuma Partners<span class="sr-only">{c.newTab}</span></a>{c.kuma[1]}</p>
+    <p class="mt-8 reading max-w-[42rem]">{c.kuma[0]}<a href={site.links.offsite} target="_blank" rel="noopener noreferrer" class="link">Kuma Partners<span class="sr-only">{c.newTab}</span></a>{c.kuma[1]}</p>
   </Chapter>
 </Layout>

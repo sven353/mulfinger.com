@@ -2,7 +2,40 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (9 December 2026, WP9 + WP10 Research AI section and Speaking in four languages, awaiting owner approval)
+## Project stage (9 December 2026, WP11 professional journey, speaking photography and multilingual consistency, awaiting owner approval)
+
+WP9 + WP10 is live as 6516547. WP11 follows the WP11 brief (9 Dec 2026). Baseline: main 6516547. No commit, push or deploy.
+
+### WP11 what changed
+
+- About in four languages: /about/ moves to one template (src/components/AboutPage.astro) and one words file (src/data/aboutPages.ts), and gains /es/sobre-mi/, /de/ueber-mich/ and /fr/a-propos/ with reciprocal hreflang, sitemap alternates and the localized form band. The timeline keeps the six earlier entries and splits the recent work into five entries: executive advisory (since 2017), Vistage Chair (2023 to 2026), Founding Partner of Kuma Partners with The Round (since 2023), Neurodisruptors and My Spiky Profile (since 2023), EIC business coach (since December 2026). Date, position and organisation sit on separate lines. Owner decision: localized About pages; the timeline entries and captions are as supplied, the rest of the Spanish, German and French About text is a draft translation of the approved English page for review.
+- About photograph: the Costa Brava photograph is replaced by the leadership offsite photograph (leadership-offsite-strategy.jpg) with the supplied captions and alt text. Owner confirmed it is an original photograph.
+- Homepages: the heading and introduction are replaced in all four languages ("Ways to work together." and equivalents). All four homepages now show the same four offerings in the 2 x 2 grid with photographs (src/data/ways.ts); the fourth uses the Vistage session photograph (vistage-executive-session.jpg). The English offering texts are unchanged; Spanish, German and French offering texts are draft translations for review. The language homepages renumber their chapters (ways is 04).
+- Speaking: the Keynote 2026 photograph at its natural 16:9 below the introduction with caption; the Vistage session and IESE classroom photographs side by side under the formats (stacked on phones). The IESE logo printed on the classroom photograph is cropped out (owner decision). The cognitive diversity topic links to Neurodisruptors (page language) and My Spiky Profile; the Kuma Partners line now leads to the Kuma offsite page. Topic names stay as approved in WP10.
+- Navigation: About in header, menu and footer leads to the About page in the page language.
+- Research: the Spanish title is now "Investigación sobre liderazgo, neurodivergencia e IA" as supplied.
+- Facts: llms.txt and llms-full.txt carry the new timeline entries and the localized About pages; profile date 9 December 2026.
+
+### WP11 open points
+
+- Vistage dates: shown as 2023 to 2026, following the owner's answer; please confirm the start year.
+- Draft translations to review: the Spanish, German and French About text outside the timeline and captions, and the three translated offering texts on the language homepages.
+- "More than 50": every occurrence (homepage research, llms-full.txt, Book structured data) refers to field research participants, not to leaders advised, so it is unchanged and still needs confirmation. "More than 250 employees across five countries" does not appear anywhere on the site.
+- Wording now partly outdated: the language homepages' "more" chapter heading ("El resto de la web está en inglés.") and the footer note ("Las demás páginas de la web están en inglés.") and their German and French equivalents; About, Research and Speaking now exist in those languages. Not changed without approved wording.
+- Image permissions: recognisable attendees appear in the Keynote 2026, Vistage session, IESE classroom and leadership offsite photographs; publication permission is the owner's to confirm.
+- EIC: presented as selection to the business coach network from December 2026; no employment, completed assignments or endorsement implied.
+
+### WP11 change register
+
+New: src/components/AboutPage.astro, src/data/aboutPages.ts, src/data/ways.ts, src/pages/es/sobre-mi.astro, src/pages/de/ueber-mich.astro, src/pages/fr/a-propos.astro, src/assets/images/leadership-offsite-strategy.jpg, src/assets/images/keynote-leadership-uncertainty-2026.jpg, src/assets/images/vistage-executive-session.jpg, src/assets/images/iese-classroom-discussion.jpg.
+Changed: src/pages/about.astro, src/pages/index.astro, src/components/Paths.astro, src/components/LangHome.astro, src/components/SpeakingPage.astro, src/components/Header.astro, src/components/Footer.astro, src/data/speakingPages.ts, src/data/researchPages.ts, src/data/langPages.ts, src/data/site.ts, astro.config.mjs, public/llms.txt, src/pages/llms-full.txt.ts, scripts/verify.mjs, README.md.
+No deletions: src/assets/images/offsite-costa-brava.jpg is no longer used but stays in the repository.
+
+Results: 263/263 checks, five new WP11 checks. 21 routes tested at 320, 390, 768, 1024 and 1440 px (105 runs): no horizontal scroll, console errors or broken images; zero axe findings; layout shift under 0.02; language switching keeps the reader on the same page. Against a build of 6516547, English Advisory, Research, Recommendations, Contact and legal pages are unchanged; the language Advisory, Research and Speaking pages differ only in the About link (and the Spanish Research title).
+
+Rollback: revert the WP11 commit to return to 6516547.
+
+## Earlier stage (9 December 2026, WP9 + WP10 Research AI section and Speaking in four languages, live in 6516547)
 
 WP9 is live as 55448d8 (production build.txt checked on 9 Dec 2026). This release applies the consolidated WP9 + WP10 brief (WP9-WP10-complete-Claude-implementation.pdf): practical AI on the Research page, a new Speaking page and a fourth way to work together. Baseline: main 55448d8.
 
@@ -430,6 +463,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-09 (v86, WP11, pending approval): About in four languages with the extended timeline (Vistage, Kuma Partners, Neurodisruptors and My Spiky Profile, EIC) and the leadership offsite photograph; four ways to work together with photographs on all homepages; Speaking photographs (Keynote 2026, Vistage session, IESE classroom); Spanish Research title.
 - 2026-12-09 (v85, WP9 + WP10, pending approval): Research section 06 on practical AI and human judgement, new hero and metadata; Speaking page in four languages; Speaking in all navigation; fourth offering on the homepages and Advisory pages; desktop navigation from 1024 px.
 - 2026-12-09 (v84, WP9, pending approval): Research page in English, Spanish, German and French (/research/, /es/investigacion/, /de/forschung/, /fr/recherche/); navigation Research links to it; one contextual homepage link per language; sitemap alternates and llms files updated.
 - 2026-12-09 (v83, WP8, approved with final corrections): Multilingual editorial design system: tokens, type scale, 12-column grid, header language chooser, form and FAQ targets, interface strings in four languages; Spanish in tú throughout, "Hablemos en confianza" as the Spanish CTA; zero axe findings (real underlines, valid definition list, no fading scroll motion). SEO metadata unchanged.

@@ -41,8 +41,11 @@ He has been building companies for around 20 years, as a founder and as a CEO in
 - 2009 to 2018: Co-founder and CEO, trnd Southern Europe (Barcelona and Madrid); 2010 to 2014 also trnd France and Western Europe (Paris). Gruner + Jahr (Bertelsmann) took a 50% stake in trnd in 2014 and raised it to 75% in 2016 (press: https://ipmark.com/gruner-jahr-participacion-trnd/, which names Sven as head of trnd ibérica)
 - 2018 to 2020: CEO Western and Southern Europe, TERRITORY Influence (Bertelsmann group). Group-level figures are the group's, not his team's
 - 2020 to 2023: Co-founder, CXO and CSO, Dana (women's mental health; legal entity a thousand colibris)
-- Founding Partner of Kuma Partners, the Barcelona-based executive advisory and leadership alignment firm
-- Chaired an international CEO peer group in Barcelona for Vistage Spain until 2026 (past)
+- Since 2017: executive advisor to founders and CEOs; independent executive advisory and coaching, the main focus of his work since 2023
+- 2023 to 2026: Vistage Chair and executive coach, chairing an international CEO peer advisory group in Barcelona (past; he stepped out in September 2026)
+- Since 2023: Founding Partner of Kuma Partners, the Barcelona-based executive advisory and leadership alignment firm; Lead Facilitator of The Round
+- Since 2023: Neurodisruptors and My Spiky Profile, his entrepreneurial and research initiatives on cognitive diversity, neurodivergence, leadership and non-linear thinking (My Spiky Profile is a self-reflection tool, not a diagnostic)
+- Since December 2026: selected to join the European Innovation Council (EIC) network of business coaches. Not an employee of the European Commission; no EIC endorsement implied
 
 He has guided over 100 founders, managing directors and C-suite leaders across confidential 1:1 advisory, executive peer councils and board-level interventions throughout Europe. His strongest work happens with whole leadership teams: preparing and facilitating C-suite and company offsites, resolving co-founder tension and redesigning how decisions are made once a company outgrows its founding habits.
 

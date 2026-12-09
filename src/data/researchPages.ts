@@ -61,7 +61,7 @@ export const research: Record<Lang, ResearchText> = {
     homeLink: 'Explore my research',
   },
   es: {
-    title: 'Investigación, IA y diversidad cognitiva | Dr. Sven Mulfinger',
+    title: 'Investigación sobre liderazgo, neurodivergencia e IA',
     description: 'Descubre el trabajo de Sven Mulfinger sobre diversidad cognitiva, uso práctico de la IA, criterio humano y decisiones directivas.',
     ogAlt: 'Dr. Sven Mulfinger, investigación sobre diversidad cognitiva y liderazgo',
     kicker: 'Investigación y perspectiva',

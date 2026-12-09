@@ -2,11 +2,12 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// WP9, WP10: the Research and Speaking pages have translated paths, so the i18n option cannot pair them;
+// WP9, WP10, WP11: the Research, Speaking and About pages have translated paths, so the i18n option cannot pair them;
 // list each group of four as alternates.
 const GROUPS = [
   { 'en-GB': '/research/', 'es-ES': '/es/investigacion/', 'de-DE': '/de/forschung/', 'fr-FR': '/fr/recherche/' },
   { 'en-GB': '/speaking/', 'es-ES': '/es/conferencias/', 'de-DE': '/de/vortraege/', 'fr-FR': '/fr/conferences/' },
+  { 'en-GB': '/about/', 'es-ES': '/es/sobre-mi/', 'de-DE': '/de/ueber-mich/', 'fr-FR': '/fr/a-propos/' },
 ];
 function researchAlternates(item) {
   const path = new URL(item.url).pathname;

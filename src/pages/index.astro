@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Chapter from '../components/Chapter.astro';
 import Paths from '../components/Paths.astro';
+import { ways } from '../data/ways';
 import Invite from '../components/Invite.astro';
 import PhotoHero from '../components/PhotoHero.astro';
 import bookCover from '../assets/images/book-cover-nonlinear.png';
@@ -209,10 +210,10 @@ const pattern = {
     </ol>
   </Chapter>
 
-  <!-- 7 · Three ways to work together -->
-  <Chapter id="paths" num="07" note="Ways to work together" heading="Three ways to work together.">
-    <p class="mt-6 reading max-w-[42rem]">1:1 advisory is the core of my work. The other two exist for when the tension sits elsewhere: between peers, or inside the executive team.</p>
-    <Paths />
+  <!-- 7 · Ways to work together: four offerings (WP10, WP11) -->
+  <Chapter id="paths" num="07" note={ways.en.note} heading={ways.en.heading}>
+    <p class="mt-6 reading max-w-[42rem]">{ways.en.intro}</p>
+    <Paths lang="en" />
   </Chapter>
 
   <!-- 8 · Bridge to /advisory (the FAQ lives there only) -->

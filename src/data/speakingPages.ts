@@ -15,6 +15,11 @@ export type SpeakingText = {
   /** The fourth offering on the homepage and the alternative engagement on the Advisory page */
   offer: { t: string; b: string; link: string };
   newTab: string;
+  /** WP11: main photograph (Keynote 2026) and the two supporting photographs, with captions and alt text */
+  hero: { alt: string; caption: string };
+  support: { workshops: { alt: string; caption: string }; education: { alt: string; caption: string } };
+  /** WP11: the cognitive diversity topic links to Neurodisruptors and My Spiky Profile */
+  nd: string; msp: string; enOnly?: string;
 };
 
 export const speaking: Record<Lang, SpeakingText> = {
@@ -44,6 +49,9 @@ export const speaking: Record<Lang, SpeakingText> = {
     cta: 'Discuss a speaking engagement', contactHref: '/contact/',
     kuma: ['For executive offsites and broader team interventions, explore ', '.'],
     offer: { t: 'Keynotes & workshops', b: 'AI, culture, negotiation, leadership and cognitive diversity.', link: 'Explore keynotes and workshops' },
+    hero: { alt: 'Conference audience raising their hands during an interactive leadership keynote.', caption: 'An interactive keynote on leadership and navigating uncertainty.' },
+    support: { workshops: { alt: 'Dr. Sven Mulfinger speaking to executives seated around tables in a meeting room overlooking Barcelona', caption: 'Interactive sessions with executive audiences.' }, education: { alt: 'Participants in an IESE Business School classroom during a discussion led from the front of the room', caption: 'A classroom discussion at IESE Business School.' } },
+    nd: 'Neurodisruptors', msp: 'My Spiky Profile',
     newTab: ' (opens in a new tab)',
   },
   es: {
@@ -72,6 +80,9 @@ export const speaking: Record<Lang, SpeakingText> = {
     cta: 'Hablemos de tu próximo evento', contactHref: '/es/#contact',
     kuma: ['Para encuentros estratégicos fuera de la oficina e intervenciones con equipos directivos, descubre ', '.'],
     offer: { t: 'Conferencias y talleres', b: 'IA, cultura, negociación, liderazgo y diversidad cognitiva.', link: 'Descubre las conferencias y talleres' },
+    hero: { alt: 'Público de una conferencia levantando la mano durante una ponencia interactiva sobre liderazgo.', caption: 'Una conferencia interactiva sobre liderazgo y gestión de la incertidumbre.' },
+    support: { workshops: { alt: 'Dr. Sven Mulfinger hablando ante directivos sentados alrededor de unas mesas, en una sala con vistas a Barcelona', caption: 'Sesiones interactivas con equipos directivos.' }, education: { alt: 'Participantes en un aula de IESE Business School durante un debate dirigido desde la parte delantera de la sala', caption: 'Una sesión de debate en un aula de IESE Business School.' } },
+    nd: 'Neurodisruptors', msp: 'My Spiky Profile', enOnly: '(en inglés)',
     newTab: ' (se abre en una pestaña nueva)',
   },
   de: {
@@ -100,6 +111,9 @@ export const speaking: Record<Lang, SpeakingText> = {
     cta: 'Eine Veranstaltung besprechen', contactHref: '/de/#contact',
     kuma: ['Für Executive Offsites und umfassende Arbeit mit Führungsteams wenden Sie sich an ', '.'],
     offer: { t: 'Vorträge und Workshops', b: 'KI, Kultur, Verhandlung, Führung und kognitive Vielfalt.', link: 'Vorträge und Workshops entdecken' },
+    hero: { alt: 'Teilnehmende einer Konferenz heben während eines interaktiven Vortrags über Führung die Hand.', caption: 'Ein interaktiver Vortrag über Führung und den Umgang mit Unsicherheit.' },
+    support: { workshops: { alt: 'Dr. Sven Mulfinger spricht zu Führungskräften an Tischen in einem Besprechungsraum mit Blick über Barcelona', caption: 'Interaktive Veranstaltungen mit Führungskräften.' }, education: { alt: 'Teilnehmende in einem Hörsaal der IESE Business School während einer Diskussion, die von vorne geleitet wird', caption: 'Eine Diskussion im Hörsaal der IESE Business School.' } },
+    nd: 'Neurodisruptors', msp: 'My Spiky Profile', enOnly: '(auf Englisch)',
     newTab: ' (öffnet in einem neuen Tab)',
   },
   fr: {
@@ -128,6 +142,9 @@ export const speaking: Record<Lang, SpeakingText> = {
     cta: 'Échangeons sur votre événement', contactHref: '/fr/#contact',
     kuma: ['Pour les séminaires stratégiques et les interventions auprès des équipes de direction, découvrez ', '.'],
     offer: { t: 'Conférences et ateliers', b: 'IA, culture, négociation, leadership et diversité cognitive.', link: 'Découvrir les conférences et ateliers' },
+    hero: { alt: 'Participants levant la main lors d’une conférence interactive sur le leadership.', caption: 'Une conférence interactive sur le leadership et la gestion de l’incertitude.' },
+    support: { workshops: { alt: 'Dr. Sven Mulfinger s’adresse à des dirigeants assis autour de tables, dans une salle avec vue sur Barcelone', caption: 'Sessions interactives avec des dirigeants.' }, education: { alt: 'Participants dans une salle de cours de l’IESE Business School lors d’un échange animé depuis l’avant de la salle', caption: 'Une séance d’échange en salle de cours à IESE Business School.' } },
+    nd: 'Neurodisruptors', msp: 'My Spiky Profile', enOnly: '(en anglais)',
     newTab: ' (s’ouvre dans un nouvel onglet)',
   },
 };
