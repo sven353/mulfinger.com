@@ -20,7 +20,7 @@ const OFFSITE = site.links.offsite;
 const ROUND = site.links.round;
 const MSP = site.links.myspikyprofile;
 // Neurodisruptors language homepages, checked live on 8 Dec 2026 (200, self-referencing canonical, html lang).
-const ND: Record<Lang, string> = {
+export const ND: Record<Lang, string> = {
   en: site.links.neurodisruptors,
   es: 'https://neurodisruptors.com/es/',
   fr: 'https://neurodisruptors.com/fr/',

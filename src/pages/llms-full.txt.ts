@@ -129,6 +129,8 @@ The book, written in research collaboration with Prof. Dr. Thomas Klueter (IESE 
 
 Sven's recent research focuses on cognitive preferences, within and beyond the neurodivergent spectrum, and how they shape the way people lead.
 
+Research page: https://mulfinger.com/research/ (Spanish https://mulfinger.com/es/investigacion/, German https://mulfinger.com/de/forschung/, French https://mulfinger.com/fr/recherche/).
+
 From research to practice:
 - The book: The Non-Linear Operating System (citation above). Kindle: https://www.amazon.es/dp/B0H2SY36MG Paperback: https://www.amazon.es/dp/B0H2XQMBV2
 - Research and frameworks: Neurodisruptors, https://neurodisruptors.com/ (cognitive diversity, non-linear thinking and their implications for executive performance and organisational leadership)

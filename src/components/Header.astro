@@ -1,6 +1,7 @@
 ---
 import { nav, site } from '../data/site';
 import { chrome, langs, type Lang } from '../data/i18n';
+import { researchPaths } from '../data/researchPages';
 // WP8: 68px bar, desktop navigation from 900px (translated labels need the room), and a language chooser in the
 // bar on every width. switcher: the equivalent page per language; otherwise the language homepages.
 interface Props { lang?: Lang; switcher?: Record<Lang, string> }
@@ -9,10 +10,13 @@ const langHref = (l: Lang) => (switcher ? switcher[l] : langs[l].path);
 const c = chrome[lang];
 // On a language page the logo and the contact links stay on that page; the other links lead to English pages.
 const homeHref = langs[lang].path;
-const contactHref = lang === 'en' ? '/contact' : '#contact';
+// WP9: the Research pages carry no form, so their contact links lead to the form on the language homepage.
+const onResearch = Object.values(researchPaths).includes(Astro.url.pathname.replace(/\/?$/, '/'));
+const contactHref = lang === 'en' ? '/contact' : onResearch ? `${langs[lang].path}#contact` : '#contact';
 const en = lang === 'en' ? {} : { hreflang: 'en' };
 // On a language page the Advisory link leads to that language's Advisory page (WP6); the other links stay English.
-const local = (href: string) => (lang !== 'en' && href === '/advisory' ? `${langs[lang].path}advisory/` : null);
+// WP9: Research leads to the Research page in the page language (/research/ in English).
+const local = (href: string) => (href === '/research' ? researchPaths[lang] : lang !== 'en' && href === '/advisory' ? `${langs[lang].path}advisory/` : null);
 const hrefOf = (href: string) => local(href) ?? href;
 const attrs = (href: string) => (local(href) ? {} : en);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';

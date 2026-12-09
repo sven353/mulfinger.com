@@ -6,8 +6,8 @@
 // below the rule as on paper (v70), so every section has the same rhythm.
 // WP8: 12-column grid with a 32px gap; the section label takes 2 columns and the content 10 (8 for prose);
 // section spacing 48px mobile, 64px tablet, 88px desktop; type-h2 heading.
-interface Props { id?: string; note: string; num?: string; heading?: string; headingId?: string; rule?: boolean; wide?: boolean; tone?: 'paper' | 'sand' | 'dark'; class?: string }
-const { id, note, num, heading, headingId, rule = true, wide = false, tone = 'paper', class: extra } = Astro.props;
+interface Props { id?: string; note: string; num?: string; heading?: string; headingId?: string; headingLang?: string; rule?: boolean; wide?: boolean; tone?: 'paper' | 'sand' | 'dark'; class?: string }
+const { id, note, num, heading, headingId, headingLang, rule = true, wide = false, tone = 'paper', class: extra } = Astro.props;
 const hid = headingId ?? (id ? `${id}-heading` : undefined);
 ---
 <section id={id} aria-labelledby={heading ? hid : undefined} class:list={['scroll-mt-20', tone !== 'paper' && `tone-${tone}`, extra]}>
@@ -22,7 +22,7 @@ const hid = headingId ?? (id ? `${id}-heading` : undefined);
         </div>
       </div>
       <div class:list={['mt-2 lg:mt-0 pt-2 lg:pt-4', wide ? 'lg:col-span-10' : 'lg:col-span-8']}>
-        {heading && <h2 id={hid} class="settle display type-h2 text-ink text-balance max-w-[24ch]">{heading}</h2>}
+        {heading && <h2 id={hid} lang={headingLang} class="settle display type-h2 text-ink text-balance max-w-[24ch]">{heading}</h2>}
         <slot />
       </div>
     </div>

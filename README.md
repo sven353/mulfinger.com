@@ -2,7 +2,39 @@
 
 Personal advisory site of Dr. Sven Mulfinger. A static Astro site styled with Tailwind CSS, deployed from GitHub to Netlify. It replaces the previous HubSpot site.
 
-## Project stage (9 December 2026, WP8 multilingual editorial design system, approved with final corrections, ready for upload)
+## Project stage (9 December 2026, WP9 Research page in four languages, awaiting owner approval)
+
+WP8 is complete and live: the first package as 34a7d17 and the final corrections as 9f7b374 (production build.txt checked on 9 Dec 2026). WP9 adds a dedicated Research page from WP9-research-mulfinger-implementation.pdf. Baseline: main 9f7b374.
+
+### WP9 what changed
+
+- New routes: /research/, /es/investigacion/, /de/forschung/, /fr/recherche/. One template (src/components/ResearchPage.astro) and one words file (src/data/researchPages.ts); one H1, a text-led hero, seven numbered chapters on the WP8 grid, the book in a dark band, the AI readiness chapter on stone. No new images: the existing book cover is reused.
+- SEO: the supplied titles and descriptions, self-canonicals, reciprocal hreflang (en, es, de, fr and x-default English), localized og:title, og:description, og:locale and share-image text, WebPage about the existing Person (#sven-mulfinger). The sitemap lists the four pages with their alternates (astro.config.mjs, researchAlternates). llms.txt and llms-full.txt list the new page.
+- Navigation: Research in the header, mobile menu and footer now leads to the Research page in the page language instead of the homepage anchor /#research. On the Research pages in Spanish, German and French the contact links lead to the form on the language homepage (/es/#contact and so on).
+- Homepage links: one contextual link per homepage with the exact label (Explore my research; Explora mi investigación; Mehr über meine Forschung; Découvrir mes travaux). On the language homepages it replaces the earlier link to the English research anchor in the "more" list. No other homepage copy changed.
+- Tool links: Neurodisruptors in the page language (neurodisruptors.com/, /es/, /de/, /fr/, each a self-canonical page, checked 9 Dec 2026); My Spiky Profile at https://myspikyprofile.com/ (English only, marked as such on the translated pages).
+
+### WP9 evidence decisions
+
+- Section 01: the brief says "doctoral research in molecular genetics". The verified facts are a doctorate in engineering (Dr.-Ing., TUM) after training in molecular genetics, so the page says "My training in molecular genetics and my doctorate in engineering at the Technical University of Munich..." in all four languages. If the brief's wording is preferred, it is one string per language in researchPages.ts.
+- Section 02: the two collaborators are named exactly as on the homepage and About page (Prof. Dr. Thomas Klueter, IESE Business School; Prof. Dr. Nicolas Deuschel, IE Business School), with "Research collaboration with", localized. No logos.
+- The "more than 50 entrepreneurs and CEOs" figure is not used on the Research pages. It remains on the homepage, in llms-full.txt and in the site-wide Book description in the structured data, all unchanged from before WP9; whether to soften those is an open question for the owner.
+- Section 04: book cover, title, subtitle, authors, "Independently published, 25 May 2026" and the Kindle and paperback links on Amazon, as already verified on 8 Nov 2026.
+- Section 07: the only verified publication is the book, listed as a citation in English with its language. The IESE teaching cases are not his publications (he is their protagonist or led the case project), so they are not listed.
+- No scholarly article markup, ratings, new affiliations or credentials.
+
+### WP9 change register
+
+New: src/components/ResearchPage.astro, src/data/researchPages.ts, src/pages/research.astro, src/pages/es/investigacion.astro, src/pages/de/forschung.astro, src/pages/fr/recherche.astro.
+Changed: astro.config.mjs (sitemap alternates), public/llms.txt, src/pages/llms-full.txt.ts, src/data/site.ts and src/data/i18n.ts (navigation key /research), src/components/Header.astro and Footer.astro (Research and contact links), src/components/LangHome.astro (hreflang only on English targets), src/components/Chapter.astro (optional heading language), src/data/advisoryPages.ts (exports the Neurodisruptors language map), src/data/langPages.ts and src/pages/index.astro (homepage links), scripts/verify.mjs (five WP9 checks, three existing checks widened for the new routes), README.md.
+
+Results: 253/253 checks. Built HTML differs from 9f7b374 only in the new pages, the Research and contact links in header, menu and footer, the homepage research links, sitemap and the two llms files. Research pages and homepages tested at 320, 390, 768, 1024 and 1440 px: no horizontal scroll, no console errors, no broken images, zero axe findings (WCAG 2.2 AA); keyboard focus visible; language chooser and footer switcher keep the reader on the Research page.
+
+Next steps: owner review; after upload, verify build.txt, the four routes, metadata and the IndexNow workflow run (it submits only changed URLs). WP10 not started.
+
+Rollback: revert the WP9 commit to return to 9f7b374.
+
+## Earlier stage (9 December 2026, WP8 multilingual editorial design system, live in 34a7d17 and 9f7b374)
 
 WP7B was uploaded as 6f17e7f (Netlify deploy 6b187c58). The first WP8 package was uploaded as 34a7d17 and is live; the final corrections below complete WP8 on top of it. WP8 applies the global design specification of 9 Dec 2026 (WP8_Mulfinger_Global_Design_Specification.pdf) to every route in English, Spanish, German and French as one change. Baseline: main 6f17e7f. No new framework, dependency, remote font or image.
 
@@ -369,6 +401,7 @@ Editorial rules from the October 2026 audit, enforced by `npm run verify`:
 - primary call to action everywhere: "Discuss a leadership challenge"
 
 ## Changelog
+- 2026-12-09 (v84, WP9, pending approval): Research page in English, Spanish, German and French (/research/, /es/investigacion/, /de/forschung/, /fr/recherche/); navigation Research links to it; one contextual homepage link per language; sitemap alternates and llms files updated.
 - 2026-12-09 (v83, WP8, approved with final corrections): Multilingual editorial design system: tokens, type scale, 12-column grid, header language chooser, form and FAQ targets, interface strings in four languages; Spanish in tú throughout, "Hablemos en confianza" as the Spanish CTA; zero axe findings (real underlines, valid definition list, no fading scroll motion). SEO metadata unchanged.
 - 2026-12-08 (v82, WP7B, pending approval): French, German and Spanish Advisory pages aligned with WP7: the Barcelona sunset hero (localised alt text) and the three client voices before the FAQ in the owner’s translations, with a translation note and the LinkedIn recommendations link; Wilhelm Taht removed from the translated Advisory pages and kept on the homepage. 240 checks.
 - 2026-12-08 (v81, WP7, pending approval): English /advisory/ gets the Barcelona sunset hero strip (advisory-barcelona-executive-sunset.webp) and three client voices before the FAQ (Silvia Gonzalez Ehlers, Astrid Camprubi, Lorenzo Fiorani) with a link to the LinkedIn recommendations; Wilhelm Taht leaves the English Advisory page and stays on the homepage. Copy, FAQ, metadata and structured data unchanged. 239 checks.

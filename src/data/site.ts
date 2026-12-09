@@ -73,6 +73,6 @@ export const linkChecks: Record<keyof typeof site.links, { checked: string; meth
 export const nav = [
   { href: '/about', label: 'About' },
   { href: '/advisory', label: 'Advisory' },
-  { href: '/#research', label: 'Research' },
+  { href: '/research', label: 'Research' },
   { href: '/contact', label: 'Contact' },
 ];

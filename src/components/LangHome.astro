@@ -72,7 +72,7 @@ const p = langPages[lang];
   <Chapter id="more" num="05" note={p.more.note} heading={p.more.heading}>
     <ul class="mt-8 hair-t">
       {p.more.links.map(([h, l]) => (
-        <li class="hair-b"><a href={h} hreflang="en" class="flex justify-between items-center gap-4 py-4 text-[1.0625rem] text-ink hover:text-accent transition-colors">{l} <span aria-hidden="true" class="text-accent">→</span></a></li>
+        <li class="hair-b"><a href={h} hreflang={h.startsWith(`/${lang}/`) ? undefined : 'en'} class="flex justify-between items-center gap-4 py-4 text-[1.0625rem] text-ink hover:text-accent transition-colors">{l} <span aria-hidden="true" class="text-accent">→</span></a></li>
       ))}
     </ul>
   </Chapter>
